@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Constellations of Islam — An Interactive Sociological Atlas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <style>
+    :root {
+      --indigo-deep: #0b132b;
+      --indigo-mid: #1c2541;
+      --slate-dark: #1e293b;
+      --slate: #475569;
+      --muted: #64748b;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --crimson: #b91c1c;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--slate-dark);
+      line-height: 1.58;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--indigo-mid) 100%);
+      color: #ffffff;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 950;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand p { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255,255,255,0.18); }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: #f59e0b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-gold:hover { background: #b45309; }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--slate-dark);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-light:hover { background: #f1f5f9; }
+
+    .btn-dark {
+      background: var(--indigo-mid);
+      color: #ffffff;
+      border: 1px solid var(--indigo-mid);
+    }
+    .btn-dark:hover { background: #334155; }
+
+    /* Chapter Nav Bar */
+    .chapter-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      position: sticky;
+      top: 61px;
+      z-index: 900;
+    }
+
+    .chapter-tabs { display: flex; gap: 2px; flex-shrink: 0; }
+
+    .ch-btn {
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 11px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.12s, border-color 0.12s;
+    }
+
+    .ch-btn:hover { color: var(--indigo-deep); }
+    .ch-btn.active {
+      color: var(--indigo-deep);
+      border-bottom-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .ch-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--slate);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-right: 5px;
+    }
+    .ch-btn.active .ch-num {
+      background: var(--indigo-deep);
+      color: #fbbf24;
+    }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    .chapter-section { display: none; flex-direction: column; gap: 22px; }
+    .chapter-section.active { display: flex; }
+
+    /* Hero Banner */
+    .celestial-hero {
+      position: relative;
+      background: radial-gradient(ellipse at 70% 25%, #1e2d5a 0%, #0b132b 72%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 30px 30px 26px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(11, 19, 43, 0.22);
+    }
+
+    #starfield-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 820px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .celestial-hero h2 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .celestial-hero p {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .hero-quotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .hero-quote-box {
+      background: rgba(11, 19, 43, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: #f1f5f9;
+    }
+    .hero-quote-box cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    /* Cards & Section Headers */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--indigo-deep);
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      max-width: 780px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--slate-dark);
+      border: 1px solid #e2e8f0;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .seg-btn:hover { color: var(--indigo-deep); }
+    .seg-btn.active {
+      background: var(--indigo-deep);
+      color: #ffffff;
+    }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    /* Maxims */
+    .maxim-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--indigo-mid);
+      border-radius: 10px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .maxim-card blockquote {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #1e293b;
+      font-style: italic;
+    }
+    .maxim-meta { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+    .maxim-takeaway {
+      font-size: 12px;
+      color: var(--slate);
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    /* Sect Overview Interactive Chips */
+    .sect-family-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--indigo-mid);
+      border-radius: 9px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .sect-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sect-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+    .sect-chip:hover, .sect-chip.active {
+      background: var(--indigo-deep);
+      color: #ffffff;
+      border-color: var(--indigo-deep);
+    }
+    .sect-detail-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+
+    /* Epistemology Checklist */
+    .epist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .epist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .epist-item.checked {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      font-weight: 600;
+    }
+    .epist-bars { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .epist-bar-pill {
+      flex: 1;
+      min-width: 150px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+
+    /* Chapter 2 Boundary Cases */
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .case-head {
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .case-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .case-body { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .vote-row { display: flex; gap: 6px; }
+    .vote-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--slate-dark);
+    }
+    .vote-btn.active-yes { background: #0d9488; color: #fff; border-color: #0d9488; }
+    .vote-btn.active-contested { background: #d97706; color: #fff; border-color: #d97706; }
+    .vote-btn.active-no { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+
+    .case-notes {
+      font-size: 12px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      display: none;
+    }
+    .case-notes.open { display: block; }
+
+    .def-reveal {
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .def-reveal h4 { color: #fbbf24; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+    .def-reveal ul { padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: #e2e8f0; }
+
+    /* Seminar Clip Card (Video Embed Placeholder / Auto-YouTube) */
+    .clip-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .clip-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #b45309;
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .clip-embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .clip-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .clip-placeholder {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .clip-play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1.5px solid #fbbf24;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .clip-prompt {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+    }
+
+    /* Interactive Trees & SVG Stages */
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fcfdff;
+      padding: 8px;
+    }
+
+    /* Decision Tree */
+    .dt-box {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      text-align: left;
+    }
+    .dt-box:hover { border-color: var(--indigo-deep); background: #f8fafc; }
+    .dt-box.selected { background: var(--indigo-deep); color: #ffffff; border-color: var(--indigo-deep); }
+    .dt-box.on-path { border-color: var(--gold); background: #fffbeb; color: var(--indigo-deep); }
+    .dt-box.selected.on-path { background: var(--indigo-deep); color: #ffffff; border-color: var(--gold); }
+
+    /* Din 3-Ring Explorer */
+    .din-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 760px) { .din-layout { grid-template-columns: 1fr; } }
+
+    /* Saqifah Matrix Table */
+    .matrix-wrap { overflow-x: auto; }
+    table.saqifah-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.saqifah-table th, table.saqifah-table td {
+      border: 1px solid var(--border);
+      padding: 10px 11px;
+      vertical-align: top;
+      text-align: left;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    table.saqifah-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    table.saqifah-table td.dim-col {
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--indigo-deep);
+      min-width: 145px;
+    }
+    .col-dimmed { opacity: 0.25; }
+    .col-focused { background: #fffbeb !important; }
+
+    /* Kalam-Falsafa Synthesis Diagram */
+    .kf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      transition: all 0.25s;
+    }
+    @media (max-width: 720px) { .kf-grid { grid-template-columns: 1fr; } }
+    .kf-box {
+      border-radius: 10px;
+      padding: 15px 17px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+    }
+    .kf-box h4 { font-size: 14px; margin-bottom: 8px; }
+    .kf-box ul { padding-left: 18px; font-size: 12.5px; color: #334155; display: flex; flex-direction: column; gap: 5px; }
+    .kf-merged {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border-color: var(--teal);
+    }
+
+    /* Shi'i Spectrum Bar */
+    .spectrum-bar-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c3aed 0%, #2563eb 35%, #0d9488 68%, #d97706 100%);
+      margin: 26px 12px 12px;
+    }
+    .spectrum-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .spec-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .spec-btn.active { background: var(--indigo-deep); color: #ffffff; border-color: var(--indigo-deep); }
+
+    /* Maps */
+    .leaflet-stage {
+      width: 100%;
+      height: 390px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Tables */
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.std-table th, table.std-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.std-table th { background: #f8fafc; color: var(--indigo-deep); font-weight: 700; }
+
+    /* Attribution Footnote */
+    .attrib-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* Chapter Footer Pager */
+    .chapter-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    /* Projector / Seminar Mode */
+    body.projector-mode {
+      font-size: 17px;
+      background: #f1f5f9;
+    }
+    body.projector-mode main { max-width: 1320px; padding: 18px 28px 80px; }
+    body.projector-mode .card { padding: 26px 28px; }
+    body.projector-mode .card h3 { font-size: 21px; }
+    body.projector-mode .card-sub { font-size: 15px; }
+    body.projector-mode .maxim-card blockquote,
+    body.projector-mode table.saqifah-table,
+    body.projector-mode table.std-table { font-size: 15px; }
+
+    .projector-hud {
+      position: fixed;
+      bottom: 16px;
+      right: 20px;
+      background: rgba(11, 19, 43, 0.94);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      z-index: 1500;
+      box-shadow: 0 10px 25px rgba(11, 19, 43, 0.35);
+    }
+    body.projector-mode .projector-hud { display: flex; }
+
+    footer.site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 16px 22px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer.site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 720px) {
+      header { padding: 10px 14px; }
+      .brand p { display: none; }
+      .chapter-nav { top: 53px; padding: 0 10px; }
+      main { padding: 14px 12px 48px; }
+      .celestial-hero { padding: 20px 18px; }
+      .celestial-hero h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">&#x2726;</div>
+      <div>
+        <h1>The Constellations of Islam</h1>
+        <p>An Interactive Sociological &amp; Historical Atlas &bull; Syed Raza, Ph.D. (Kenyon College)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-gold" id="projector-toggle-btn" title="Enlarge typography &amp; enable Left/Right arrow navigation (Press P)">&#x25A3; Projector Mode</button>
+      <a class="btn" href="https://atlas.syedraza.com" target="_blank" rel="noopener noreferrer">Networks Atlas &#x2197;</a>
+      <a class="btn" href="https://www.syedraza.com" target="_blank" rel="noopener noreferrer">syedraza.com &#x2197;</a>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Chapters">
+    <div class="chapter-tabs" id="chapter-tabs">
+      <button class="ch-btn active" data-ch="1"><span class="ch-num">1</span>Constellations &amp; Maxims</button>
+      <button class="ch-btn" data-ch="2"><span class="ch-num">2</span>Who Is a Muslim?</button>
+      <button class="ch-btn" data-ch="3"><span class="ch-num">3</span>Sources &amp; Historiography</button>
+      <button class="ch-btn" data-ch="4"><span class="ch-num">4</span>Arabia &amp; Prophetic Revolution</button>
+      <button class="ch-btn" data-ch="5"><span class="ch-num">5</span>Saqifah &amp; Sunni Synthesis</button>
+      <button class="ch-btn" data-ch="6"><span class="ch-num">6</span>Shi&rsquo;i Constellations</button>
+      <button class="ch-btn" data-ch="7"><span class="ch-num">7</span>Global Presence &amp; Debates</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- CHAPTER 1 -->
+    <section class="chapter-section active" id="ch-1">
+      <div class="celestial-hero">
+        <svg id="starfield-svg" aria-hidden="true"></svg>
+        <div class="hero-inner">
+          <div class="eyebrow">syedraza404/islam &bull; Sociology of Religion &amp; Historical Inquiry</div>
+          <h2>The Constellations of Islam</h2>
+          <p>Modern astronomy maps <strong>88 constellations</strong> across a single celestial sphere—human-drawn lines linking stars that sit at vastly different distances yet share one sky. Studying Islam sociologically works the same way: rather than forcing 1,400 years of law, theology, mysticism, and politics into a single rigid essence, this atlas maps the recurring constellations Muslims and historians have drawn.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-gold" onclick="switchChapter(2)">Start Boundary Cases &rarr;</button>
+            <button type="button" class="btn" onclick="switchChapter(4)">Prophetic Decision Tree</button>
+            <button type="button" class="btn" onclick="switchChapter(5)">Saqifah Matrix</button>
+          </div>
+          <div class="hero-quotes">
+            <div class="hero-quote-box">
+              &ldquo;My ummah will be divided into 73 sects.&rdquo;
+              <cite>&mdash; Attributed Prophetic Hadith</cite>
+            </div>
+            <div class="hero-quote-box">
+              &ldquo;Forgive the war of the 72 sects; since they did not see the truth, they have struck out on the road to fancy.&rdquo;
+              <cite>&mdash; Hafez of Shiraz (1315&ndash;1390)</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Three Methodological Maxims for Studying Islam</h3>
+            <div class="card-sub">Framing principles guiding how this atlas approaches theological diversity, critique, and historical evidence.</div>
+          </div>
+        </div>
+        <div class="grid-3" id="maxims-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Constellations at a Glance: Major Branches, Schools &amp; Orders</h3>
+            <div class="card-sub">Click any branch or order chip to inspect its historical lineage and role within the broader Islamic landscape.</div>
+          </div>
+        </div>
+        <div class="grid-2" id="sect-overview-grid"></div>
+        <div class="sect-detail-banner" id="sect-detail-banner">Click any badge above to inspect how that school, branch, or Sufi order fits into the historical map.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Perception &amp; Epistemology: &ldquo;What Is Islam?&rdquo; &amp; &ldquo;How Do You Know?&rdquo;</h3>
+            <div class="card-sub">Like the blind men touching an elephant or the duck&ndash;rabbit illusion, what we see depends on our vantage point and sources of knowledge.</div>
+          </div>
+          <div class="seg-toggle" id="perception-toggle">
+            <button type="button" class="seg-btn active" data-perc="duck">Duck / Rabbit</button>
+            <button type="button" class="seg-btn" data-perc="elephant">Elephant Parable</button>
+            <button type="button" class="seg-btn" data-perc="quran">Qur&rsquo;an 3:66</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div id="perception-stage" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px"></div>
+          <div>
+            <h4 style="font-size:13.5px;color:var(--indigo-deep);margin-bottom:4px">Audit Your Own Sources: How Do You Know?</h4>
+            <p style="font-size:12px;color:var(--muted)">Check the channels that shaped your knowledge of Islam to see how social, institutional, textual, and personal sources balance out.</p>
+            <div class="epist-grid" id="epist-grid"></div>
+            <div class="epist-bars" id="epist-bars"></div>
+          </div>
+        </div>
+      </div>
+      <div class="chapter-pager"><span></span><button type="button" class="btn btn-dark" onclick="switchChapter(2)">Next: 2. Who Is a Muslim? &rarr;</button></div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter-section" id="ch-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Boundary-Testing Cases: Who Is a Muslim? How Do You Know?</h3>
+            <div class="card-sub">Deliberate each historical and contemporary case before revealing the working sociological definition below. Record a seminar judgment on each card and inspect why each figure tests a different boundary.</div>
+          </div>
+          <button type="button" class="btn btn-light" id="cases-reset-btn">Reset Votes</button>
+        </div>
+        <div class="grid-3" id="boundary-cases-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Working Sociological Definition Used in This Atlas</h3>
+            <div class="card-sub">Keep hidden during initial classroom polling, then reveal to compare students&rsquo; implicit criteria against a relational sociological definition.</div>
+          </div>
+          <button type="button" class="btn btn-dark" id="reveal-def-btn">Reveal Working Definition</button>
+        </div>
+        <div id="def-reveal-box" style="display:none"></div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(1)">&larr; 1. Constellations &amp; Maxims</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(3)">Next: 3. Sources &amp; Historiography &rarr;</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter-section" id="ch-3">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Sources of Islamic History: Texts and Things</h3>
+            <div class="card-sub">Historians reconstruct early and classical Islam by triangulating textual genres against mobile and immobile material culture.</div>
+          </div>
+          <div class="seg-toggle" id="source-filter-toggle">
+            <button type="button" class="seg-btn active" data-sf="all">All Sources</button>
+            <button type="button" class="seg-btn" data-sf="textual">Textual Genres (7)</button>
+            <button type="button" class="seg-btn" data-sf="mobile">Mobile Things (4)</button>
+            <button type="button" class="seg-btn" data-sf="immobile">Immobile Things (3)</button>
+          </div>
+        </div>
+        <div class="grid-3" id="sources-catalog-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>The Abbasid Source Horizon (632&ndash;941 CE)</h3>
+            <div class="card-sub">Earliest surviving complete texts mostly crystallize during the Abbasid era (800s CE onward)—creating a 120-to-300-year evidentiary gap after 632 CE that drives modern historiographical debates.</div>
+          </div>
+        </div>
+        <div class="svg-stage"><svg id="sources-timeline-svg"></svg></div>
+        <div id="sources-timeline-detail" style="margin-top:10px;font-size:12.5px;color:#334155;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px">Hover or click any source node on the timeline above to inspect its date, compiler, and distance from 632 CE.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Approaches to Islamic Studies in the West (Eight Phases)</h3>
+            <div class="card-sub">How Western scholarship shifted from medieval polemic to source criticism, radical revisionism, postcolonial critique, and internalist differentiation.</div>
+          </div>
+        </div>
+        <div class="grid-4" id="western-phases-grid"></div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(2)">&larr; 2. Who Is a Muslim?</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(4)">Next: 4. Arabia &amp; Prophetic Revolution &rarr;</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter-section" id="ch-4">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Pre-Islamic Arabia: Geography, Sociology &amp; Religion</h3>
+            <div class="card-sub">Explore the Late Antique geopolitical frontier between the Byzantine and Sasanian Persian empires alongside the social and religious worlds of the Hejaz.</div>
+          </div>
+          <div class="seg-toggle" id="arabia-tab-toggle">
+            <button type="button" class="seg-btn active" data-atab="geo">Geography Map</button>
+            <button type="button" class="seg-btn" data-atab="soc">Sociology</button>
+            <button type="button" class="seg-btn" data-atab="rel">Religion</button>
+          </div>
+        </div>
+        <div id="arabia-geo-pane">
+          <div class="leaflet-stage" id="arabia-map"></div>
+        </div>
+        <div id="arabia-cards-pane" style="display:none"></div>
+      </div>
+
+      <div class="grid-3" id="clips-ch4-top"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Prophetic Revolution — Central Protagonists &amp; Kinship Networks</h3>
+            <div class="card-sub">Switch between the broader Quraysh clan web (connecting Abu Bakr, Umar, and Muhammad) and the Abd Manaf fork (splitting into Umayyads, Alid Imams, and Abbasids).</div>
+          </div>
+          <div class="seg-toggle" id="quraysh-tree-toggle">
+            <button type="button" class="seg-btn active" data-qtree="qurayshClans">Quraysh Clans</button>
+            <button type="button" class="seg-btn" data-qtree="abdManafSplit">Abd Manaf Split</button>
+          </div>
+        </div>
+        <div class="svg-stage"><svg id="quraysh-tree-svg"></svg></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Timeline of Prophet Muhammad (569&ndash;632 CE)</h3>
+            <div class="card-sub">Filter across the three classic biographical phases: Birth to First Revelation, Revelation to Hijra, and Hijra Onwards.</div>
+          </div>
+          <div class="seg-toggle" id="ptl-phase-toggle">
+            <button type="button" class="seg-btn active" data-ptl="all">All Phases</button>
+            <button type="button" class="seg-btn" data-ptl="Birth to Revelation">569&ndash;595</button>
+            <button type="button" class="seg-btn" data-ptl="Revelation to Hijra">610&ndash;622</button>
+            <button type="button" class="seg-btn" data-ptl="Hijra Onwards">624&ndash;632</button>
+          </div>
+        </div>
+        <div class="grid-3" id="prophetic-timeline-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Prophetic Reality — Interactive Decision Tree</h3>
+            <div class="card-sub">Click any hypothesis node to trace its logical path from the root and examine how historians, philosophers, and theologians interpret prophetic claims.</div>
+          </div>
+        </div>
+        <div id="decision-tree-wrap"></div>
+        <div id="decision-tree-note" style="margin-top:12px;padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:13px;color:#1e293b"></div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);font-style:italic">&ldquo;Islam began as a stranger in the world and will become a stranger once again before the end of times.&rdquo; &mdash; Prophetic Hadith</div>
+      </div>
+
+      <div class="grid-2" id="clips-ch4-bottom"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Dimensions of the Pristine Religion (Din): Islam, Iman &amp; Ihsan</h3>
+            <div class="card-sub">Click any concentric ring (Fortress, House, or Bedroom) to compare its embodied domain, scholarly specialists, transmission chain, and Qur&rsquo;anic anchor.</div>
+          </div>
+        </div>
+        <div class="din-layout">
+          <svg id="din-rings-svg" viewBox="0 0 260 260" style="width:100%;max-width:260px;margin:0 auto;display:block"></svg>
+          <div id="din-detail-card"></div>
+        </div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(3)">&larr; 3. Sources &amp; Historiography</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(5)">Next: 5. Saqifah &amp; Sunni Synthesis &rarr;</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter-section" id="ch-5">
+      <div class="grid-2" id="clips-ch5"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>The Saqifah Interpretive Matrix</h3>
+            <div class="card-sub">How four ideal-typical interpretive poles reconstruct the same 632 CE succession crisis. Click any column button or header to spotlight one perspective at a time during seminar discussion.</div>
+          </div>
+          <div class="seg-toggle" id="saqifah-focus-toggle">
+            <button type="button" class="seg-btn active" data-sfoc="all">Compare All 4</button>
+            <button type="button" class="seg-btn" data-sfoc="rafidi">Rafidi Shia</button>
+            <button type="button" class="seg-btn" data-sfoc="kabuli">Kabuli Shia</button>
+            <button type="button" class="seg-btn" data-sfoc="rashidun">Rashidun Sunnis</button>
+            <button type="button" class="seg-btn" data-sfoc="nasibi">Nasibi Sunnis</button>
+          </div>
+        </div>
+        <div class="matrix-wrap" id="saqifah-matrix-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Rashidun Sunni Components</h3>
+            <div class="card-sub">Institutional pillars of classical Sunni Islam across theology, law, hadith canonization, mysticism, philosophy, and imperial patronage.</div>
+          </div>
+          <div class="seg-toggle" id="sunni-comp-toggle"></div>
+        </div>
+        <div class="grid-3" id="sunni-comp-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Qur&rsquo;anic Revelation, Canonization &amp; 11th-Century Sunni Theology</h3>
+            <div class="card-sub">Interactive reconstructions of how oral prophetic discourse stabilized into the &lsquo;Uthmanic codex and how classical Sunni schools theorized God&rsquo;s Speech.</div>
+          </div>
+          <div class="seg-toggle" id="revelation-tab-toggle">
+            <button type="button" class="seg-btn active" data-rev="codex">&lsquo;Uthmanic Codex &amp; Qira&rsquo;at</button>
+            <button type="button" class="seg-btn" data-rev="canon">Open vs. Closed Canon</button>
+            <button type="button" class="seg-btn" data-rev="descent">Sunni Descent Model</button>
+            <button type="button" class="seg-btn" data-rev="schools">11th c. Theological Schools</button>
+          </div>
+        </div>
+        <div id="revelation-stage"></div>
+        <div class="attrib-note">Diagrams and comparative taxonomy adapted from Khalil Andani (2019), <em>Revelation in Islam: Qur&rsquo;anic, Sunni, and Shi&rsquo;i Ismaili Perspectives</em> (Harvard University).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>From Rivalry to Synthesis: Kalam &amp; Falsafa</h3>
+            <div class="card-sub">Toggle between the Pre-12th Century rivalry (separate theological vs. philosophical spheres) and the Post-12th Century synthesis in which philosophical logic, physics, and metaphysics were integrated into Kalam.</div>
+          </div>
+          <div class="seg-toggle" id="kf-toggle">
+            <button type="button" class="seg-btn active" data-kf="pre">Pre-12th Century (Rivalry)</button>
+            <button type="button" class="seg-btn" data-kf="post">Post-12th Century (Synthesis)</button>
+          </div>
+        </div>
+        <div id="kf-stage"></div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(4)">&larr; 4. Arabia &amp; Prophetic Revolution</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(6)">Next: 6. Shi&rsquo;i Constellations &rarr;</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter-section" id="ch-6">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Shi&rsquo;i Succession &amp; Institutional Branching</h3>
+            <div class="card-sub">Interactive lineage trees mapping early Alid, Hasanid, Kaysanite, and Abbasid divergences (Tree 1) and the pivotal post-Ja&rsquo;far al-Sadiq branching into Isma&rsquo;ili, Waqifa, Alawi, and Twelver traditions (Tree 2).</div>
+          </div>
+          <div class="seg-toggle" id="shia-tree-toggle">
+            <button type="button" class="seg-btn active" data-stree="alidEarly">1. Early Alid &amp; Abbasid</button>
+            <button type="button" class="seg-btn" data-stree="jafarBranching">2. Post-Ja&rsquo;far al-Sadiq</button>
+          </div>
+        </div>
+        <div class="svg-stage"><svg id="shia-tree-svg"></svg></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>The Shi&rsquo;i Theological Spectrum: Divinity &harr; Humanity</h3>
+            <div class="card-sub">Across history, Shi&rsquo;i communities have positioned the Imam along a continuum from high cosmic/divine manifestation to strictly human legal-political leadership. Click any tradition below to inspect its position.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--indigo-deep)">
+          <span style="color:#7c3aed">&larr; Divinity / High Cosmology</span>
+          <span style="color:#d97706">Humanity / Legal-Historical &rarr;</span>
+        </div>
+        <div class="spectrum-bar-track" id="spectrum-bar-track"></div>
+        <div class="spectrum-nodes" id="spectrum-nodes"></div>
+        <div id="spectrum-detail" style="margin-top:12px;padding:12px 14px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;font-size:13px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Eleven Historical Phases of Twelver Shi&rsquo;ism (610 CE &ndash; Present)</h3>
+            <div class="card-sub">From early Proto-Shi&rsquo;ism and the Occultation through Safavid Iran, South Asian Awadh/Deccan centers, and contemporary global clusters.</div>
+          </div>
+          <a class="btn btn-light" href="https://shia.syedraza.com" target="_blank" rel="noopener noreferrer">Open Dedicated Shi&rsquo;i Atlas &#x2197;</a>
+        </div>
+        <div class="grid-3" id="twelver-phases-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Early Imami vs. Early Isma&rsquo;ili Models of Qur&rsquo;anic Revelation</h3>
+            <div class="card-sub">Comparing how early Twelver/Imami and Isma&rsquo;ili cosmologies connect the Transcendent Kitab, the Holy Spirit, the Prophet, and the Imams.</div>
+          </div>
+        </div>
+        <div class="grid-2" id="shia-revelation-grid"></div>
+        <div class="attrib-note">Comparative models adapted from Khalil Andani (2019), <em>Revelation in Islam: Qur&rsquo;anic, Sunni, and Shi&rsquo;i Ismaili Perspectives</em> (Harvard University).</div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(5)">&larr; 5. Saqifah &amp; Sunni Synthesis</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(7)">Next: 7. Global Presence &amp; Debates &rarr;</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter-section" id="ch-7">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Global Muslim Population Geography</h3>
+            <div class="card-sub">Interactive map of major Muslim populations worldwide—illustrating that the demographic center of gravity lies in South and Southeast Asia (Indonesia, Pakistan, India, Bangladesh) alongside major African, Middle Eastern, Central Asian, and Euro-American communities.</div>
+          </div>
+        </div>
+        <div class="leaflet-stage" id="world-map"></div>
+        <div class="grid-4" id="world-kpis" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Comparative Philosophy of Selfhood</h3>
+            <div class="card-sub">Situating Sufi and Islamic metaphysical conceptions of the self alongside phenomenological, substantialist, narrative, Buddhist, and postmodern theories.</div>
+          </div>
+        </div>
+        <div class="grid-4" id="self-typology-grid"></div>
+        <div class="attrib-note">Adapted from comparative philosophy of selfhood typology (Table 1 in course lecture deck).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Closing Seminar Debates: Authority, Memory &amp; Polemic</h3>
+            <div class="card-sub">Two culminating discussion clips examining how early historical narratives and textual variants continue to shape contemporary Muslim debates.</div>
+          </div>
+        </div>
+        <div class="grid-2" id="clips-ch7"></div>
+      </div>
+      <div class="chapter-pager">
+        <button type="button" class="btn btn-light" onclick="switchChapter(6)">&larr; 6. Shi&rsquo;i Constellations</button>
+        <button type="button" class="btn btn-dark" onclick="switchChapter(1)">Return to Chapter 1 &uarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="projector-hud" id="projector-hud">
+    <button type="button" class="btn" style="padding:4px 9px" onclick="stepChapter(-1)">&larr;</button>
+    <span id="projector-hud-label" style="font-weight:700">Chapter 1 / 7</span>
+    <button type="button" class="btn" style="padding:4px 9px" onclick="stepChapter(1)">&rarr;</button>
+    <button type="button" class="btn btn-gold" style="padding:4px 10px" id="projector-exit-btn">Exit (Esc)</button>
+  </div>
+
+  <footer class="site-footer">
+    <strong>The Constellations of Islam</strong> &bull; Open-Access Digital Pedagogy by <a href="https://www.syedraza.com" target="_blank" rel="noopener noreferrer">Syed Raza, Ph.D.</a> (Kenyon College) &bull;
+    Data driven by <code>data/islam-data.json</code> &bull;
+    <a href="https://github.com/syedraza404/islam" target="_blank" rel="noopener noreferrer">GitHub: syedraza404/islam</a>
+  </footer>
+
+  <script>
+    const FALLBACK_DATA = {"meta": {"title": "The Constellations of Islam", "subtitle": "An Interactive Sociological & Historical Atlas", "repo": "syedraza404/islam", "author": "Syed Raza, Ph.D.", "affiliation": "Visiting Assistant Professor of Sociology, Kenyon College", "website": "https://www.syedraza.com", "atlasUrl": "https://atlas.syedraza.com", "shiaUrl": "https://shia.syedraza.com"}, "videos": [{"id": "clip-message-poetry", "chapter": 4, "slide": 21, "title": "The Message (1976) — Poetry of Power", "source": "Film clip: The Message (dir. Moustapha Akkad, 1976)", "prompt": "How did pre-Islamic Arabian poetry operate as a public medium of prestige, genealogy, and political power before the Qur'an's oral recitation entered the same arena?", "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=497", "startSeconds": 497}, {"id": "clip-idol-spirit", "chapter": 4, "slide": 23, "title": "Idol Worship or Spirit Worship?", "source": "Film clip: The Message (1976) / Seminar discussion clip", "prompt": "Were Meccan ritual practices strictly 'polytheism' in the modern textbook sense, or a layered world of patron deities, spirits, and henotheistic mediation around Allah?", "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=3241", "startSeconds": 3241}, {"id": "clip-mecca-kaaba", "chapter": 4, "slide": 24, "title": "Mecca — Kaaba, the House of God", "source": "Film clip: The Message (1976)", "prompt": "How did the sanctuary (haram) economy of Mecca tie sacred space directly to tribal alliances, pilgrimage fairs, and Quraysh mercantile dominance?", "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=593", "startSeconds": 593}, {"id": "clip-plausibility", "chapter": 4, "slide": 29, "title": "Framework of Plausibility and Believability", "source": "Seminar clip: 'What Would It Take for You to Believe in God?'", "prompt": "How do historical plausibility structures determine which claims of transcendence feel self-evident, debatable, or unthinkable in a given era?", "youtubeUrl": "https://www.youtube.com/watch?v=2vG_8wkwhr0&t=37s", "startSeconds": 37}, {"id": "clip-ways-knowing", "chapter": 4, "slide": 30, "title": "From Ways of Being to Ways of Knowing", "source": "Documentary clip: Channel 4 / Le Grand Récit de l'Islam", "prompt": "What shifts when a lived prophetic movement transitions into formal textual archives, creeds, and competing epistemological authorities?", "youtubeUrl": "https://youtu.be/j9S_xbjIRgE?t=528", "startSeconds": 528}, {"id": "clip-imam-ali", "chapter": 5, "slide": 32, "title": "Hujjat Allah — Ihsan of Imam Ali", "source": "Seminar clip on Imam Ali's spiritual and moral authority", "prompt": "How does the portrait of Imam Ali as an exemplar of spiritual depth (ihsan) and justice shape Shi'i and Sufi understandings of rightful leadership after 632 CE?", "youtubeUrl": "https://youtu.be/IShzre7ewS0?t=166", "startSeconds": 166}, {"id": "clip-abu-bakr", "chapter": 5, "slide": 34, "title": "Abu Bakr — First Among the Sahaba", "source": "Seminar clip on Abu Bakr's companionship and leadership", "prompt": "How does the Sunni narrative of Abu Bakr's piety, loyalty during the Hijra, and consensus stewardship anchor the Rashidun model of political succession?", "youtubeUrl": "https://www.youtube.com/watch?v=WnQsjVWuiG0&t=3398s", "startSeconds": 3398}, {"id": "clip-poisoned", "chapter": 7, "slide": 51, "title": "Who Poisoned Prophet Muhammad?", "source": "Seminar historiography & polemic debate clip", "prompt": "How do conflicting accounts of the Prophet's final illness illustrate the boundary between early historical reporting, sectarian polemic, and source-critical method?", "youtubeUrl": "https://www.youtube.com/watch?v=bGQzBRs9m90&t=2383s", "startSeconds": 2383}, {"id": "clip-thaqalayn", "chapter": 7, "slide": 52, "title": "The Book and Ahlul Bayt or Ahlus Sunnah?", "source": "Seminar clip on Hadith al-Thaqalayn and authority after the Prophet", "prompt": "How does a single textual variant ('my Sunnah' vs. 'my Ahl al-Bayt') crystallize two enduring institutional constellations of Islamic authority?", "youtubeUrl": "https://www.youtube.com/watch?v=mdd2-WGimN4&t=3478s", "startSeconds": 3478}], "maxims": [{"num": 1, "title": "Multiple Perspectives", "author": "Clifford Geertz", "dates": "1926–2006", "role": "Interpretive Anthropologist", "quote": "The essential vocation of interpretive anthropology [and social sciences] is... to make available to us answers that others... have given, and thus to include them in the consultable record of what man has said.", "takeaway": "Studying Islam sociologically does not mean collapsing differences into one 'true' essence; it means expanding the consultable record of how diverse Muslims have answered enduring questions."}, {"num": 2, "title": "Reasonableness", "author": "Imam Ali ibn Abi Talib", "dates": "599–661", "role": "Fourth Rashidun Caliph & First Shi'i Imam", "quote": "Ask in order to understand, not in order to find fault, for the ignorant person who wants to understand resembles a knowledgeable person, while a person of knowledge who wants to find fault resembles an ignorant person.", "takeaway": "Intellectual inquiry requires charitable curiosity rather than polemical scoring—especially when examining contested sectarian histories."}, {"num": 3, "title": "One Reality", "author": "Abu al-Hasan al-Ash'ari", "dates": "874–936", "role": "Founder of Ash'ari Kalam Theology", "quote": "After their Prophet, the people disagreed about many things; some of them led others astray, while some dissociated themselves from others. Thus, they became distinct groups and disparate parties — except that Islam gathers them together and encompasses them all.", "takeaway": "Disagreement and differentiation are historical facts from the first generation onward, yet all these groups remain stars within the same encompassing sky."}], "sectOverview": [{"family": "Sunni", "color": "#d97706", "summary": "The historical majority tradition anchored in the consensus of the Companions (Sahaba), four enduring legal schools (madhhabs), and major theological schools (Ash'ari, Maturidi, Athari).", "branches": [{"name": "Hanafi", "note": "Founded on Abu Hanifa (699–767); prominent across South Asia, Turkey, Central Asia, and the Levant."}, {"name": "Maliki", "note": "Founded on Malik ibn Anas (711–795); emphasizes Medinan communal practice; dominant across North and West Africa."}, {"name": "Shafi'i", "note": "Founded on al-Shafi'i (767–820); systematized usul al-fiqh; prominent in Southeast Asia, East Africa, and Egypt."}, {"name": "Hanbali", "note": "Founded on Ahmad ibn Hanbal (780–855); emphasizes hadith textualism; influential in the Arabian Peninsula."}, {"name": "Barelvi", "note": "South Asian Sunni movement emphasizing Prophetic devotion and Sufi intercessory practices."}, {"name": "Deobandi", "note": "South Asian Hanafi reform movement founded at Darul Uloom Deoband (1866) emphasizing scholarly textual rigor."}]}, {"family": "Shi'ah", "color": "#0d9488", "summary": "Traditions holding that rightful spiritual and interpretive leadership after Prophet Muhammad passed through Imam Ali and the Ahl al-Bayt.", "branches": [{"name": "Twelver (Ithna 'Ashari / Ja'fari)", "note": "Largest Shi'i branch; recognizes 12 Imams culminating in the Occultation of Muhammad al-Mahdi; includes Usuli and Akhbari jurisprudential schools."}, {"name": "Isma'ili (Nizari & Musta'li)", "note": "Recognizes Isma'il ibn Ja'far; split into Nizari (Aga Khan) and Musta'li / Tayyibi branches (Dawoodi, Sulaimani, Alavi, and other Bohra communities)."}, {"name": "Zaydiyyah", "note": "Recognizes Zayd ibn Ali (d. 740); closest to Sunni legal practice and historically prominent in Yemen."}, {"name": "Alawi & Alevi", "note": "Distinct esoteric and devotional communities rooted in Alid reverence across Syria/Levant and Anatolia."}, {"name": "Druze (Historical Offshoot)", "note": "Emerged out of 11th-century Fatimid Isma'ili milieu under al-Hakim before developing into a distinct post-Islamic faith."}]}, {"family": "Khawarij & Ibadiyya", "color": "#b45309", "summary": "Early movement rejecting both Umayyad and Alid dynastic claims in favor of moral-communal leadership; survives today peacefully as the Ibadiyya.", "branches": [{"name": "Ibadiyya", "note": "Moderate surviving branch; majority in Oman with historic communities in North and East Africa (historically including Nukkar and Azzabas institutions)."}]}, {"family": "Sufi Orders (Tariqahs)", "color": "#2563eb", "summary": "Cross-cutting spiritual brotherhoods focused on interior purification (ihsan), remembrance (dhikr), and master-disciple lineages spanning Sunni and Shi'i worlds.", "branches": [{"name": "Chishti", "note": "Major South Asian order known for hospitality, music (qawwali), and ethical openness."}, {"name": "Qadiriyyah", "note": "One of the oldest global orders, attributed to 'Abd al-Qadir al-Jilani (d. 1166)."}, {"name": "Naqshbandi", "note": "Emphasizes silent dhikr and scholarly sobriety across Central Asia, Anatolia, and South Asia."}, {"name": "Mawlawi (Mevlevi)", "note": "Inspired by Jalal al-Din Rumi (d. 1273) in Konya."}, {"name": "Suhrawardiyya, Shadhili, Tijaniyyah, Muridiyya, Bektashi, Oveyssi", "note": "Major regional orders shaping North/West Africa, Anatolia, Iran, and South Asia."}]}, {"family": "Non-Denominational, Quranist & Mahdi'ist", "color": "#7c3aed", "summary": "Modern and messianic formations that either reject sectarian labels altogether or crystallize around charismatic renewal claims.", "branches": [{"name": "Non-denominational / Quranist", "note": "Includes 'Just Muslim' self-identifiers and Ahl al-Qur'an / Quraniyoon emphasizing scripture over classical hadith canons."}, {"name": "Mahdi'ist & Modern Movements", "note": "Includes Ahmadiyya, Mahdavia, Zikri, and the Nation of Islam — frequently sites of intense modern boundary policing."}]}], "epistemologySources": [{"name": "Parents and Family", "category": "Social & Relational"}, {"name": "Friends and Peers", "category": "Social & Relational"}, {"name": "Maulana and Ulama", "category": "Institutional & Scholarly"}, {"name": "Scriptures and Religious Texts", "category": "Textual & Ritual"}, {"name": "Religious Events and Rituals", "category": "Textual & Ritual"}, {"name": "Formal Education Institutions", "category": "Institutional & Scholarly"}, {"name": "Informal Study Circles", "category": "Institutional & Scholarly"}, {"name": "Rational Introspection", "category": "Personal & Reflective"}, {"name": "Mystical Insights", "category": "Personal & Reflective"}, {"name": "Experiential Reflection", "category": "Personal & Reflective"}, {"name": "Social Argumentations", "category": "Social & Relational"}, {"name": "Media and Social Media", "category": "Institutional & Scholarly"}], "boundaryCases": [{"id": "yazid", "name": "Yazid ibn Mu'awiya ibn Abi Sufyan", "dates": "646–683 CE", "role": "7th Khalifa of Dar-ul-Islam (680–683)", "region": "Damascus, Umayyad Caliphate", "monogram": "YM", "accent": "#b91c1c", "question": "Muslim or not?", "embraced": "Ruled as Commander of the Faithful (Amir al-Mu'minin) and prayed in the Mosque of Damascus.", "contested": "Widely condemned across Shi'i and many Sunni sources for the massacre of Imam Husayn at Karbala (680), the sack of Medina, and the siege of Mecca. Raises the classic theological test: do grave political and moral crimes expel a ruler from Islam?", "atlasNode": ""}, {"id": "ismail", "name": "Shahanshah Ismail I", "dates": "1487–1524 CE", "role": "Founder of the Safavid Dynasty of Iran", "region": "Tabriz, Safavid Iran", "monogram": "SI", "accent": "#0d9488", "question": "Muslim or not?", "embraced": "Established Twelver Shi'ism as the state religion of Iran and framed his dynasty through Sufi-Shi'i devotion.", "contested": "In his Turkish poetry (pen name Khata'i), he used ecstatic Qizilbash language claiming near-divine or messianic status, while waging violent campaigns against Sunni rivals. Tests the boundary between ecstatic mysticism, state-building, and orthodoxy.", "atlasNode": ""}, {"id": "ibnsina", "name": "Ibn Sina (Avicenna)", "dates": "980–1037 CE", "role": "Canonical Polymath Philosopher & Physician", "region": "Bukhara / Isfahan, Iran", "monogram": "IS", "accent": "#2563eb", "question": "Muslim or not?", "embraced": "Deeply engaged with Qur'anic commentary, prophecy, and Islamic metaphysics while shaping centuries of madrasa logic and theology.", "contested": "Al-Ghazali's Tahafut al-Falasifa famously accused philosophers of disbelief (kufr) on three doctrines: the eternity of the world, God's knowledge of particulars, and bodily resurrection. Tests whether philosophical heterodoxy overrides lived Muslim identity.", "atlasNode": "Ibn Sina"}, {"id": "ibntaymiyyah", "name": "Ibn Taymiyyah", "dates": "1263–1328 CE", "role": "Muhaddith — 'Shaykh al-Islam,' Syria", "region": "Damascus & Cairo, Mamluk Sultanate", "monogram": "IT", "accent": "#7c3aed", "question": "Muslim or not?", "embraced": "Revered by many Sunnis as a towering jurist, reformer, and defender of scriptural purity.", "contested": "Imprisoned multiple times by fellow Sunni Mamluk jurists for his critiques of shrine visitation, Ash'ari figurative interpretation, and divorce rulings, and rejected by many Sufis and Shi'is. Tests how even self-styled defenders of orthodoxy face mutual takfir.", "atlasNode": "Ibn Taymiyyah"}, {"id": "obama", "name": "Barack Hussein Obama II", "dates": "1961–present", "role": "44th President of the United States", "region": "United States", "monogram": "BO", "accent": "#475569", "question": "Muslim or not?", "embraced": "Explicitly self-identifies as a practicing Christian and does not claim Muslim identity.", "contested": "Despite explicit self-identification as Christian, millions of people in polls ascribed Muslim identity to him based on his middle name, Kenyan father's heritage, and childhood years in Indonesia. Cleanly isolates the sociological gap between ascribed and embraced identity.", "atlasNode": ""}], "workingDefinition": {"islam": ["A revelationary process involving pre-text, text, cross-text, and context", "That is stabilized, understood, interpreted, and practiced in different external spaces and times", "Through specific networks, relations, objects, materiality, concepts, and experiences", "By a collectivity that is differently situated in social space and conceptual time."], "muslims": ["Intentional agents that have vested, existential stakes in Islam", "Have a positive valency attached to Islam", "And are identified as being so either by other selves (ascribed) or by own self (embraced)."]}, "sourcesCatalog": {"textual": [{"title": "Qur'an & Qur'anic Tafsir", "desc": "Scriptural recitations, manuscripts, and multi-layered exegesis across eras and schools."}, {"title": "Sirat / Biographies & Histories", "desc": "Prophetic biographies (sira), chronicles (tarikh), and biographical dictionaries (tabaqat)."}, {"title": "Hadith / Akhbar & Fiqh Texts", "desc": "Transmitted reports of Prophetic and Imami sayings paired with substantive legal manuals and usul al-fiqh."}, {"title": "Kalam, Falsafa & Mysticism", "desc": "Speculative theology, Peripatetic and Illuminationist philosophy, and Sufi treatises."}, {"title": "Poetry, Literature & Aesthetics", "desc": "Arabic, Persian, Turkish, and Urdu verse, adab prose, and aesthetic treatises."}, {"title": "Administrative Documents", "desc": "Tax papyri, court registers (sijillat), endowment deeds (waqf), and chancery letters."}, {"title": "Non-Islamic Sources", "desc": "Syriac, Greek, Armenian, Coptic, Latin, and Chinese chronicles offering external triangulation."}], "mobile": [{"title": "Coins & Seals", "desc": "Epigraphic gold dinars and silver dirhams tracing early caliphal ideology and shifts in minting."}, {"title": "Textiles & Clothes", "desc": "Tiraz ceremonial fabrics, scholarly robes, and regional dress signaling rank and devotion."}, {"title": "Weapons & Armor", "desc": "Inscribed blades, shields, and military gear reflecting craft networks and chivalric codes."}, {"title": "Carts, Crafts & Ships", "desc": "Ceramics, astrolabes, calligraphy tools, and Indian Ocean dhow technologies carrying ideas alongside trade."}], "immobile": [{"title": "Mosques & Shrines", "desc": "Qibla orientations, dome geometry, and pilgrimage complexes anchoring collective memory."}, {"title": "Palaces & Castles", "desc": "Imperial courts (Damascus, Baghdad, Cordoba, Isfahan, Delhi) sponsoring translation and scholarship."}, {"title": "Houses, Graves & Cities", "desc": "Urban quarters, madrasas, tombstones, and commercial caravanserais structuring everyday life."}]}, "earliestSources": [{"year": 632, "label": "Death of Prophet Muhammad", "author": "Baseline Anchor", "type": "Anchor", "detail": "Historical baseline from which extant textual distances are measured."}, {"year": 750, "label": "Topkapi Qur'an Manuscript (c. 750 CE)", "author": "Early Umayyad/Abbasid", "type": "Scripture", "detail": "Earliest nearly complete (~99%) extant Qur'an codex (earlier fragments such as Birmingham/Sana'a predate it)."}, {"year": 750, "label": "Kitab Sulaym ibn Qays (c. 750 CE)", "author": "Attributed to Sulaym b. Qays (d. 714)", "type": "Shi'i Hadith", "detail": "Earliest extant Shi'i hadith/historical compilation, though layered with later editorial strata."}, {"year": 768, "label": "Sirat Rasul Allah (Ibn Ishaq, d. 768)", "author": "Survived via Ibn Hisham (d. 833) & al-Tabari (d. 923)", "type": "Biography", "detail": "Earliest major Prophetic biography—preserved only through Abbasid-era recensions."}, {"year": 795, "label": "Muwatta Imam Malik (d. 795)", "author": "Malik ibn Anas", "type": "Sunni Hadith/Fiqh", "detail": "Earliest surviving Sunni legal-hadith compendium rooted in Medinan practice."}, {"year": 870, "label": "Sahih al-Bukhari (d. 870)", "author": "Muhammad al-Bukhari", "type": "Canonical Sunni Hadith", "detail": "Earliest of the Six Canonical Sunni hadith collections (~238 years after 632 CE)."}, {"year": 923, "label": "Tarikh al-Rusul wa al-Muluk (d. 923)", "author": "Abu Ja'far al-Tabari", "type": "Universal History", "detail": "Earliest encyclopedic universal chronicle preserving multiple competing chains of early transmission."}, {"year": 941, "label": "Kitab al-Kafi (d. 941)", "author": "Muhammad ibn Ya'qub al-Kulayni", "type": "Canonical Shi'i Hadith", "detail": "Earliest of the Four Canonical Twelver Shi'i hadith compendia (~309 years after 632 CE)."}], "westernApproaches": [{"phase": 1, "era": "600s–1600s", "name": "Polemical Approach", "desc": "Medieval Christian and Byzantine apologists treated Islam as a heresy or rival empire rather than a scholarly object of inquiry."}, {"phase": 2, "era": "1700s", "name": "Descriptive Approach", "desc": "Enlightenment travelers, Orientalist philologists, and translators began cataloging Islamic texts, customs, and histories with growing empirical interest."}, {"phase": 3, "era": "1850s", "name": "Source-Critical Approach", "desc": "Nineteenth-century European historians applied Biblical philology and textual stratification to the Qur'an and early chronicles (e.g., Nöldeke, Muir)."}, {"phase": 4, "era": "1890s", "name": "Tradition-Critical Approach", "desc": "Scholars such as Goldziher and later Schacht interrogated hadith isnads, arguing many reports reflected 8th–9th century legal and political debates."}, {"phase": 5, "era": "1970s", "name": "Radical-Revisionist Approach", "desc": "Wansbrough, Crone, and Cook questioned the reliability of the entire Arabic literary archive, proposing late canonization outside the Hejaz."}, {"phase": 6, "era": "2000s", "name": "Liberal-Revisionist Approach", "desc": "Integrates early Qur'anic manuscripts, epigraphy, papyri, and Late Antique context to test claims selectively rather than rejecting all tradition wholesale."}, {"phase": 7, "era": "2010s–present", "name": "Postcolonial & Eurocritical Approaches", "desc": "Interrogates how colonial power, secularism, and Protestant definitions of 'religion' shaped Western categories of Islamic studies (e.g., Talal Asad, Shahab Ahmed)."}, {"phase": 8, "era": "1970s–present", "name": "Internalist-Differentiation Approaches", "desc": "Studies Islamic traditions from within their own evolving internal debates, legal logics, and sectarian plurality rather than measuring them against an external norm."}], "arabiaContext": {"hubs": [{"name": "Mecca", "lat": 21.4225, "lng": 39.8262, "role": "Quraysh sanctuary (Kaaba) & caravan hub in the Hejaz", "power": "Hejaz"}, {"name": "Medina (Yathrib)", "lat": 24.4672, "lng": 39.6112, "role": "Agricultural oasis with Arab and Jewish tribes; site of the Hijra (622 CE)", "power": "Hejaz"}, {"name": "Constantinople", "lat": 41.0082, "lng": 28.9784, "role": "Eastern Roman (Byzantine) imperial capital", "power": "Byzantine"}, {"name": "Damascus", "lat": 33.5138, "lng": 36.2765, "role": "Major Syrian trade city; later Umayyad capital", "power": "Byzantine"}, {"name": "Jerusalem", "lat": 31.7683, "lng": 35.2137, "role": "Sacred Abrahamic center & first qibla", "power": "Byzantine"}, {"name": "Ctesiphon (Seleucia)", "lat": 33.0936, "lng": 44.5808, "role": "Sasanian Persian imperial capital on the Tigris", "power": "Persian"}, {"name": "Al-Hirah", "lat": 31.8833, "lng": 44.45, "role": "Capital of the Arab Lakhmid kingdom (Persian clients)", "power": "Persian"}, {"name": "Ghassanid Syria (Jabiya)", "lat": 32.89, "lng": 36.02, "role": "Arab Christian Ghassanid confederation (Byzantine clients)", "power": "Byzantine"}, {"name": "Marib / Himyar", "lat": 15.462, "lng": 45.325, "role": "South Arabian trade & hydraulic civilization", "power": "Himyar"}, {"name": "Axum", "lat": 14.1211, "lng": 38.7234, "role": "Christian Abyssinian kingdom; refuge of the First Migration (614/615 CE)", "power": "Axum"}], "sociology": {"Environment & Economy": ["Harsh physical environment acting as a social actor", "Wired psyche and naturalized ecological rhythms", "Nomadism (Bedouin mobility) & pastoralism (camels, horses, goats, sheep)", "Mercantilism connecting Nabataean and Silk Road caravan routes", "Peripheral to the Byzantine and Sasanian geopolitical great powers"], "Social Structure & Lineage": ["Tribalism and acute honor of lineages (nasab)", "Sacred truces and sanctuaries (Harams) enabling commerce", "Endemic inter-tribal raiding and warfare", "Ethnic supremacy, patriarchy, and patrilinealism", "Widespread slavery, clientage, and patronages (mawali)"], "Culture & Literacy": ["Flexible / lax pre-Islamic sexual and marital mores", "Limited literacy alongside Greek, Aramaic, and Safaitic scripts", "Exquisite oral culture centered on high-status Arabic poetry"]}, "religion": {"Ritual & Worldview": ["Mythogenic psychic context", "Idol worship and stone monumentalism around sanctuaries", "Magic, divination, superstitions, and soothsayers (kuhhan)", "Ancestor veneration and tribal memory"], "Taxonomic Debates & Neighbors": ["Paganism? Polytheism? Or potentially Henotheism (Allah as supreme creator above lesser mediators)?", "Presence of Jews, Christians, Sabians, and Zoroastrians (People of the Book)", "Hanifiyya: radical Abrahamic monotheists rejecting idols before Muhammad"], "Structural Absences Before Revelation": ["No universal, spatialized afterlife or Day of Judgment", "No universal divine law or codified commandments", "No institutionalized revealed religion or Arabian legacy of prophets"]}}, "propheticTimeline": [{"year": "569", "phase": "Birth to Revelation", "title": "Year of the Elephant", "detail": "Abraha's failed Aksumite expedition toward Mecca."}, {"year": "570", "phase": "Birth to Revelation", "title": "Birth of Prophet Muhammad", "detail": "Born into Banu Hashim of the Quraysh tribe in Mecca."}, {"year": "577–578", "phase": "Birth to Revelation", "title": "Orphanhood", "detail": "Deaths of his mother Aminah (577) and grandfather 'Abd al-Muttalib (578); raised by uncle Abu Talib."}, {"year": "595", "phase": "Birth to Revelation", "title": "Marriage to Khadijah", "detail": "Partnership with prominent Meccan merchant Khadijah bint Khuwaylid."}, {"year": "610", "phase": "Revelation to Hijra", "title": "First Revelation (Cave of Hira)", "detail": "Beginning of piecemeal Qur'anic revelation at age 40."}, {"year": "611–613", "phase": "Revelation to Hijra", "title": "Private & Public Da'wah", "detail": "Transition from intimate circle preaching (611) to open public proclamation in Mecca (613)."}, {"year": "614–615", "phase": "Revelation to Hijra", "title": "Migration to Abyssinia & Conversions", "detail": "First migration to Christian Axum (614); conversions of Hamza and 'Umar (615)."}, {"year": "616–619", "phase": "Revelation to Hijra", "title": "Boycott & Year of Sorrow", "detail": "Quraysh social/economic boycott (616–618); deaths of Khadijah and Abu Talib and journey to Ta'if (619)."}, {"year": "621–622", "phase": "Revelation to Hijra", "title": "Isra/Mi'raj & Pledges of 'Aqabah", "detail": "Night Journey & Ascension, Pledges of 'Aqabah, and the Hijra (migration) to Medina."}, {"year": "624–627", "phase": "Hijra Onwards", "title": "Badr, Uhud & Khandaq", "detail": "Decisive military confrontations between the Medinan community and Meccan Quraysh."}, {"year": "628", "phase": "Hijra Onwards", "title": "Treaty of Hudaybiyyah", "detail": "Diplomatic truce transforming Meccan-Medinan relations and opening Arabian alliances."}, {"year": "629–630", "phase": "Hijra Onwards", "title": "Conquest of Mecca & Tabuk", "detail": "Peaceful entry into Mecca and purification of the Kaaba (630); expedition to Tabuk."}, {"year": "631–632", "phase": "Hijra Onwards", "title": "Farewell Pilgrimage & Passing", "detail": "Farewell sermon (632) and death of the Prophet in Medina, igniting the question of succession."}], "decisionTree": {"id": "root", "label": "Muhammad", "note": "Every historical, theological, and sociological account of Islam begins with an explicit or implicit answer to the question of Prophetic reality.", "children": [{"id": "did-not-exist", "label": "Did Not Exist", "note": "Ultra-skeptical minority hypothesis questioning whether a historical Arabian prophet named Muhammad existed.", "children": [{"id": "umayyad-myth", "label": "Umayyad Myth (685–705)", "note": "Suggests 'Muhammad' ('the praised one') originated as a Christological epithet or imperial Umayyad construct under 'Abd al-Malik—widely rejected by mainstream historians due to early non-Islamic attestations (e.g., 634 CE Doctrina Jacobi) and radiocarbon-dated manuscripts."}]}, {"id": "existed", "label": "Existed Historically", "note": "Overwhelming historical consensus across Muslim and secular scholarship: Muhammad was a real 7th-century Arabian figure.", "children": [{"id": "no-transcendence", "label": "Did Not Claim Real Transcendence", "note": "Assumes Muhammad was a purely political or literary reformer whose followers later mythologized his message.", "children": [{"id": "symbolism", "label": "Symbolism Taken Literally", "note": "Reads vivid revelatory language as rhetorical metaphor that later audiences mistook for literal divine speech."}, {"id": "poet-leader", "label": "Poet-Leader Mistaken for Prophet", "note": "Views him as a charismatic Arabian unifier whose poetic cadence was retrospectively elevated into prophecy."}]}, {"id": "claimed-transcendence", "label": "Claimed Real Transcendence", "note": "Acknowledges that Muhammad genuinely presented his message as divine revelation—leading to nine distinct interpretive branches:", "children": [{"id": "mentally-ill", "label": "Mentally Ill", "note": "19th-century medicalizing / clinical-reductionist hypotheses (e.g., epilepsy) that struggle to explain coherent 23-year legal and poetic output."}, {"id": "pathologically-sane", "label": "Pathologically Sane", "note": "Extreme cognitive focus or altered visionary states operating alongside intact practical statecraft."}, {"id": "cunning-deceiver", "label": "Cunning Deceiver", "note": "Classic medieval polemical trope framing revelation as deliberate fraud for power—challenged by decades of persecution in Mecca."}, {"id": "noble-liar", "label": "Noble Liar", "note": "Platonic 'noble myth' reading: fabricating divine authority in order to unite fractured tribes under an ethical law."}, {"id": "porous-selfhood", "label": "Porous Selfhood", "note": "Drawing on Charles Taylor's A Secular Age: a pre-modern self genuinely open to cosmic and spiritual agencies beyond the modern 'buffered self.'"}, {"id": "satanic", "label": "Satanic", "note": "Traditional theological counter-claim acknowledging supernatural agency while attributing it to a malevolent source."}, {"id": "prophet", "label": "Prophet (Divine Revelation)", "note": "The confessional Islamic framework: authentic communication from God mediated through Gabriel to the final Messenger."}, {"id": "active-intellect", "label": "Active Intellect (Falsafa)", "note": "Al-Farabi and Ibn Sina's philosophical model: the prophet's perfected intellect conjoins with the cosmic Active Intellect and translates universal truth into symbolic language."}, {"id": "mystery", "label": "??? (Open / Apophatic)", "note": "Leaves open the epistemological limit of historical method—acknowledging what empirical inquiry can and cannot adjudicate."}]}]}]}, "dinDimensions": [{"id": "islam", "title": "Islam — Submission", "metaphor": "The Fortress (Outer Wall)", "axis": "Body • Activity • Enacted • Social", "specialists": "Fuqaha / Jurisprudence / Government", "chain": "Hadith → Isnad → Matn", "reality": "Social Reality — beyond the physical", "verse": "Qur'an 49:13 — 'We have created you from male and female and made you peoples and tribes that you may know one another.'", "color": "#1e293b"}, {"id": "iman", "title": "Iman — Faith", "metaphor": "The House (Interior Structure)", "axis": "Mind • Understanding • Articulated • Cognitive", "specialists": "Mutakallimun / Theologians / Philosophers", "chain": "Qur'an → Tafsir → Kalam", "reality": "Linguistic Reality — beyond the concrete", "verse": "Qur'an 3:190 — 'Indeed, in the creation of the heavens and the earth... are signs for those of understanding.'", "color": "#0d9488"}, {"id": "ihsan", "title": "Ihsan — Beauty & Excellence", "metaphor": "The Bedroom (Intimate Core)", "axis": "Heart • Love • Felt • Spiritual", "specialists": "Irfan / Sufis / Poets", "chain": "Seerah → Akhlaq → Batin", "reality": "Ultimate Reality — beyond ignorance", "verse": "Qur'an 2:156 — 'Indeed we belong to God, and indeed to Him we shall return.'", "color": "#d97706"}], "saqifahMatrix": {"columns": [{"id": "rafidi", "label": "Rafidi Shia", "accent": "#0f766e", "tag": "Radical Rejectionist Pole"}, {"id": "kabuli", "label": "Kabuli Shia", "accent": "#0284c7", "tag": "Critical / Conciliatory Shi'i Pole"}, {"id": "rashidun", "label": "Rashidun Sunnis", "accent": "#d97706", "tag": "Classical Sunni Consensus"}, {"id": "nasibi", "label": "Nasibi Sunnis", "accent": "#b91c1c", "tag": "Anti-Alid Pole"}], "rows": [{"dim": "Nature of Saqifah", "rafidi": "Planned in bad faith — a premeditated coup to divert succession from Imam Ali.", "kabuli": "Spontaneous in bad faith (or opportunistic seizure of authority).", "rashidun": "Spontaneous in good faith — an urgent meeting to prevent tribal civil war after the Prophet's passing.", "nasibi": "Legitimate rejection of Hashimid privilege; Ali had no special claim."}, {"dim": "Treatment of Imam Ali", "rafidi": "Threatening Ali directly with force to extract allegiance.", "kabuli": "Commanding Ali to comply with the newly formed consensus.", "rashidun": "Ali was initially hesitant/unwilling due to grief, then reconciled and cooperated.", "nasibi": "Ali is portrayed as reluctant, divisive, or politically uncooperative."}, {"dim": "Status of Fatima al-Zahra", "rafidi": "Fatima suffered fatal violence during the confrontation at her home.", "kabuli": "The household was threatened and deeply alienated over Fadak and succession.", "rashidun": "Fatima died of profound grief for her father; quietism and apologetic explanations offered regarding Fadak.", "nasibi": "Dismissive portrayal framing the household's claims as egotistic or unworthy."}, {"dim": "Allegiance (Bay'ah)", "rafidi": "Ali was led under duress and never gave genuine allegiance.", "kabuli": "Ali withheld allegiance during Fatima's lifetime and gave it afterward to preserve communal unity.", "rashidun": "Ali willingly gave bay'ah and served as a respected advisor to the first three caliphs.", "nasibi": "Ali gave allegiance only for ulterior or self-interested political reasons."}, {"dim": "Moral Assessment of Leadership", "rafidi": "Abu Bakr and Umar viewed as Machiavellian actors from the beginning.", "kabuli": "Abu Bakr and Umar viewed as companions corrupted by power after the Prophet's passing.", "rashidun": "Abu Bakr and Umar revered as righteous, exemplary Sahaba from the beginning.", "nasibi": "Ali evaluated negatively across multiple moral and political dimensions."}]}, "sunniComponents": [{"tab": "Kalam (Theology)", "items": [{"title": "Mu'tazilites", "dates": "Wasil ibn Ata (700–748)", "detail": "Rationalist theology defending divine justice ('adl), human free will, and the createdness of the Qur'an."}, {"title": "Ash'arites", "dates": "Abu al-Hasan al-Ash'ari (874–936)", "detail": "Synthesized scriptural fidelity with rational kalām; affirmed uncreated divine speech and occasionalist causality."}, {"title": "Maturidites", "dates": "Abu Mansur al-Maturidi (853–944)", "detail": "Central Asian Hanafi theological school giving greater scope to rational ethics alongside Ash'arism."}]}, {"tab": "Fiqh (Law)", "items": [{"title": "The Four Enduring Madhhabs", "dates": "700s–850s", "detail": "Abu Hanifa (699–767), Malik ibn Anas (711–795), al-Shafi'i (767–820), and Ahmad ibn Hanbal (780–855)."}, {"title": "Other Classical Schools", "dates": "800s–900s", "detail": "Dawud al-Zahiri (815–883), al-Tabari's Jariri school (839–923), plus Awza'i, Laythi, and Thawri lineages."}, {"title": "Modern Salafi Currents", "dates": "1700s/1900s–present", "detail": "Bypassing late madhhab consensus in favor of direct return to Qur'an, hadith, and early generations (salaf)."}]}, {"tab": "Hadith Canon", "items": [{"title": "Sahih al-Bukhari & Sahih Muslim", "dates": "810–875", "detail": "Al-Bukhari (810–870) and Muslim ibn al-Hajjaj (822–875): the two highest-authority Sunni collections."}, {"title": "The Four Sunan Collections", "dates": "817–915", "detail": "Sunan Abu Dawood (817–889), Jami' al-Tirmidhi (824–892), Sunan al-Nasa'i (829–915), and Sunan Ibn Majah (824–887)."}]}, {"tab": "Sufis & Falsafa", "items": [{"title": "Major Sufi Thinkers", "dates": "1100s–1600s", "detail": "Suhrawardi (d. 1191), Ibn 'Arabi (d. 1240), Jalal al-Din Rumi (d. 1273), and Ahmad Sirhindi (d. 1624)."}, {"title": "Falsafa vs. Theological Critique", "dates": "950–1328", "detail": "Al-Farabi (d. 950), Ibn Sina (d. 1037), and Ibn Rushd (d. 1198) in dialectical tension with al-Ghazali (d. 1111) and Ibn Taymiyyah (d. 1328)."}]}, {"tab": "Orthodoxy & Empires", "items": [{"title": "Sunni Recentering (11th c.)", "dates": "800s–1092", "detail": "Consolidation of madrasa-backed Sunni orthodoxy under Seljuk vizier Nizam al-Mulk (1072–1092) and the Nizamiyya network."}, {"title": "Major Sunni Polities", "dates": "632–1924", "detail": "Rashidun (632–661), Umayyad (661–750; Cordoba to 1031), Abbasid (750–1258), Mamluk (1258–1517), and Ottoman (1517–1924)."}]}], "sunniRevelationPositions": [{"school": "Mu'tazili", "figures": "'Abd al-Jabbar", "principle": "God's Speech is a created and generated arrangement of sounds and letters indicating God's just will (command, prohibition, information).", "product": "The Arabic Qur'an is the created reproduction (hikaya) of God's created speech.", "process": "God creates Arabic sounds and letters; angels hear and reproduce it for the Prophet; the Prophet recites it verbatim.", "relation": "God's created speech is reproduced as the recitation of the Arabic Qur'an."}, {"school": "Ash'ari", "figures": "al-Baqillani, al-Juwayni, al-Ghazali", "principle": "God's Speech is an uncreated, eternal inner attribute (kalam nafsi) subsisting in God's Essence.", "product": "The Arabic Qur'an is the created recitation (qira'a) or indicator (dalala) of God's uncreated speech.", "process": "God causes Gabriel to hear His eternal speech and creates understanding of the Arabic composition (nazm); Gabriel recites to the Prophet.", "relation": "God's uncreated speech is recited and heard with the recitation of the Arabic Qur'an."}, {"school": "Maturidi", "figures": "al-Pazdawi, al-Nasafi", "principle": "God's Speech is an uncreated, eternal attribute subsisting in God's Essence.", "product": "The Arabic Qur'an is the created composition (manzum) or expression ('ibara) of God's uncreated speech.", "process": "God composes the Arabic Qur'an in the Guarded Tablet or causes Gabriel to hear it with sounds and letters; Gabriel recites to the Prophet.", "relation": "God's uncreated speech is recited and heard through the recitation of the Arabic Qur'an."}, {"school": "Hanbali / Athari", "figures": "Qadiri Creed, Abu Ya'la", "principle": "God's Speech is an uncreated, eternal attribute of sounds and letters subsisting in God's Essence.", "product": "The Arabic Qur'an is ontologically identical to God's uncreated speech, while containing order and sequence.", "process": "God recites the uncreated Arabic Qur'an to Gabriel; Gabriel recites it to the Prophet; the Prophet recites it verbatim.", "relation": "God's uncreated speech is identical to the recitation of the Arabic Qur'an and heard from the reciter."}], "shiaSpectrum": [{"name": "Qizilbash", "pos": 6, "zone": "Divinity / High Cosmology", "desc": "Early Safavid militant Sufi brotherhoods expressing ecstatic devotion that bordered on seeing the Shah/Imam as a direct divine manifestation."}, {"name": "Nusayri (Alawi)", "pos": 15, "zone": "Divinity / High Cosmology", "desc": "Esoteric tradition tracing to Ibn Nusayr (9th c.), interpreting Imam Ali within a cosmic triad of meaning (ma'na), name (ism), and gate (bab)."}, {"name": "Kaysanite", "pos": 25, "zone": "Messianic / Esoteric", "desc": "Early followers of Muhammad ibn al-Hanafiyyah and Abu Hashim; pioneered ideas of Mahdism, occultation (ghayba), and return (raj'a)."}, {"name": "Sahabiyyah / Early Ghulat", "pos": 35, "zone": "Messianic / Esoteric", "desc": "Early Kufan circles attributing superhuman knowledge, light-substance, or miraculous powers to the Imams."}, {"name": "Isma'ili", "pos": 47, "zone": "Neoplatonic Cosmology", "desc": "Links the living Imam to cosmic intellects (Kuni/Qadar / Universal Intellect) as bearer of esoteric interpretation (ta'wil)."}, {"name": "Mufawwida", "pos": 58, "zone": "Delegated Creation", "desc": "Held that God created the Prophet and Imams first and delegated the governance or creation of the cosmos to them."}, {"name": "Sufi / Irfan", "pos": 70, "zone": "Philosophical & Mystical", "desc": "Twelver philosophical mysticism (e.g., Mulla Sadra, Ibn 'Arabi reception) viewing the Imam as the Perfect Human (al-insan al-kamil) without collapsing Creator into creature."}, {"name": "Muqassira", "pos": 82, "zone": "Humanist / Minimalist", "desc": "Label used by classical Twelver critics for scholars who restricted the Imams' miraculous or cosmological attributes in favor of human fallibility or pure scholarly status."}, {"name": "Zaydi", "pos": 93, "zone": "Humanity / Legal-Political", "desc": "Rejects occultation and supernatural infallibility; any learned, just Alid descendant who rises against tyranny can claim the Imamate."}], "twelverPhases": [{"num": 1, "span": "610 / 632–713", "title": "Proto-Shi'ism", "desc": "Formative Alid loyalties from Medina and Kufa through the martyrdom of Husayn at Karbala (680) and Imam Zayn al-Abidin."}, {"num": 2, "span": "713–765", "title": "Imamate Disclosures", "desc": "Articulation of explicit Imami theology, legal principles, and scholarly circles under Imams Muhammad al-Baqir and Ja'far al-Sadiq."}, {"num": 3, "span": "765–874", "title": "Multiple Imami Communities", "desc": "Proliferation of competing succession networks (Isma'ilis, Waqifa, Fathiyya, Musawiyya) alongside the Baghdad-Medina-Qum scholars."}, {"num": 4, "span": "873–941", "title": "Minor & Major Occultation", "desc": "Mediation through the Four Deputies (874–941) followed by the onset of the Major Occultation (al-Ghayba al-Kubra)."}, {"num": 5, "span": "941–1058", "title": "Al-Hayra: Confusion, Rationality & Textualization", "desc": "Buyid-era Baghdad flourishing: al-Kulayni, Ibn Babawayh, al-Shaykh al-Mufid, and al-Tusi canonize hadith and rationalist theology."}, {"num": 6, "span": "1058–1300", "title": "Consolidation, Canonization & Systematization", "desc": "Rise of the Hillah school (al-Muhaqqiq al-Hilli, al-'Allama al-Hilli) and Nasir al-Din al-Tusi's philosophical synthesis."}, {"num": 7, "span": "1325–1500", "title": "Period of Existential Survival", "desc": "Dispersed Shi'i centers in Jabal 'Amil, Najaf, Bahrain, and Khorasan navigating post-Mongol polities and Sufi-Shi'i convergence."}, {"num": 8, "span": "1500s–present", "title": "Safavid Transformations", "desc": "State establishment of Twelver Shi'ism in Iran, the School of Isfahan (Mir Damad, Mulla Sadra), and the triumph of Usuli clerical authority."}, {"num": 9, "span": "1500s–present", "title": "South Asian Shi'ism", "desc": "Deccan sultanates (Golconda, Bijapur), Awadh (Lucknow), and vibrant Urdu elegiac, poetic, and Muharram devotional traditions."}, {"num": 10, "span": "1979–present", "title": "Iranian Revolution & Shi'i Revival", "desc": "Institutionalization of Wilayat al-Faqih in Iran alongside competing quietist marja'iyya centers in Najaf."}, {"num": 11, "span": "2003–present", "title": "Global Shi'i Clusters", "desc": "Post-2003 Iraq, digital transnational networks, diaspora communities in North America and Europe, and plural contemporary identities."}], "globalPopulations": [{"country": "Indonesia", "lat": -2.5, "lng": 118.0, "popM": 236, "region": "Southeast Asia", "share": "87%"}, {"country": "Pakistan", "lat": 30.37, "lng": 69.35, "popM": 233, "region": "South Asia", "share": "96%"}, {"country": "India", "lat": 20.59, "lng": 78.96, "popM": 204, "region": "South Asia", "share": "14%"}, {"country": "Bangladesh", "lat": 23.68, "lng": 90.35, "popM": 154, "region": "South Asia", "share": "91%"}, {"country": "Nigeria", "lat": 9.08, "lng": 8.67, "popM": 110, "region": "Sub-Saharan Africa", "share": "51%"}, {"country": "Egypt", "lat": 26.82, "lng": 30.8, "popM": 98, "region": "Middle East & N. Africa", "share": "90%"}, {"country": "Iran", "lat": 32.43, "lng": 53.69, "popM": 86, "region": "Middle East & N. Africa", "share": "99%"}, {"country": "Turkey", "lat": 38.96, "lng": 35.24, "popM": 83, "region": "Middle East & N. Africa", "share": "98%"}, {"country": "Algeria", "lat": 28.03, "lng": 1.66, "popM": 44, "region": "Middle East & N. Africa", "share": "99%"}, {"country": "Sudan", "lat": 12.86, "lng": 30.22, "popM": 43, "region": "Sub-Saharan Africa", "share": "91%"}, {"country": "Iraq", "lat": 33.22, "lng": 43.68, "popM": 42, "region": "Middle East & N. Africa", "share": "97%"}, {"country": "Afghanistan", "lat": 33.94, "lng": 67.71, "popM": 40, "region": "South / Central Asia", "share": "99%"}, {"country": "Morocco", "lat": 31.79, "lng": -7.09, "popM": 37, "region": "Middle East & N. Africa", "share": "99%"}, {"country": "Ethiopia", "lat": 9.14, "lng": 40.49, "popM": 36, "region": "Sub-Saharan Africa", "share": "31%"}, {"country": "Saudi Arabia", "lat": 23.89, "lng": 45.08, "popM": 33, "region": "Middle East & N. Africa", "share": "93%"}, {"country": "Uzbekistan", "lat": 41.38, "lng": 64.59, "popM": 32, "region": "Central Asia", "share": "96%"}, {"country": "Yemen", "lat": 15.55, "lng": 48.52, "popM": 32, "region": "Middle East & N. Africa", "share": "99%"}, {"country": "China", "lat": 35.86, "lng": 104.19, "popM": 25, "region": "East Asia", "share": "2%"}, {"country": "Malaysia", "lat": 4.21, "lng": 101.98, "popM": 21, "region": "Southeast Asia", "share": "63%"}, {"country": "Russia", "lat": 55.75, "lng": 49.1, "popM": 20, "region": "Eurasia / Europe", "share": "14%"}, {"country": "Tanzania", "lat": -6.37, "lng": 34.89, "popM": 22, "region": "Sub-Saharan Africa", "share": "35%"}, {"country": "Senegal", "lat": 14.5, "lng": -14.45, "popM": 17, "region": "Sub-Saharan Africa", "share": "96%"}, {"country": "France", "lat": 46.23, "lng": 2.21, "popM": 6, "region": "Europe", "share": "9%"}, {"country": "Germany", "lat": 51.17, "lng": 10.45, "popM": 5.5, "region": "Europe", "share": "6.5%"}, {"country": "United Kingdom", "lat": 54.0, "lng": -2.0, "popM": 4.0, "region": "Europe", "share": "6%"}, {"country": "United States", "lat": 39.83, "lng": -98.58, "popM": 4.5, "region": "North America", "share": "1.3%"}], "selfTypology": [{"group": "Minimalist View", "accent": "#0284c7", "summary": "Locates selfhood in the minimal pre-reflective first-person perspective of conscious experience.", "items": ["Phenomenological self (e.g., Dan Zahavi et al.) — the irreducible 'for-me-ness' of experience."]}, {"group": "The In-Between", "accent": "#0d9488", "summary": "A rich middle spectrum modeling the self through substance, story, embodiment, memory, or brain processes.", "items": ["Substantialist view (enduring soul or metaphysical substance)", "Non-substantialist view (relational or process-based continuity)", "Narrative view (self constituted through autobiographical storytelling)", "Ownership view (agency and appropriation of thoughts/actions)", "Embodied self (cognition rooted in bodily sensation and habit)", "Selves view ('pearl on a string' — episodic conscious selves)", "Neuro-scientific view (emergent neural integration)"]}, {"group": "Maximalist View", "accent": "#d97706", "summary": "Grounds the deepest self in cosmic or divine reality, transcending the narrow ego.", "items": ["Advaita Vedanta (non-dual Atman–Brahman unity)", "Neo-Platonism (ascent of the soul toward the One)", "Sufi / Islamic metaphysics (fana' and baqa' — polishing the heart's mirror toward ultimate reality)"]}, {"group": "No-Self / Fragmented Self", "accent": "#7c3aed", "summary": "Deconstructs the unified self as an illusion, linguistic effect, or shifting bundle of perceptions.", "items": ["Buddhist no-self doctrines (anatta / anatman)", "Bundle theory (e.g., David Hume)", "Analytic denial of enduring personal identity (e.g., Derek Parfit)", "Post-modern varieties (e.g., Lacan, Foucault, Judith Butler et al.)"]}], "genealogies": {"qurayshClans": {"name": "Quraysh Tribe (>230 CE)", "sub": "9–14 Clans", "role": "clan", "children": [{"name": "Ka'b (c. 305 CE)", "sub": "Ancestral Patriarch", "role": "ancestor", "children": [{"name": "Murrah (333–393)", "sub": "m. Asma & Hind", "role": "ancestor", "children": [{"name": "Taym (via Asma)", "sub": "Banu Taym", "role": "clan", "children": [{"name": "Abu Bakr (573–634)", "sub": "1st Rashidun Caliph", "role": "sunni"}]}, {"name": "Yaqazah (via Asma)", "sub": "Makhzum / Maternal Link", "role": "clan"}, {"name": "Kilab (via Hind)", "sub": "Meccan Lineage", "role": "ancestor", "children": [{"name": "Qusayy (400–480)", "sub": "Unifier of Mecca", "role": "ancestor", "children": [{"name": "Hashim (464–497)", "sub": "Banu Hashim", "role": "hashim", "children": [{"name": "Muhammad (570–632)", "sub": "Prophet of Islam", "role": "prophet"}]}]}]}]}, {"name": "Adi (333–393)", "sub": "Banu Adi", "role": "clan", "children": [{"name": "Umar (583–644)", "sub": "2nd Rashidun Caliph", "role": "sunni"}]}]}]}, "abdManafSplit": {"name": "Abd Manaf (446–500)", "sub": "Key Dynastic Fork", "role": "ancestor", "children": [{"name": "'Abd Shams (b. 469)", "sub": "Umayyad Branch", "role": "umayyad", "children": [{"name": "Abu Sufyan (565–653)", "sub": "Meccan Leader", "role": "umayyad", "children": [{"name": "Mu'awiya (600–680)", "sub": "Founder of Umayyad Caliphate", "role": "umayyad", "children": [{"name": "Sufyanids (661–684)", "sub": "Mu'awiya I, Yazid I, Mu'awiya II", "role": "umayyad"}]}]}, {"name": "Marwan (623–685)", "sub": "Marwanid Line", "role": "umayyad", "children": [{"name": "Marwanids (684–1025)", "sub": "Damascus & Cordoba Umayyads", "role": "umayyad"}]}, {"name": "Uthman (573–656)", "sub": "3rd Rashidun Caliph", "role": "sunni"}]}, {"name": "Hashim (469–497)", "sub": "Banu Hashim (via 'Abd al-Muttalib)", "role": "hashim", "children": [{"name": "Abu Talib (535–619)", "sub": "Protector of Muhammad", "role": "hashim", "children": [{"name": "Ali (600–661)", "sub": "4th Caliph / 1st Imam", "role": "shia", "children": [{"name": "Ahl al-Bayt Imams (600–941)", "sub": "via Ali & Fatima", "role": "shia"}]}]}, {"name": "Abdallah (546–570)", "sub": "Father of the Prophet", "role": "hashim", "children": [{"name": "Muhammad (570–632)", "sub": "Prophet of Islam", "role": "prophet", "children": [{"name": "Fatima (605–632)", "sub": "m. Ali ibn Abi Talib", "role": "shia"}]}]}, {"name": "Al-Abbas (565–653)", "sub": "Abbasid Line", "role": "abbasid", "children": [{"name": "As-Saffah (721–754)", "sub": "1st Abbasid Caliph", "role": "abbasid", "children": [{"name": "Abbasids (750–1258)", "sub": "Baghdad Caliphate", "role": "abbasid"}]}]}]}]}, "alidEarly": {"name": "Ali (600–661) & Ahl al-Bayt", "sub": "m. Fatima (605–632) & Khawlah bint Ja'far", "role": "shia", "children": [{"name": "Hasan (625–679)", "sub": "2nd Imam (via Fatima)", "role": "shia", "children": [{"name": "Hasanids", "sub": "Activist Medinan Line", "role": "clan", "children": [{"name": "Muhammad al-Nafs al-Zakiyya & Ibrahim (762–763)", "sub": "Revolt vs. Abbasids", "role": "clan"}, {"name": "Al-Husayn of Fakhkh (786)", "sub": "Idrisid / Zaydi Links", "role": "clan"}, {"name": "Zanj Rebellion Claims (869–883)", "sub": "Southern Iraq Uprising", "role": "clan"}]}]}, {"name": "Husayn (626–680)", "sub": "3rd Imam — Karbala (via Fatima)", "role": "shia", "children": [{"name": "Ali Zayn al-Abidin (659–713)", "sub": "4th Imam", "role": "shia", "children": [{"name": "Zayd (695–740)", "sub": "via Jayda al-Sindhi → Zaydiyyah", "role": "sunni", "children": [{"name": "Yahya & Zaydi Imams (d. 860+)", "sub": "Tabaristan & Yemen", "role": "sunni"}]}, {"name": "Muhammad al-Baqir (677–733)", "sub": "5th Imam (via Fatima bint Hasan)", "role": "shia", "children": [{"name": "Ja'far al-Sadiq (702–765)", "sub": "6th Imam — Pivotal Hub (see Tree 2)", "role": "prophet"}]}]}]}, {"name": "Muhammad ibn al-Hanafiyyah (637–700)", "sub": "via Khawlah bint Ja'far", "role": "abbasid", "children": [{"name": "Mukhtar (622–687) & Kaysanites", "sub": "Early Messianic Mahdism", "role": "abbasid"}, {"name": "Abu Hashim (d. 716)", "sub": "Transferred Testament (Wasiyya)", "role": "abbasid", "children": [{"name": "Wasil ibn Ata (700–748)", "sub": "Link to Early Mu'tazila", "role": "sunni"}, {"name": "Muhammad ibn al-Abbas (680–744)", "sub": "Hashimiyya Da'wa → Abbasids", "role": "abbasid", "children": [{"name": "As-Saffah (722–754) & Al-Mahdi (745–785)", "sub": "Abbasid Revolution (750 CE)", "role": "abbasid"}]}]}]}]}, "jafarBranching": {"name": "Ja'far al-Sadiq (702–765)", "sub": "6th Imam — Major Succession Divergence", "role": "prophet", "children": [{"name": "Abdullah al-Aftah (718–766)", "sub": "via Fatima", "role": "clan", "children": [{"name": "Al-Fathiyya", "sub": "Historical Early Imami Group", "role": "clan"}]}, {"name": "Isma'il (719–762)", "sub": "via Fatima", "role": "sunni", "children": [{"name": "Isma'ilis (Seveners)", "sub": "Fatimid & Esoteric Branches", "role": "sunni", "children": [{"name": "Qaramita (9th–10th c.)", "sub": "Eastern Arabian Movement", "role": "clan"}, {"name": "Nizari Isma'ilis", "sub": "Alamut → Aga Khan Lineage", "role": "sunni"}, {"name": "Druze (11th c.)", "sub": "Post-Fatimid Offshoot (al-Hakim)", "role": "clan"}, {"name": "Musta'li → Tayyibi → Bohras", "sub": "Dawoodi, Sulaimani, Alavi", "role": "sunni"}]}]}, {"name": "Musa al-Kazim (745–799)", "sub": "via Hamidah — 7th Twelver Imam", "role": "shia", "children": [{"name": "The Waqifa (Stoppers)", "sub": "Stopped Imamate at Musa", "role": "clan"}, {"name": "Ali al-Rida (765–818)", "sub": "8th Imam (→ Jawad → Hadi)", "role": "shia", "children": [{"name": "Hasan al-Askari (846–874)", "sub": "11th Imam", "role": "shia", "children": [{"name": "Ibn Nusayr → Alawites", "sub": "Esoteric Bab Lineage", "role": "abbasid"}, {"name": "Ja'farites / Muhammadiyya", "sub": "Alternate 874 Claims", "role": "clan"}, {"name": "4 Deputies (874–941)", "sub": "Minor Occultation", "role": "shia", "children": [{"name": "Twelver Shi'ism (Ithna 'Ashari)", "sub": "Usuli, Akhbari & Shaykhi Schools", "role": "shia"}]}]}]}]}, {"name": "Muhammad al-Dibaj (746–815)", "sub": "via Hamidah", "role": "clan", "children": [{"name": "Shumaytiyyah", "sub": "Minor Early Branch", "role": "clan"}]}]}}};
+
+    let APP = null;
+    let currentChapter = 1;
+    let projectorMode = false;
+    let arabiaMap = null, arabiaMapInit = false;
+    let worldMap = null, worldMapInit = false;
+    const caseVotes = {};
+    const epistChecked = new Set(["Parents and Family", "Formal Education Institutions", "Scriptures and Religious Texts"]);
+    let saqifahFocus = "all";
+    let sunniCompIdx = 0;
+    let selectedDin = "islam";
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const s = String(url).trim();
+      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function extractStartSec(url, fallbackSec) {
+      if (fallbackSec && Number(fallbackSec) > 0) return Number(fallbackSec);
+      if (!url) return 0;
+      const m = String(url).match(/[?&](?:t|start)=(\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function formatClipTime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${h}:${pad(m)}:${pad(rem)}` : `${m}:${pad(rem)}`;
+    }
+
+    function renderClipCard(clip) {
+      const ytId = extractYouTubeId(clip.youtubeUrl);
+      const start = extractStartSec(clip.youtubeUrl, clip.startSeconds);
+      const watchHref = ytId ? `https://www.youtube.com/watch?v=${ytId}${start ? "&t=" + start + "s" : ""}` : "";
+      const timeBadge = start > 0 ? ` &bull; ${formatClipTime(start)}` : "";
+      const mediaHtml = ytId
+        ? `<div class="clip-embed-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0${start ? "&start=" + start : ""}" title="${clip.title.replace(/"/g, "&quot;")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+           </div>`
+        : `<div class="clip-placeholder">
+            <div class="clip-play-circle">&#x25B6;</div>
+            <div>
+              <div style="font-weight:700;font-size:13.5px;color:#ffffff">Seminar Video Slot Ready</div>
+              <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">${clip.source}</div>
+              <div style="font-size:11px;color:#93c5fd;margin-top:5px">Add YouTube URL to <code>data/islam-data.json</code> &rarr; <code>"${clip.id}"</code></div>
+            </div>
+           </div>`;
+
+      return `
+        <article class="clip-card">
+          <div class="clip-header">
+            <strong style="font-size:14px;color:var(--indigo-deep)">${clip.title}</strong>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="clip-tag">Slide ${clip.slide}${timeBadge}</span>
+              ${watchHref ? `<a href="${watchHref}" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap" title="Open directly on YouTube at timestamp">YouTube &#x2197;</a>` : ""}
+            </div>
+          </div>
+          ${mediaHtml}
+          <div class="clip-prompt"><strong>Seminar Prompt:</strong> ${clip.prompt}</div>
+        </article>`;
+    }
+
+    // 1. Starfield Constellation Hero (D3 SVG)
+    function renderStarfield() {
+      const svg = d3.select("#starfield-svg");
+      svg.selectAll("*").remove();
+      const w = 1000, h = 320;
+      svg.attr("viewBox", `0 0 ${w} ${h}`).attr("preserveAspectRatio", "xMidYMid slice");
+
+      const stars = [
+        [80,60],[160,95],[235,55],[310,120],[420,75],[505,135],[590,65],[685,110],[770,58],[865,125],[930,72],
+        [130,210],[220,180],[340,240],[455,205],[560,255],[670,210],[785,245],[890,215],
+        [615,155],[735,168],[830,175],[270,130],[380,155],[490,48]
+      ];
+      const links = [
+        [0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],
+        [11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],
+        [5,19],[19,20],[20,21],[21,9],[3,22],[22,23],[4,24]
+      ];
+
+      links.forEach(([a, b]) => {
+        svg.append("line")
+          .attr("x1", stars[a][0]).attr("y1", stars[a][1])
+          .attr("x2", stars[b][0]).attr("y2", stars[b][1])
+          .attr("stroke", "#fbbf24").attr("stroke-opacity", 0.32).attr("stroke-width", 1);
+      });
+      stars.forEach(([x, y], i) => {
+        svg.append("circle")
+          .attr("cx", x).attr("cy", y)
+          .attr("r", i % 4 === 0 ? 3.2 : 2)
+          .attr("fill", i % 3 === 0 ? "#fde68a" : "#ffffff")
+          .attr("opacity", 0.85);
+      });
+    }
+
+    // Chapter 1 Rendering
+    function renderChapter1() {
+      renderStarfield();
+
+      document.getElementById("maxims-grid").innerHTML = APP.maxims.map(m => `
+        <div class="maxim-card">
+          <div class="maxim-meta">MAXIM ${m.num} &bull; ${m.title.toUpperCase()}</div>
+          <blockquote>&ldquo;${m.quote}&rdquo;</blockquote>
+          <div style="font-size:12px;font-weight:700;color:var(--indigo-deep)">&mdash; ${m.author} (${m.dates})</div>
+          <div style="font-size:11px;color:var(--muted)">${m.role}</div>
+          <div class="maxim-takeaway">${m.takeaway}</div>
+        </div>
+      `).join("");
+
+      const sectGrid = document.getElementById("sect-overview-grid");
+      sectGrid.innerHTML = APP.sectOverview.map((fam, fi) => `
+        <div class="sect-family-card" style="border-left-color:${fam.color}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px;color:var(--indigo-deep)">${fam.family}</strong>
+            <span class="pill" style="background:${fam.color}18;color:${fam.color};border-color:${fam.color}44">${fam.branches.length} listed</span>
+          </div>
+          <p style="font-size:12px;color:var(--slate);margin-top:4px">${fam.summary}</p>
+          <div class="sect-chips">
+            ${fam.branches.map((b, bi) => `<button type="button" class="sect-chip" data-fi="${fi}" data-bi="${bi}">${b.name}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      sectGrid.querySelectorAll(".sect-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sectGrid.querySelectorAll(".sect-chip").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          const fam = APP.sectOverview[btn.dataset.fi];
+          const br = fam.branches[btn.dataset.bi];
+          document.getElementById("sect-detail-banner").innerHTML =
+            `<strong>${br.name}</strong> <span class="pill" style="margin-left:6px">${fam.family}</span><div style="margin-top:4px">${br.note}</div>`;
+        });
+      });
+
+      renderPerception("duck");
+      renderEpistemology();
+    }
+
+    function renderPerception(mode) {
+      const stage = document.getElementById("perception-stage");
+      if (mode === "duck") {
+        stage.innerHTML = `
+          <div style="font-weight:700;color:var(--indigo-deep);font-size:14px">Aspect-Seeing: Duck or Rabbit?</div>
+          <svg viewBox="0 0 280 140" style="width:100%;max-width:260px;margin:4px auto;display:block">
+            <rect width="280" height="140" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+            <path d="M95,62 C110,36 165,32 190,56 C205,70 202,98 175,112 C142,126 105,116 95,94 L35,84 L38,72 L92,70 L36,56 L42,46 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="122" cy="68" r="5.5" fill="#0f172a"/>
+            <circle cx="123.5" cy="66.5" r="1.8" fill="#ffffff"/>
+            <text x="140" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">&larr; Duck beak (left) &bull; Rabbit ears (left) &rarr;</text>
+          </svg>
+          <p style="font-size:12.5px;color:#334155">The exact same historical evidence (a verse, a ruling, a succession account) flips cleanly into two coherent yet incompatible gestalts depending on the observer&rsquo;s interpretive frame.</p>`;
+      } else if (mode === "elephant") {
+        stage.innerHTML = `
+          <div style="font-weight:700;color:var(--indigo-deep);font-size:14px">The Elephant in the Dark (Rumi / South Asian Parable)</div>
+          <p style="font-size:13px;color:#334155;line-height:1.6">Each observer grasps a real part—a trunk (pipe), an ear (fan), a leg (pillar), a flank (wall)—and mistakes a partial, situated contact for the whole creature. In Rumi&rsquo;s <em>Masnavi</em>, the conflict dissolves only when someone brings a candle of perspective.</p>
+          <div class="pill" style="align-self:flex-start;background:#fef3c7;border-color:#fde68a;color:#92400e">Sociological Lesson: Situated knowledge is partial, not fabricated.</div>`;
+      } else {
+        stage.innerHTML = `
+          <div style="font-weight:700;color:var(--indigo-deep);font-size:14px">Epistemic Humility &mdash; Qur&rsquo;an 3:66</div>
+          <blockquote style="font-size:14px;font-style:italic;color:#0f172a;border-left:3px solid var(--gold);padding-left:12px;line-height:1.6">
+            &ldquo;You argue about things of which you have some knowledge, but why do you argue about things of which you know nothing? Allah knows while you do not.&rdquo;
+          </blockquote>
+          <p style="font-size:12.5px;color:#334155">Separating what we genuinely know from what we inherit unexamined is the starting discipline of both classical Islamic epistemology and modern sociology.</p>`;
+      }
+    }
+
+    function renderEpistemology() {
+      const grid = document.getElementById("epist-grid");
+      grid.innerHTML = APP.epistemologySources.map(s => {
+        const chk = epistChecked.has(s.name);
+        return `<label class="epist-item${chk ? " checked" : ""}">
+          <input type="checkbox" ${chk ? "checked" : ""} data-ep="${s.name.replace(/"/g, "&quot;")}" />
+          <span>${s.name}</span>
+        </label>`;
+      }).join("");
+
+      grid.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          if (inp.checked) epistChecked.add(inp.dataset.ep);
+          else epistChecked.delete(inp.dataset.ep);
+          renderEpistemology();
+        });
+      });
+
+      const cats = ["Social & Relational", "Institutional & Scholarly", "Textual & Ritual", "Personal & Reflective"];
+      const total = Math.max(1, epistChecked.size);
+      document.getElementById("epist-bars").innerHTML = cats.map(c => {
+        const cnt = APP.epistemologySources.filter(s => s.category === c && epistChecked.has(s.name)).length;
+        const pct = Math.round((cnt / total) * 100);
+        return `<div class="epist-bar-pill">
+          <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px"><span>${c}</span><span>${cnt}</span></div>
+          <div style="height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--indigo-mid)"></div></div>
+        </div>`;
+      }).join("");
+    }
+
+    // Chapter 2: Boundary Cases
+    function renderChapter2() {
+      const grid = document.getElementById("boundary-cases-grid");
+      grid.innerHTML = APP.boundaryCases.map(c => {
+        const v = caseVotes[c.id] || "";
+        return `
+          <article class="case-card">
+            <div class="case-head">
+              <div class="case-badge" style="background:${c.accent}">${c.monogram}</div>
+              <div>
+                <div style="font-weight:700;font-size:14.5px;color:var(--indigo-deep)">${c.name}</div>
+                <div style="font-size:11.5px;color:var(--muted)">${c.dates} &bull; ${c.role}</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div style="font-size:12px;font-weight:700;color:var(--slate)">Seminar Prompt: ${c.question}</div>
+              <div class="vote-row">
+                <button type="button" class="vote-btn${v === "yes" ? " active-yes" : ""}" data-cid="${c.id}" data-v="yes">Yes</button>
+                <button type="button" class="vote-btn${v === "contested" ? " active-contested" : ""}" data-cid="${c.id}" data-v="contested">Contested</button>
+                <button type="button" class="vote-btn${v === "no" ? " active-no" : ""}" data-cid="${c.id}" data-v="no">No</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <button type="button" class="btn btn-light" style="padding:4px 9px;font-size:11.5px" data-toggle-note="${c.id}">Why Contested?</button>
+                ${c.atlasNode ? `<a href="${APP.meta.atlasUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--accent);font-weight:600;text-decoration:none">In Networks Atlas &#x2197;</a>` : `<span style="font-size:11px;color:var(--muted)">${c.region}</span>`}
+              </div>
+              <div class="case-notes" id="cnote-${c.id}">
+                <div><strong>Self / Institutional Claim:</strong> ${c.embraced}</div>
+                <div style="margin-top:6px"><strong>Boundary Tension:</strong> ${c.contested}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".vote-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          caseVotes[btn.dataset.cid] = btn.dataset.v;
+          renderChapter2();
+          const noteEl = document.getElementById("cnote-" + btn.dataset.cid);
+          if (noteEl) noteEl.classList.add("open");
+        });
+      });
+
+      grid.querySelectorAll("[data-toggle-note]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById("cnote-" + btn.dataset.toggleNote);
+          if (el) el.classList.toggle("open");
+        });
+      });
+
+      document.getElementById("def-reveal-box").innerHTML = `
+        <div class="def-reveal">
+          <div class="grid-2">
+            <div>
+              <h4>Islam Is&hellip;</h4>
+              <ul>${APP.workingDefinition.islam.map(li => `<li>${li}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <h4>Muslims Are&hellip;</h4>
+              <ul>${APP.workingDefinition.muslims.map(li => `<li>${li}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Chapter 3: Sources & Historiography
+    function renderSourcesCatalog(filter) {
+      const items = [];
+      if (filter === "all" || filter === "textual") APP.sourcesCatalog.textual.forEach(x => items.push({...x, badge: "Textual Genre", col: "#1e293b"}));
+      if (filter === "all" || filter === "mobile") APP.sourcesCatalog.mobile.forEach(x => items.push({...x, badge: "Mobile Thing", col: "#0d9488"}));
+      if (filter === "all" || filter === "immobile") APP.sourcesCatalog.immobile.forEach(x => items.push({...x, badge: "Immobile Thing", col: "#d97706"}));
+
+      document.getElementById("sources-catalog-grid").innerHTML = items.map(it => `
+        <div style="border:1px solid var(--border);border-top:3px solid ${it.col};border-radius:9px;padding:12px 14px;background:#fff">
+          <span class="pill" style="background:${it.col}16;color:${it.col};border-color:${it.col}44;margin-bottom:6px">${it.badge}</span>
+          <div style="font-weight:700;font-size:13.5px;color:var(--indigo-deep)">${it.title}</div>
+          <p style="font-size:12px;color:var(--slate);margin-top:4px">${it.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderSourcesTimeline() {
+      const svg = d3.select("#sources-timeline-svg");
+      svg.selectAll("*").remove();
+      const w = 940, h = 195;
+      svg.attr("width", w).attr("height", h);
+      const pad = { l: 55, r: 55 };
+      const x = d3.scaleLinear().domain([620, 960]).range([pad.l, w - pad.r]);
+      const yBase = 110;
+
+      // Abbasid shaded zone (750–960)
+      svg.append("rect")
+        .attr("x", x(750)).attr("y", 18).attr("width", x(960) - x(750)).attr("height", 142)
+        .attr("rx", 8).attr("fill", "#fef3c7").attr("opacity", 0.55);
+      svg.append("text")
+        .attr("x", x(855)).attr("y", 34).attr("text-anchor", "middle")
+        .attr("font-size", "11px").attr("font-weight", "700").attr("fill", "#b45309")
+        .text("ABBASID ERA (750 CE ONWARD) — MAJORITY OF EARLIEST EXTANT SOURCES");
+
+      // Axis line
+      svg.append("line").attr("x1", pad.l).attr("x2", w - pad.r).attr("y1", yBase).attr("y2", yBase)
+        .attr("stroke", "#94a3b8").attr("stroke-width", 2);
+
+      [632, 700, 750, 800, 850, 900, 950].forEach(yr => {
+        svg.append("line").attr("x1", x(yr)).attr("x2", x(yr)).attr("y1", yBase - 5).attr("y2", yBase + 5).attr("stroke", "#64748b");
+        svg.append("text").attr("x", x(yr)).attr("y", yBase + 22).attr("text-anchor", "middle").attr("font-size", "10.5px").attr("fill", "#64748b").text(yr + " CE");
+      });
+
+      const stagger = [0, -34, 34, -22, 26, -34, 34, -24];
+      APP.earliestSources.forEach((s, idx) => {
+        const cx = x(s.year);
+        const dy = stagger[idx % stagger.length];
+        const col = idx === 0 ? "#b91c1c" : (s.type.includes("Shi'i") ? "#0d9488" : "#1e293b");
+        const g = svg.append("g").style("cursor", "pointer");
+
+        if (dy !== 0) {
+          g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", yBase).attr("y2", yBase + dy).attr("stroke", col).attr("stroke-dasharray", "3 2").attr("opacity", 0.6);
+        }
+        g.append("circle").attr("cx", cx).attr("cy", yBase + dy).attr("r", idx === 0 ? 7 : 6).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 2);
+        const shortName = s.label.split("(")[0].trim();
+        g.append("text")
+          .attr("x", cx).attr("y", yBase + dy + (dy <= 0 ? -11 : 17))
+          .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("font-weight", "700").attr("fill", "#0f172a")
+          .text(shortName.length > 22 ? shortName.slice(0, 20) + "…" : shortName);
+
+        const show = () => {
+          const gap = s.year - 632;
+          document.getElementById("sources-timeline-detail").innerHTML =
+            `<strong>${s.label}</strong> <span class="pill" style="margin-left:6px">${s.type}</span>
+             ${gap > 0 ? `<span class="pill" style="background:#fef3c7;color:#92400e;border-color:#fde68a;margin-left:4px">+${gap} years after 632 CE</span>` : ""}
+             <div style="margin-top:4px"><em>${s.author}</em> &mdash; ${s.detail}</div>`;
+        };
+        g.on("mouseenter", show).on("click", show);
+      });
+    }
+
+    function renderChapter3() {
+      renderSourcesCatalog("all");
+      renderSourcesTimeline();
+      document.getElementById("western-phases-grid").innerHTML = APP.westernApproaches.map(p => `
+        <div style="border:1px solid var(--border);border-radius:9px;padding:12px 14px;background:#f8fafc">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span class="pill" style="background:var(--indigo-deep);color:#fbbf24;border-color:var(--indigo-deep)">Phase ${p.phase}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--muted)">${p.era}</span>
+          </div>
+          <div style="font-weight:700;font-size:13.5px;color:var(--indigo-deep);margin-bottom:4px">${p.name}</div>
+          <p style="font-size:12px;color:var(--slate)">${p.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    // Generic Horizontal D3 Genealogy Tree Renderer
+    function renderD3Tree(svgSelector, treeData) {
+      const svg = d3.select(svgSelector);
+      svg.selectAll("*").remove();
+
+      const root = d3.hierarchy(treeData);
+      const leafCount = root.leaves().length;
+      const depthCount = root.height + 1;
+      const width = Math.max(820, depthCount * 215);
+      const height = Math.max(300, leafCount * 62 + 40);
+
+      svg.attr("width", width).attr("height", height);
+      const g = svg.append("g").attr("transform", "translate(95, 24)");
+
+      const layout = d3.tree().size([height - 48, width - 270]);
+      layout(root);
+
+      const ROLE_COLORS = {
+        prophet: "#d97706",
+        shia: "#0d9488",
+        sunni: "#2563eb",
+        umayyad: "#b91c1c",
+        abbasid: "#7c3aed",
+        hashim: "#1e293b",
+        ancestor: "#475569",
+        clan: "#64748b"
+      };
+
+      g.selectAll("path.link")
+        .data(root.links())
+        .join("path")
+        .attr("fill", "none")
+        .attr("stroke", "#cbd5e1")
+        .attr("stroke-width", 1.8)
+        .attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+
+      const node = g.selectAll("g.node")
+        .data(root.descendants())
+        .join("g")
+        .attr("transform", d => `translate(${d.y},${d.x})`);
+
+      node.append("circle")
+        .attr("r", d => d.data.role === "prophet" ? 8 : 6.5)
+        .attr("fill", d => ROLE_COLORS[d.data.role] || "#475569")
+        .attr("stroke", "#ffffff")
+        .attr("stroke-width", 2);
+
+      node.append("text")
+        .attr("x", d => d.children ? -11 : 11)
+        .attr("dy", "-0.15em")
+        .attr("text-anchor", d => d.children ? "end" : "start")
+        .attr("font-size", "11.5px")
+        .attr("font-weight", "700")
+        .attr("fill", "#0f172a")
+        .style("paint-order", "stroke").style("stroke", "#ffffff").style("stroke-width", "3px")
+        .text(d => d.data.name);
+
+      node.append("text")
+        .attr("x", d => d.children ? -11 : 11)
+        .attr("dy", "1.05em")
+        .attr("text-anchor", d => d.children ? "end" : "start")
+        .attr("font-size", "10px")
+        .attr("fill", "#64748b")
+        .style("paint-order", "stroke").style("stroke", "#ffffff").style("stroke-width", "3px")
+        .text(d => d.data.sub || "");
+    }
+
+    // Chapter 4: Arabia, Genealogies, Timeline, Decision Tree, Din
+    function initArabiaMap() {
+      if (arabiaMapInit || typeof L === "undefined") return;
+      arabiaMapInit = true;
+      arabiaMap = L.map("arabia-map", { center: [27.5, 42.0], zoom: 4, minZoom: 3, maxZoom: 8 });
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri"
+      }).addTo(arabiaMap);
+
+      const powerCols = { Hejaz: "#0d9488", Byzantine: "#7c3aed", Persian: "#db2777", Himyar: "#d97706", Axum: "#2563eb" };
+      APP.arabiaContext.hubs.forEach(h => {
+        const col = powerCols[h.power] || "#334155";
+        L.circleMarker([h.lat, h.lng], {
+          radius: h.name === "Mecca" || h.name.startsWith("Medina") ? 9 : 7,
+          fillColor: col, color: "#fff", weight: 2, fillOpacity: 0.92
+        })
+        .bindPopup(`<strong>${h.name}</strong><br/><span style="color:${col};font-weight:700">${h.power} Sphere</span><div style="margin-top:4px;font-size:12px">${h.role}</div>`)
+        .bindTooltip(h.name, { permanent: true, direction: "bottom", offset: [0, 7] })
+        .addTo(arabiaMap);
+      });
+    }
+
+    function renderArabiaTab(tab) {
+      const geoPane = document.getElementById("arabia-geo-pane");
+      const cardsPane = document.getElementById("arabia-cards-pane");
+      if (tab === "geo") {
+        geoPane.style.display = "block";
+        cardsPane.style.display = "none";
+        initArabiaMap();
+        setTimeout(() => arabiaMap && arabiaMap.invalidateSize(), 60);
+      } else {
+        geoPane.style.display = "none";
+        cardsPane.style.display = "block";
+        const obj = tab === "soc" ? APP.arabiaContext.sociology : APP.arabiaContext.religion;
+        cardsPane.innerHTML = `<div class="grid-3">` + Object.entries(obj).map(([k, arr]) => `
+          <div style="border:1px solid var(--border);border-radius:9px;padding:13px 15px;background:#f8fafc">
+            <h4 style="font-size:13.5px;color:var(--indigo-deep);margin-bottom:8px">${k}</h4>
+            <ul style="padding-left:18px;font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:5px">
+              ${arr.map(x => `<li>${x}</li>`).join("")}
+            </ul>
+          </div>`).join("") + `</div>`;
+      }
+    }
+
+    function renderPropheticTimeline(phase) {
+      const list = phase === "all" ? APP.propheticTimeline : APP.propheticTimeline.filter(x => x.phase === phase);
+      const pCols = {"Birth to Revelation": "#0d9488", "Revelation to Hijra": "#7c3aed", "Hijra Onwards": "#d97706"};
+      document.getElementById("prophetic-timeline-grid").innerHTML = list.map(ev => `
+        <div style="border:1px solid var(--border);border-left:4px solid ${pCols[ev.phase] || '#1e293b'};border-radius:8px;padding:11px 13px;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+            <strong style="font-size:13px;color:var(--indigo-deep)">${ev.year} CE</strong>
+            <span class="pill" style="font-size:10px">${ev.phase}</span>
+          </div>
+          <div style="font-weight:700;font-size:13px;color:#0f172a">${ev.title}</div>
+          <p style="font-size:12px;color:var(--slate);margin-top:3px">${ev.detail}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderDecisionTree() {
+      const wrap = document.getElementById("decision-tree-wrap");
+      const root = APP.decisionTree;
+      const byId = new Map();
+      const parentOf = new Map();
+      function indexTree(node, parent) {
+        byId.set(node.id, node);
+        if (parent) parentOf.set(node.id, parent.id);
+        (node.children || []).forEach(c => indexTree(c, node));
+      }
+      indexTree(root, null);
+
+      const didNot = root.children[0];
+      const existed = root.children[1];
+      const noTrans = existed.children[0];
+      const claimed = existed.children[1];
+
+      wrap.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:center">
+            <button type="button" class="dt-box" data-dtid="root" style="min-width:190px;text-align:center">${root.label}</button>
+          </div>
+          <div class="grid-2">
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:8px">
+              <button type="button" class="dt-box" data-dtid="${didNot.id}">Branch A: ${didNot.label}</button>
+              <div style="padding-left:14px;border-left:2px solid #cbd5e1">
+                <button type="button" class="dt-box" data-dtid="${didNot.children[0].id}">${didNot.children[0].label}</button>
+              </div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:10px">
+              <button type="button" class="dt-box" data-dtid="${existed.id}">Branch B: ${existed.label}</button>
+              <div style="padding-left:14px;border-left:2px solid #cbd5e1;display:flex;flex-direction:column;gap:8px">
+                <button type="button" class="dt-box" data-dtid="${noTrans.id}">${noTrans.label}</button>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:12px">
+                  ${noTrans.children.map(c => `<button type="button" class="dt-box" data-dtid="${c.id}">${c.label}</button>`).join("")}
+                </div>
+                <button type="button" class="dt-box" data-dtid="${claimed.id}" style="margin-top:4px">${claimed.label}</button>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:12px">
+                  ${claimed.children.map(c => `<button type="button" class="dt-box" data-dtid="${c.id}">${c.label}</button>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      function selectNode(id) {
+        const path = new Set();
+        let cur = id;
+        while (cur) { path.add(cur); cur = parentOf.get(cur); }
+        wrap.querySelectorAll(".dt-box").forEach(b => {
+          b.classList.toggle("selected", b.dataset.dtid === id);
+          b.classList.toggle("on-path", path.has(b.dataset.dtid));
+        });
+        const chain = [];
+        cur = id;
+        while (cur) { chain.unshift(byId.get(cur).label); cur = parentOf.get(cur); }
+        const n = byId.get(id);
+        document.getElementById("decision-tree-note").innerHTML =
+          `<div style="font-size:11.5px;font-weight:700;color:#b45309;margin-bottom:4px">Path: ${chain.join(" &rarr; ")}</div>
+           <strong>${n.label}:</strong> ${n.note}`;
+      }
+
+      wrap.querySelectorAll(".dt-box").forEach(b => b.addEventListener("click", () => selectNode(b.dataset.dtid)));
+      selectNode("porous-selfhood");
+    }
+
+    function renderDinExplorer() {
+      const svg = d3.select("#din-rings-svg");
+      svg.selectAll("*").remove();
+      const rings = [
+        { id: "islam", r: 118, yLbl: 32, label: "ISLAM (Fortress)", fill: "#1e293b" },
+        { id: "iman", r: 80, yLbl: 74, label: "IMAN (House)", fill: "#0d9488" },
+        { id: "ihsan", r: 44, yLbl: 134, label: "IHSAN", fill: "#d97706" }
+      ];
+      rings.forEach(rg => {
+        const active = selectedDin === rg.id;
+        const g = svg.append("g").style("cursor", "pointer").on("click", () => { selectedDin = rg.id; renderDinExplorer(); });
+        g.append("circle")
+          .attr("cx", 130).attr("cy", 130).attr("r", rg.r)
+          .attr("fill", rg.fill)
+          .attr("fill-opacity", active ? 0.94 : 0.65)
+          .attr("stroke", active ? "#fbbf24" : "#ffffff")
+          .attr("stroke-width", active ? 3.5 : 2);
+        g.append("text")
+          .attr("x", 130).attr("y", rg.yLbl).attr("text-anchor", "middle")
+          .attr("font-size", rg.id === "ihsan" ? "12px" : "11px").attr("font-weight", "700").attr("fill", "#ffffff")
+          .text(rg.label);
+      });
+
+      const d = APP.dinDimensions.find(x => x.id === selectedDin) || APP.dinDimensions[0];
+      document.getElementById("din-detail-card").innerHTML = `
+        <div style="border:1px solid var(--border);border-left:5px solid ${d.color};border-radius:10px;padding:16px 18px;background:#f8fafc">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <strong style="font-size:16px;color:var(--indigo-deep)">${d.title}</strong>
+            <span class="pill" style="background:${d.color};color:#fff;border-color:${d.color}">${d.metaphor}</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:${d.color};margin-bottom:8px">${d.axis}</div>
+          <div style="font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:5px">
+            <div><strong>Specialists:</strong> ${d.specialists}</div>
+            <div><strong>Disciplinary Chain:</strong> <code>${d.chain}</code></div>
+            <div><strong>Horizon:</strong> ${d.reality}</div>
+            <div style="margin-top:6px;padding-top:8px;border-top:1px dashed #cbd5e1;font-style:italic">${d.verse}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderChapter4() {
+      renderArabiaTab("geo");
+      const ch4Clips = APP.videos.filter(v => v.chapter === 4);
+      document.getElementById("clips-ch4-top").innerHTML = ch4Clips.slice(0, 3).map(renderClipCard).join("");
+      document.getElementById("clips-ch4-bottom").innerHTML = ch4Clips.slice(3).map(renderClipCard).join("");
+      renderD3Tree("#quraysh-tree-svg", APP.genealogies.qurayshClans);
+      renderPropheticTimeline("all");
+      renderDecisionTree();
+      renderDinExplorer();
+    }
+
+    // Chapter 5: Saqifah, Sunni Components, Revelation Models, Kalam-Falsafa
+    function renderSaqifahMatrix() {
+      const m = APP.saqifahMatrix;
+      const clsFor = (colId) => saqifahFocus === "all" ? "" : (saqifahFocus === colId ? "col-focused" : "col-dimmed");
+      let html = `<table class="saqifah-table"><thead><tr><th>Dimension</th>`;
+      m.columns.forEach(c => {
+        html += `<th class="${clsFor(c.id)}" data-scol="${c.id}" style="border-top:3px solid ${c.accent}">
+          <div style="color:${c.accent}">${c.label}</div>
+          <div style="font-size:10.5px;font-weight:500;color:var(--muted)">${c.tag}</div>
+        </th>`;
+      });
+      html += `</tr></thead><tbody>`;
+      m.rows.forEach(r => {
+        html += `<tr><td class="dim-col">${r.dim}</td>`;
+        m.columns.forEach(c => {
+          html += `<td class="${clsFor(c.id)}">${r[c.id]}</td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      const wrap = document.getElementById("saqifah-matrix-wrap");
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("thead th[data-scol]").forEach(th => {
+        th.addEventListener("click", () => {
+          saqifahFocus = saqifahFocus === th.dataset.scol ? "all" : th.dataset.scol;
+          document.querySelectorAll("#saqifah-focus-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.sfoc === saqifahFocus));
+          renderSaqifahMatrix();
+        });
+      });
+    }
+
+    function renderSunniComponents() {
+      const tog = document.getElementById("sunni-comp-toggle");
+      tog.innerHTML = APP.sunniComponents.map((c, idx) =>
+        `<button type="button" class="seg-btn${idx === sunniCompIdx ? " active" : ""}" data-sidx="${idx}">${c.tab}</button>`
+      ).join("");
+      tog.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
+        sunniCompIdx = parseInt(b.dataset.sidx, 10);
+        renderSunniComponents();
+      }));
+
+      const curr = APP.sunniComponents[sunniCompIdx];
+      document.getElementById("sunni-comp-grid").innerHTML = curr.items.map(it => `
+        <div style="border:1px solid var(--border);border-radius:9px;padding:13px 15px;background:#f8fafc">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px">
+            <strong style="font-size:13.5px;color:var(--indigo-deep)">${it.title}</strong>
+            <span style="font-size:11px;font-weight:600;color:var(--gold)">${it.dates}</span>
+          </div>
+          <p style="font-size:12.5px;color:#334155">${it.detail}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderRevelationTab(tab) {
+      const stage = document.getElementById("revelation-stage");
+      if (tab === "codex") {
+        stage.innerHTML = `
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="text-align:center;font-weight:700;color:var(--indigo-deep);margin-bottom:10px">God&rsquo;s Knowledge &amp; Authoritative Decree (<em>Kitab</em>) &rarr; Prophet&rsquo;s 23-Year Mission (Piecemeal <em>qur&rsquo;ans</em> &rarr; <em>Suras</em>)</div>
+            <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:12px">&darr; Early Companion Codices (<em>Masahif</em>): Sana&rsquo;a &bull; Ibn Mas&rsquo;ud &bull; <strong>&lsquo;Uthman&rsquo;s Official Codex (c. 650 CE)</strong> &bull; Ubayy b. Ka&rsquo;b &bull; &lsquo;Ali&rsquo;s Codex &darr;</div>
+            <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+              <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #0d9488;border-radius:8px;padding:10px"><strong>Medina Copy</strong><div style="font-size:12px;color:var(--slate);margin-top:4px">&rarr; Nafi&rsquo; (d. 785)</div></div>
+              <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #d97706;border-radius:8px;padding:10px"><strong>Mecca Copy</strong><div style="font-size:12px;color:var(--slate);margin-top:4px">&rarr; Ibn Kathir (d. 738)</div></div>
+              <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #2563eb;border-radius:8px;padding:10px"><strong>Kufa Copy</strong><div style="font-size:12px;color:var(--slate);margin-top:4px">&rarr; &lsquo;Asim (d. 745)<br/>&rarr; Hamza (d. 773)<br/>&rarr; al-Kisa&rsquo;i (d. 799)</div></div>
+              <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #7c3aed;border-radius:8px;padding:10px"><strong>Damascus Copy</strong><div style="font-size:12px;color:var(--slate);margin-top:4px">&rarr; Ibn &lsquo;Amir (d. 798)</div></div>
+              <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #1e293b;border-radius:8px;padding:10px"><strong>Basra Copy</strong><div style="font-size:12px;color:var(--slate);margin-top:4px">&rarr; Abu &lsquo;Amr ibn al-&lsquo;Ala&rsquo; (d. 770/798)</div></div>
+            </div>
+            <div style="text-align:center;font-size:12px;font-weight:700;color:var(--indigo-deep);margin-top:12px">Result: Seven Canonical Readings (<em>Qira&rsquo;at</em>) of the &lsquo;Uthmanic Qur&rsquo;an</div>
+          </div>`;
+      } else if (tab === "canon") {
+        stage.innerHTML = `
+          <div class="grid-2">
+            <div style="border:1.5px solid #0d9488;border-radius:10px;padding:15px 17px;background:#f0fdfa">
+              <strong style="color:#0f766e;font-size:14px">Canon I: Revelatory Canon (Open / From Below)</strong>
+              <ul style="padding-left:18px;margin-top:8px;font-size:12.5px;color:#1e293b;display:flex;flex-direction:column;gap:5px">
+                <li>Priority of <strong>oral recitation</strong> in real-time prophetic guidance and ritual.</li>
+                <li>Open-ended series of piecemeal <em>qur&rsquo;ans</em> addressing concrete historical situations.</li>
+                <li>Each revealed passage is an integral manifestation of <em>Kitab Allah</em>.</li>
+                <li>Variant and diffuse oral and written companion forms.</li>
+                <li>Authority is vectored directly in the living Prophet and communal ritual.</li>
+              </ul>
+            </div>
+            <div style="border:1.5px solid #1e293b;border-radius:10px;padding:15px 17px;background:#f8fafc">
+              <strong style="color:#0f172a;font-size:14px">Canon II: Scriptural Canon (Closed / From Above)</strong>
+              <ul style="padding-left:18px;margin-top:8px;font-size:12.5px;color:#1e293b;display:flex;flex-direction:column;gap:5px">
+                <li>Priority of <strong>standardized written format</strong> (&lsquo;Uthmanic Codex c. 650 CE + Umayyad standardizations).</li>
+                <li>Closed, unified scripture (<em>al-Kitab</em>) generalizable across all eras and legal cases.</li>
+                <li>Standardized written consonantal text paired with canonized oral readings.</li>
+                <li>Anchors institutional projects: <strong>Fiqh</strong>, <strong>Kalam</strong>, <strong>Qira&rsquo;at</strong>, <strong>Caliphal Discourse</strong>, and <strong>Tafsir</strong>.</li>
+              </ul>
+            </div>
+          </div>`;
+      } else if (tab === "descent") {
+        stage.innerHTML = `
+          <div class="grid-3">
+            <div style="border:1px solid var(--border);border-top:4px solid #7c3aed;border-radius:9px;padding:14px;background:#fff">
+              <div style="font-size:11px;font-weight:700;color:#7c3aed">1. REVELATORY PRINCIPLE</div>
+              <strong style="font-size:14px;display:block;margin:4px 0">The Guarded Tablet (<em>al-Lawh al-Mahfuz</em>)</strong>
+              <p style="font-size:12.5px;color:#334155">Contains the pre-existent Qur&rsquo;an as a heavenly transcript above the seven heavens.</p>
+            </div>
+            <div style="border:1px solid var(--border);border-top:4px solid #2563eb;border-radius:9px;padding:14px;background:#fff">
+              <div style="font-size:11px;font-weight:700;color:#2563eb">2. TWO-STAGE DESCENT (<em>NUZUL</em>)</div>
+              <strong style="font-size:14px;display:block;margin:4px 0">Lowest Heaven &rarr; Gabriel &rarr; Prophet</strong>
+              <p style="font-size:12.5px;color:#334155"><strong>1st Descent:</strong> Sent down to the lowest heaven on the Night of Power (<em>Laylat al-Qadr</em>). <strong>2nd Descent:</strong> Gabriel dictates portions piecemeal to Prophet Muhammad over 23 years.</p>
+            </div>
+            <div style="border:1px solid var(--border);border-top:4px solid #0d9488;border-radius:9px;padding:14px;background:#fff">
+              <div style="font-size:11px;font-weight:700;color:#0d9488">3. REVELATORY PRODUCT</div>
+              <strong style="font-size:14px;display:block;margin:4px 0">Verbatim Recitation &rarr; Compiled <em>Mushaf</em></strong>
+              <p style="font-size:12.5px;color:#334155">The Prophet hears and recites verbatim Arabic <em>qur&rsquo;ans</em>, subsequently compiled and canonized in the written <em>Mushaf</em>.</p>
+            </div>
+          </div>`;
+      } else {
+        stage.innerHTML = `<div class="matrix-wrap"><table class="std-table">
+          <thead><tr><th>School &amp; Figures</th><th>Ontology of God&rsquo;s Speech</th><th>Ontology of Arabic Qur&rsquo;an</th><th>Revelatory Process</th><th>Speech &harr; Recitation</th></tr></thead>
+          <tbody>
+            ${APP.sunniRevelationPositions.map(p => `<tr>
+              <td><strong>${p.school}</strong><div style="font-size:11px;color:var(--muted)">${p.figures}</div></td>
+              <td>${p.principle}</td><td>${p.product}</td><td>${p.process}</td><td>${p.relation}</td>
+            </tr>`).join("")}
+          </tbody></table></div>`;
+      }
+    }
+
+    function renderKalamFalsafa(mode) {
+      const stage = document.getElementById("kf-stage");
+      if (mode === "pre") {
+        stage.innerHTML = `
+          <div class="kf-grid">
+            <div class="kf-box" style="border-color:#0d9488">
+              <h4 style="color:#0f766e">Kalam Sphere (Theological &amp; Legal Sciences)</h4>
+              <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:5px">
+                <span class="pill">Usul al-Fiqh</span><span class="pill">Tafsir</span><span class="pill">Imamat</span><span class="pill">Piety</span>
+              </div>
+              <ul>
+                <li><strong>Ash&rsquo;ari mainstream:</strong> All creatures are made of atoms; God&rsquo;s Names/Attributes (<em>sifat</em>) are distinct from Essence (<em>dhat</em>); God&rsquo;s Speech is uncreated; substances lack autonomous &ldquo;natures&rdquo;; God creates all human actions; good is what God commands.</li>
+                <li><strong>Mu&rsquo;tazili wing:</strong> God&rsquo;s Names refer to His Essence; humans create their own actions by choice; good and evil exist objectively; God&rsquo;s Speech is created.</li>
+              </ul>
+            </div>
+            <div class="kf-box" style="border-color:#d97706">
+              <h4 style="color:#b45309">Falsafa Sphere (Hellenistic-Islamic Philosophy)</h4>
+              <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:5px">
+                <span class="pill">Logic &amp; Epistemology</span><span class="pill">Physics &amp; Metaphysics</span><span class="pill">Astronomy</span><span class="pill">Medicine &amp; Math</span>
+              </div>
+              <ul>
+                <li>God is the First Cause and the <strong>Necessary Being</strong> (<em>Wajib al-Wujud</em>).</li>
+                <li>Cosmos unfolds via the <strong>Emanation of Intellects</strong>.</li>
+                <li>Created substances consist of Aristotelian Form and Matter and possess intrinsic causal &ldquo;natures.&rdquo;</li>
+                <li>The human soul is an immaterial rational substance.</li>
+              </ul>
+            </div>
+          </div>`;
+      } else {
+        stage.innerHTML = `
+          <div class="kf-grid">
+            <div class="kf-box kf-merged">
+              <h4 style="color:var(--indigo-deep)">Post-12th Century Synthesis: Philosophical Kalam (al-Ghazali, Fakhr al-Din al-Razi, al-Tusi, Mulla Sadra)</h4>
+              <p style="font-size:13px;color:#1e293b;margin-bottom:10px">After al-Ghazali&rsquo;s engagement with Ibn Sina, Aristotelian <strong>Logic, Epistemology, Psychology, Physics, and Metaphysics</strong> moved directly inside the madrasa Kalam curriculum rather than remaining a separate rival guild.</p>
+              <div class="grid-2">
+                <div>
+                  <strong style="font-size:12.5px;color:#0f766e">Retained Theological Anchors</strong>
+                  <ul style="margin-top:5px">
+                    <li>Usul al-Fiqh, Tafsir, Imamat, and devotional piety remain core religious sciences.</li>
+                    <li>Debates over divine attributes, causality, and moral obligation continue—now argued in Avicennan philosophical vocabulary.</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong style="font-size:12.5px;color:#1d4ed8">Absorbed Philosophical Architecture</strong>
+                  <ul style="margin-top:5px">
+                    <li>Necessary Being (<em>Wajib al-Wujud</em>), formal syllogistic logic, and modal metaphysics become standard tools of Sunni and Shi&rsquo;i theologians alike.</li>
+                    <li>Natural sciences (astronomy, mathematics, medicine) continue alongside institutional observatories (e.g., Maragheh) and madrasas.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function renderChapter5() {
+      document.getElementById("clips-ch5").innerHTML = APP.videos.filter(v => v.chapter === 5).map(renderClipCard).join("");
+      renderSaqifahMatrix();
+      renderSunniComponents();
+      renderRevelationTab("codex");
+      renderKalamFalsafa("pre");
+    }
+
+    // Chapter 6: Shi'i Constellations
+    function renderSpectrum(activeIdx) {
+      const track = document.getElementById("spectrum-bar-track");
+      track.innerHTML = APP.shiaSpectrum.map((s, i) => `
+        <div title="${s.name}" style="position:absolute;left:${s.pos}%;top:50%;transform:translate(-50%,-50%);width:${i === activeIdx ? 18 : 12}px;height:${i === activeIdx ? 18 : 12}px;border-radius:50%;background:${i === activeIdx ? "#0b132b" : "#ffffff"};border:2.5px solid ${i === activeIdx ? "#fbbf24" : "#0b132b"};cursor:pointer;transition:all 0.15s" data-spidx="${i}"></div>
+      `).join("");
+
+      const btns = document.getElementById("spectrum-nodes");
+      btns.innerHTML = APP.shiaSpectrum.map((s, i) =>
+        `<button type="button" class="spec-btn${i === activeIdx ? " active" : ""}" data-spidx="${i}">${s.name}</button>`
+      ).join("");
+
+      const s = APP.shiaSpectrum[activeIdx];
+      document.getElementById("spectrum-detail").innerHTML =
+        `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px">
+          <strong style="font-size:15px;color:var(--indigo-deep)">${s.name}</strong>
+          <span class="pill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">${s.zone}</span>
+        </div>
+        <p style="color:#334155">${s.desc}</p>`;
+
+      document.querySelectorAll("[data-spidx]").forEach(el => {
+        el.addEventListener("click", () => renderSpectrum(parseInt(el.dataset.spidx, 10)));
+      });
+    }
+
+    function renderChapter6() {
+      renderD3Tree("#shia-tree-svg", APP.genealogies.alidEarly);
+      renderSpectrum(4);
+
+      document.getElementById("twelver-phases-grid").innerHTML = APP.twelverPhases.map(p => `
+        <div style="border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:9px;padding:12px 14px;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span class="pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Phase ${p.num}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--muted)">${p.span}</span>
+          </div>
+          <div style="font-weight:700;font-size:13.5px;color:var(--indigo-deep);margin-bottom:4px">${p.title}</div>
+          <p style="font-size:12px;color:var(--slate)">${p.desc}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("shia-revelation-grid").innerHTML = `
+        <div style="border:1px solid var(--border);border-top:4px solid #0d9488;border-radius:10px;padding:15px 17px;background:#f8fafc">
+          <h4 style="font-size:14px;color:#0f766e;margin-bottom:8px">Early Imami Shi&rsquo;i Model (Fig. 5.3.2)</h4>
+          <ol style="padding-left:18px;font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:6px">
+            <li><strong>Revelatory Principle:</strong> The Transcendent <em>Kitab</em> (<em>kitab mubin</em>, <em>lawh mahfuz</em>, <em>umm al-kitab</em>).</li>
+            <li><strong>Revelatory Process:</strong> <em>Wahy</em> via the Holy Spirit descends to Prophet Muhammad—and the Holy Spirit is inherited alongside Prophetic Designation by the <strong>Ahl al-Bayt Imams</strong>.</li>
+            <li><strong>Revelatory Product:</strong> Prophet delivers Arabic <em>qur&rsquo;ans</em> (<em>tafsil al-kitab</em>) and Prophetic Guidance (<em>ta&rsquo;lim</em>); the Imams continue Divine Guidance (<em>ta&rsquo;lim al-kitab</em>).</li>
+          </ol>
+        </div>
+        <div style="border:1px solid var(--border);border-top:4px solid #7c3aed;border-radius:10px;padding:15px 17px;background:#f8fafc">
+          <h4 style="font-size:14px;color:#6d28d9;margin-bottom:8px">Early Shi&rsquo;i Isma&rsquo;ili Model (Fig. 5.4.2)</h4>
+          <ol style="padding-left:18px;font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:6px">
+            <li><strong>Revelatory Principle:</strong> God&rsquo;s Speech/Command (<em>Will, Word, Origination, Light</em>) &rarr; <strong>Kuni</strong> (Seven Cherubim) &rarr; <strong>Qadar</strong> (Twelve Spiritual Beings).</li>
+            <li><strong>Revelatory Process:</strong> <em>Wahy</em> / spiritual assistance (<em>ta&rsquo;yid</em>) via the Holy Spirit flows to Prophet Muhammad and via Designation to the <strong>Legatee &amp; Imams</strong>.</li>
+            <li><strong>Revelatory Product:</strong> Prophet performs external revelation (<em>tanzil</em> &amp; <em>ta&rsquo;lim</em>); the Imams unlock esoteric hermeneutics (<em>ta&rsquo;wil</em>) and living Divine Guidance.</li>
+          </ol>
+        </div>`;
+    }
+
+    // Chapter 7: Global Map, Selfhood Typology & Closing Debates
+    function initWorldMap() {
+      if (worldMapInit || typeof L === "undefined") return;
+      worldMapInit = true;
+      worldMap = L.map("world-map", { center: [22, 48], zoom: 2, minZoom: 2, maxZoom: 6 });
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri"
+      }).addTo(worldMap);
+
+      APP.globalPopulations.forEach(c => {
+        const col = c.popM >= 150 ? "#991b1b" : (c.popM >= 80 ? "#dc2626" : (c.popM >= 30 ? "#ea580c" : (c.popM >= 10 ? "#d97706" : "#2563eb")));
+        const r = Math.max(5.5, Math.min(20, 4 + Math.sqrt(c.popM) * 1.02));
+        L.circleMarker([c.lat, c.lng], {
+          radius: r, fillColor: col, color: "#ffffff", weight: 1.5, fillOpacity: 0.85
+        })
+        .bindPopup(`<strong>${c.country}</strong><br/>Est. Muslim Population: <strong>~${c.popM}M</strong> (${c.share})<br/><span style="font-size:11.5px;color:#64748b">${c.region}</span>`)
+        .addTo(worldMap);
+      });
+    }
+
+    function renderChapter7() {
+      document.getElementById("world-kpis").innerHTML = `
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:11px 13px"><div style="font-size:18px;font-weight:800;color:#991b1b">~60%+</div><div style="font-size:11.5px;color:var(--slate)">Live in South &amp; Southeast Asia</div></div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:11px 13px"><div style="font-size:18px;font-weight:800;color:var(--indigo-deep)">~20%</div><div style="font-size:11.5px;color:var(--slate)">Live in Middle East &amp; North Africa</div></div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:11px 13px"><div style="font-size:18px;font-weight:800;color:#0f766e">~15%</div><div style="font-size:11.5px;color:var(--slate)">Live in Sub-Saharan Africa</div></div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:11px 13px"><div style="font-size:18px;font-weight:800;color:#2563eb">~2 Billion</div><div style="font-size:11.5px;color:var(--slate)">Global Muslim Population Across 5 Continents</div></div>`;
+
+      document.getElementById("self-typology-grid").innerHTML = APP.selfTypology.map(g => `
+        <div style="border:1px solid var(--border);border-top:4px solid ${g.accent};border-radius:9px;padding:13px 15px;background:#fff">
+          <strong style="font-size:14px;color:${g.accent}">${g.group}</strong>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">${g.summary}</p>
+          <ul style="padding-left:17px;font-size:12px;color:#334155;display:flex;flex-direction:column;gap:4px">
+            ${g.items.map(it => `<li>${it}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      document.getElementById("clips-ch7").innerHTML = APP.videos.filter(v => v.chapter === 7).map(renderClipCard).join("");
+    }
+
+    // Chapter Switching & Projector Mode
+    function switchChapter(num) {
+      currentChapter = Math.max(1, Math.min(7, Number(num)));
+      document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.ch) === currentChapter));
+      document.querySelectorAll(".chapter-section").forEach(s => s.classList.toggle("active", s.id === "ch-" + currentChapter));
+      document.getElementById("projector-hud-label").textContent = `Chapter ${currentChapter} / 7`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (currentChapter === 4) {
+        initArabiaMap();
+        setTimeout(() => arabiaMap && arabiaMap.invalidateSize(), 100);
+      } else if (currentChapter === 7) {
+        initWorldMap();
+        setTimeout(() => worldMap && worldMap.invalidateSize(), 100);
+      }
+    }
+
+    function stepChapter(delta) {
+      const next = currentChapter + delta;
+      if (next >= 1 && next <= 7) switchChapter(next);
+    }
+
+    function setProjectorMode(flag) {
+      projectorMode = !!flag;
+      document.body.classList.toggle("projector-mode", projectorMode);
+      const btn = document.getElementById("projector-toggle-btn");
+      btn.innerHTML = projectorMode ? "&#x2715; Exit Projector" : "&#x25A3; Projector Mode";
+      setTimeout(() => {
+        if (arabiaMap) arabiaMap.invalidateSize();
+        if (worldMap) worldMap.invalidateSize();
+      }, 80);
+    }
+
+    // Bind Static Event Listeners
+    document.querySelectorAll(".ch-btn").forEach(b => b.addEventListener("click", () => switchChapter(b.dataset.ch)));
+    document.getElementById("projector-toggle-btn").addEventListener("click", () => setProjectorMode(!projectorMode));
+    document.getElementById("projector-exit-btn").addEventListener("click", () => setProjectorMode(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "p" || e.key === "P") setProjectorMode(!projectorMode);
+      if (e.key === "Escape" && projectorMode) setProjectorMode(false);
+      if (projectorMode && e.key === "ArrowRight") stepChapter(1);
+      if (projectorMode && e.key === "ArrowLeft") stepChapter(-1);
+    });
+
+    document.querySelectorAll("#perception-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#perception-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderPerception(b.dataset.perc);
+    }));
+
+    document.getElementById("cases-reset-btn").addEventListener("click", () => {
+      Object.keys(caseVotes).forEach(k => delete caseVotes[k]);
+      renderChapter2();
+    });
+
+    document.getElementById("reveal-def-btn").addEventListener("click", (e) => {
+      const box = document.getElementById("def-reveal-box");
+      const open = box.style.display === "block";
+      box.style.display = open ? "none" : "block";
+      e.target.textContent = open ? "Reveal Working Definition" : "Hide Working Definition";
+    });
+
+    document.querySelectorAll("#source-filter-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#source-filter-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderSourcesCatalog(b.dataset.sf);
+    }));
+
+    document.querySelectorAll("#arabia-tab-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#arabia-tab-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderArabiaTab(b.dataset.atab);
+    }));
+
+    document.querySelectorAll("#quraysh-tree-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#quraysh-tree-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderD3Tree("#quraysh-tree-svg", APP.genealogies[b.dataset.qtree]);
+    }));
+
+    document.querySelectorAll("#ptl-phase-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#ptl-phase-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderPropheticTimeline(b.dataset.ptl);
+    }));
+
+    document.querySelectorAll("#saqifah-focus-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      saqifahFocus = b.dataset.sfoc;
+      document.querySelectorAll("#saqifah-focus-toggle .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.sfoc === saqifahFocus));
+      renderSaqifahMatrix();
+    }));
+
+    document.querySelectorAll("#revelation-tab-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#revelation-tab-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderRevelationTab(b.dataset.rev);
+    }));
+
+    document.querySelectorAll("#kf-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#kf-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderKalamFalsafa(b.dataset.kf);
+    }));
+
+    document.querySelectorAll("#shia-tree-toggle .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#shia-tree-toggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderD3Tree("#shia-tree-svg", APP.genealogies[b.dataset.stree]);
+    }));
+
+    async function boot() {
+      try {
+        const res = await fetch("data/islam-data.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        APP = await res.json();
+      } catch (_err) {
+        APP = FALLBACK_DATA;
+      }
+      renderChapter1();
+      renderChapter2();
+      renderChapter3();
+      renderChapter4();
+      renderChapter5();
+      renderChapter6();
+      renderChapter7();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
