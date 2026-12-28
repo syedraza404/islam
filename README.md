@@ -24,25 +24,6 @@ Includes a built-in **Projector / Seminar Mode** (`←` / `→` keyboard steppin
 
 ---
 
-## Adding YouTube Clips to the Seminar Clip Cards
-
-All film and documentary clips live in `data/islam-data.json` under the `"videos"` array. To activate any embedded player:
-
-1. Open `data/islam-data.json`.
-2. Paste a standard YouTube URL (`https://www.youtube.com/watch?v=...` or `https://youtu.be/...`) into `"youtubeUrl"` for the matching clip ID (and optionally set `"startSeconds"`).
-3. Commit and push — `index.html` automatically converts the URL into a responsive, privacy-enhanced `youtube-nocookie.com` embed player.
-
----
-
-## Deploying on GitHub Pages
-
-1. Create a public GitHub repository named `islam`.
-2. Upload `index.html`, `data/islam-data.json`, `README.md`, and `LICENSE`.
-3. Enable GitHub Pages under **Settings → Pages → Deploy from a branch (`main` / `root`)**.
-4. *(Optional)* Add a custom subdomain such as `islam.syedraza.com` via a `CNAME` record pointing to `syedraza404.github.io`.
-
----
-
 ## Scholarly Attributions & License
 
 - Qur'anic revelation, canonization, and Sunni/Imami/Isma'ili comparative diagrams are adapted from **Khalil Andani** (2019), *Revelation in Islam: Qur'anic, Sunni, and Shi'i Ismaili Perspectives* (Harvard University).
