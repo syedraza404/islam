@@ -2,7 +2,7 @@
 
 An interactive, zero-backend sociological and historical web atlas exploring Islamic traditions, boundary-making, historiography, Qur'anic revelation models, Sunni and Shi'i lineages, and global presence.
 
-Created by **Syed Raza, Ph.D.** (Visiting Assistant Professor of Sociology, Kenyon College) for undergraduate seminars and public scholarship.
+Created by **Syed Raza, Ph.D.** (Visiting Assistant Professor of Sociology, Kenyon College) for seminars and public scholarship.
 
 - **Repository:** `syedraza404/islam`
 - **Author Website:** [www.syedraza.com](https://www.syedraza.com)
