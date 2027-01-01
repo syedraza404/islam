@@ -70,7 +70,7 @@
   ];
 
   const state = {
-    activePillar: 'lecture',
+    activePillar: 'network',
     activeLecture: 'constellations',
     activeCivSub: 'middle-world',
     activeHadithSub: 'methods',
@@ -183,11 +183,15 @@
       pillar = 'lecture';
     }
 
-    const validPillars = ['lecture', 'controversies', 'civilizations', 'hadith', 'modernity'];
-    if (!validPillars.includes(pillar)) pillar = 'lecture';
+    const validPillars = ['network', 'lecture', 'controversies', 'civilizations', 'hadith', 'modernity'];
+    if (!validPillars.includes(pillar)) pillar = 'network';
     state.activePillar = pillar;
 
-    if (pillar === 'lecture') {
+    if (pillar === 'network') {
+      if (window.IslamNetwork && typeof window.IslamNetwork.onActivate === 'function') {
+        window.IslamNetwork.onActivate(subId || null);
+      }
+    } else if (pillar === 'lecture') {
       if (subId && LECTURE_IDS.includes(subId)) state.activeLecture = subId;
     } else if (pillar === 'civilizations') {
       const valid = (BOOKS.civilizations.subtabs || []).map(s => s.id);
@@ -233,8 +237,12 @@
     // Update URL hash cleanly
     if (!options.skipHash) {
       let hash = '';
-      if (pillar === 'lecture' && state.activeLecture === 'constellations') {
+      if (pillar === 'network' && !subId) {
         hash = '';
+      } else if (pillar === 'network' && subId) {
+        hash = `#network/${subId}`;
+      } else if (pillar === 'lecture' && state.activeLecture === 'constellations') {
+        hash = '#lecture/constellations';
       } else if (pillar === 'controversies') {
         hash = state.selectedControversyId ? `#controversies/${state.selectedControversyId}` : '#controversies';
       } else {
@@ -258,7 +266,7 @@
   function parseHash() {
     const raw = (window.location.hash || '').replace(/^#/, '');
     if (!raw) {
-      navigate('lecture', 'constellations', { skipScroll: true });
+      navigate('network', null, { skipScroll: true });
       return;
     }
     const parts = raw.split('/');
@@ -1319,6 +1327,7 @@
   }
 
   /* ==================== INIT ==================== */
+  window.AtlasNavigate = navigate;
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.pillar));

@@ -32,7 +32,11 @@
   <!-- Primary 5-Pillar Navigation -->
   <nav class="site-nav-wrap" aria-label="Atlas Pillars">
     <div class="site-nav" role="tablist">
-      <button class="nav-tab active" role="tab" data-pillar="lecture" aria-selected="true">
+      <button class="nav-tab active" role="tab" data-pillar="network" aria-selected="true">
+        <span class="nav-tab-label">Network</span>
+        <span class="nav-tab-count" id="network-tab-count">490 Thinkers</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="lecture" aria-selected="false">
         <span class="nav-tab-label">Lecture</span>
         <span class="nav-tab-count">7 Modules</span>
       </button>
@@ -61,8 +65,113 @@
   </nav>
 
   <main class="main-container">
+    <!-- PILLAR 0: INTELLECTUAL NETWORK (First & Default Tab) -->
+    <section class="pillar-panel active" id="pillar-network" role="tabpanel" aria-label="Islamic Intellectual Network">
+      <div class="net-shell">
+        <div class="net-toolbar" id="netToolbar">
+          <label class="net-control">
+            <span>Period</span>
+            <select id="netPeriodSelect" aria-label="Historical period">
+              <option value="7-8" selected>7–8 c. · Prophetic &amp; Formative</option>
+              <option value="9-10">9–10 c. · Canon, Kalam &amp; Falsafa</option>
+              <option value="11-12">11–12 c. · Classical Synthesis &amp; Sufism</option>
+              <option value="13-15">13–15 c. · Post-Mongol &amp; Metaphysical Turn</option>
+              <option value="16-18">16–18 c. · Empires &amp; Pre-Modern Renewal</option>
+              <option value="19-20">19–20 c. · Colonial Modernity &amp; Reform</option>
+              <option value="21">21 c. · Contemporary Global Islam</option>
+              <option value="all">All 15 centuries</option>
+              <option value="ego" hidden>Selected thinker’s network</option>
+            </select>
+          </label>
+          <label class="net-control">
+            <span>Tradition</span>
+            <select id="netTraditionSelect" aria-label="Filter by tradition">
+              <option value="">All traditions</option>
+            </select>
+          </label>
+          <label class="net-control">
+            <span>Layout</span>
+            <select id="netLayoutSelect" aria-label="Network layout">
+              <option value="tree">Network</option>
+              <option value="spread">Tradition lanes</option>
+              <option value="centuries">Timeline</option>
+            </select>
+          </label>
+          <div class="net-search-wrap" id="netSearchWrap">
+            <input type="search" class="net-search-input" id="netSearchInput" placeholder="Find any thinker…" aria-label="Search thinkers, works, topics, or places" autocomplete="off" />
+            <div class="net-search-results" id="netSearchResults"></div>
+          </div>
+          <details class="net-more-control">
+            <summary class="net-btn">Connections ▾</summary>
+            <div class="net-popover">
+              <h4>Show relationships</h4>
+              <button type="button" class="net-btn toggle-on" id="netToggleTeachers" aria-pressed="true">Mentorship</button>
+              <button type="button" class="net-btn toggle-on" id="netToggleInfluences" aria-pressed="true">Textual influence</button>
+              <button type="button" class="net-btn toggle-on" id="netToggleOther" aria-pressed="true">Other ties</button>
+              <button type="button" class="net-btn" id="netToggleProvisional" aria-pressed="false">Research leads</button>
+              <button type="button" class="net-btn" id="netToggleDebates" aria-pressed="false">Debate arcs</button>
+              <button type="button" class="net-btn toggle-on" id="netToggleNames" aria-pressed="true">Names</button>
+            </div>
+          </details>
+          <details class="net-more-control">
+            <summary class="net-btn">Data &amp; key ▾</summary>
+            <div class="net-popover">
+              <h4>Legend &amp; dataset</h4>
+              <button type="button" class="net-btn" id="netBtnKey">Key &amp; export</button>
+              <button type="button" class="net-btn" id="netBtnUpload">Load .json dataset</button>
+              <input type="file" id="netFileInput" accept=".json" hidden />
+            </div>
+          </details>
+          <div class="net-zoom-group">
+            <button type="button" class="net-btn" id="netBtnZoomOut" aria-label="Smaller cards">−</button>
+            <button type="button" class="net-btn" id="netBtnFit">Reset size</button>
+            <button type="button" class="net-btn" id="netBtnZoomIn" aria-label="Larger cards">+</button>
+            <small id="netZoomReadout">100%</small>
+            <button type="button" class="net-btn" id="netBtnCopyLink">Copy link</button>
+          </div>
+        </div>
+
+        <div class="net-scopebar">
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <strong id="netScopeStatus">Loading network…</strong>
+            <span class="net-stat-pill" id="netStatBadge">490 thinkers</span>
+          </div>
+          <span class="net-hint">Click any thinker to open their ID Profile Card &amp; trace lineages.</span>
+          <button type="button" class="net-btn" id="netBtnOverview" aria-pressed="false">Compact overview</button>
+        </div>
+
+        <div class="net-workspace">
+          <div class="net-graph-viewport" id="netGraphViewport" tabindex="0" aria-label="Scrollable Islamic intellectual network">
+            <div class="net-graph-content" id="netGraphContent">
+              <canvas id="netBoard" aria-hidden="true"></canvas>
+              <div class="net-empty">Loading the intellectual network…</div>
+            </div>
+          </div>
+
+          <!-- ID PROFILE CARD SLIDE-OVER DRAWER -->
+          <aside class="net-drawer" id="netDrawer" aria-label="Thinker ID Profile Card">
+            <div class="net-drawer-header">
+              <div class="net-id-head-left">
+                <div class="net-id-avatar" id="netDAvatar" aria-hidden="true">IA</div>
+                <div>
+                  <div class="net-id-kicker">Scholarly ID Profile Card</div>
+                  <h2 class="net-drawer-title" id="netDName"></h2>
+                  <div class="net-drawer-meta" id="netDMeta"></div>
+                </div>
+              </div>
+              <div class="net-drawer-head-btns">
+                <button type="button" class="net-icon-btn" id="netDrawerCopy" title="Copy direct link to profile" aria-label="Copy profile link">🔗</button>
+                <button type="button" class="net-icon-btn" id="netDrawerClose" title="Close profile card" aria-label="Close thinker profile">&times;</button>
+              </div>
+            </div>
+            <div class="net-drawer-body" id="netDrawerBody"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- PILLAR 1: LECTURE (7 Existing Chapters Nested as Sub-Modules) -->
-    <section class="pillar-panel active" id="pillar-lecture" role="tabpanel">
+    <section class="pillar-panel" id="pillar-lecture" role="tabpanel">
       <div class="chapter-panel active" id="panel-constellations"></div>
       <div class="chapter-panel" id="panel-boundary"></div>
       <div class="chapter-panel" id="panel-sources"></div>
@@ -144,13 +253,45 @@
     </div>
   </div>
 
+  <!-- Network Key, Legend & Export Modal -->
+  <div class="modal-backdrop" id="netKeyModal" role="dialog" aria-modal="true" aria-labelledby="netKeyModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="site-kicker" style="color:var(--accent-gold);margin-bottom:0.15rem;">Network Legend &amp; Data</div>
+          <h2 id="netKeyModalTitle" style="margin:0;font-family:var(--font-serif);font-size:1.65rem;">Traditions, Edge Encoding &amp; Export</h2>
+        </div>
+        <button class="modal-close-btn" id="netKeyClose" type="button" aria-label="Close network key">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 0.75rem;">
+        Categories are interpretive scholarly groupings across fourteen centuries of Islamicate history, not rigid confessional boundaries. Click any thinker to inspect their ID Profile Card, highlight earlier (<strong style="color:var(--accent-gold)">amber</strong>) and later (<strong style="color:var(--accent-teal)">teal</strong>) connections, or trace earlier transmission chains back to the 7th century.
+      </p>
+      <div class="net-key-grid" id="netKeyGrid"></div>
+      <div class="net-sec-label">Edge Encoding</div>
+      <div class="net-edge-legend">
+        • <strong style="color:#A47832">Solid amber line:</strong> Direct mentorship, teacher–student transmission, or familial/Imami lineage<br />
+        • <strong style="color:#1F5C4E">Dotted teal line:</strong> Textual reception, commentary, or intellectual influence<br />
+        • <strong style="color:#6D4C9E">Dashed purple line:</strong> Correspondence, collaboration, or institutional association<br />
+        • <strong style="color:#9B2C2C">Red dashed arc:</strong> Theological, juristic, or philosophical critique / refutation<br />
+        • <strong style="color:#1F5C4E">Green solid arc:</strong> Systematic defense or synthesis
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button type="button" class="net-btn toggle-on" id="netExportJson">Download islam-network.json</button>
+        <button type="button" class="net-btn" id="netExportCsv">Download Thinkers CSV</button>
+      </div>
+    </div>
+  </div>
+  <div class="net-toast" id="netToast" role="status" aria-live="polite"></div>
+
   <footer class="site-footer">
     <strong>The Constellations of Islam</strong> &middot; Interactive Scholarly Atlas &middot; Built for GitHub Pages (<code>islam.syedraza.com</code>)
   </footer>
 
-  <script src="js/chapters-data.js?v=20270102"></script>
-  <script src="js/controversies-data.js?v=20270102"></script>
-  <script src="js/books-data.js?v=20270102"></script>
-  <script src="js/app.js?v=20270102"></script>
+  <script src="js/chapters-data.js?v=20270103"></script>
+  <script src="js/controversies-data.js?v=20270103"></script>
+  <script src="js/books-data.js?v=20270103"></script>
+  <script src="js/network-data.js?v=20270103"></script>
+  <script src="js/network.js?v=20270103"></script>
+  <script src="js/app.js?v=20270103"></script>
 </body>
 </html>
