@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Constellations of Islam — Interactive Scholarly Atlas</title>
-  <meta name="description" content="An interactive scholarly atlas mapping Islamic theology, jurisprudence, mysticism, political thought, historical trajectories, and global controversies." />
+  <meta name="description" content="An interactive scholarly atlas mapping Islamic theology, jurisprudence, civilizations, Hadith canonization, modern reform, Salafism, and eighty living internal fault lines." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,39 +18,63 @@
         <div class="site-kicker">Interactive Scholarly Atlas &middot; Comparative Ethics &amp; Sociology of Religion</div>
         <h1 class="site-title">The Constellations of Islam</h1>
         <p class="site-subtitle">
-          Mapping fourteen centuries of revelation, jurisprudence, metaphysics, mysticism, political authority, and living internal fault lines across global Islamicate worlds.
+          Mapping fourteen centuries of revelation, civilization, Hadith canonization, modern reform, political authority, and living internal fault lines across global Islamicate worlds.
         </p>
       </div>
       <div class="header-actions">
+        <button class="btn-outline-light" id="open-glossary-btn" type="button">Glossary &amp; Sources</button>
         <button class="btn-outline-light" id="export-json-btn" type="button">Export JSON Dataset</button>
         <button class="btn-outline-light" id="export-csv-btn" type="button">Export CSV Spreadsheet</button>
       </div>
     </div>
   </header>
 
-  <nav class="site-nav-wrap" aria-label="Atlas Chapters">
+  <!-- Primary 5-Pillar Navigation -->
+  <nav class="site-nav-wrap" aria-label="Atlas Pillars">
     <div class="site-nav" role="tablist">
-      <button class="nav-tab active" role="tab" data-tab="constellations" aria-selected="true">Constellations &amp; Maxims</button>
-      <button class="nav-tab" role="tab" data-tab="boundary" aria-selected="false">Who Is a Muslim?</button>
-      <button class="nav-tab" role="tab" data-tab="sources" aria-selected="false">Sources &amp; Historiography</button>
-      <button class="nav-tab" role="tab" data-tab="arabia" aria-selected="false">Arabia &amp; Prophetic Revolution</button>
-      <button class="nav-tab" role="tab" data-tab="saqifah" aria-selected="false">Saqifah &amp; Sunni Synthesis</button>
-      <button class="nav-tab" role="tab" data-tab="shia" aria-selected="false">Shi‘i Constellations</button>
-      <button class="nav-tab" role="tab" data-tab="global" aria-selected="false">Global Presence &amp; Debates</button>
-      <button class="nav-tab nav-tab-featured" role="tab" data-tab="controversies" aria-selected="false">Controversies &amp; Fault Lines</button>
+      <button class="nav-tab active" role="tab" data-pillar="lecture" aria-selected="true">
+        <span class="nav-tab-label">Lecture</span>
+        <span class="nav-tab-count">7 Modules</span>
+      </button>
+      <button class="nav-tab nav-tab-featured" role="tab" data-pillar="controversies" aria-selected="false">
+        <span class="nav-tab-label">Controversies &amp; Fault Lines</span>
+        <span class="nav-tab-count">80 Debates</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="civilizations" aria-selected="false">
+        <span class="nav-tab-label">Civilizations &amp; Empires</span>
+        <span class="nav-tab-count">600&ndash;1750</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="hadith" aria-selected="false">
+        <span class="nav-tab-label">Hadith &amp; Canon</span>
+        <span class="nav-tab-count">Epistemology</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="modernity" aria-selected="false">
+        <span class="nav-tab-label">Modernity, Reform &amp; Salafism</span>
+        <span class="nav-tab-count">1700&ndash;Present</span>
+      </button>
+    </div>
+
+    <!-- Contextual Secondary Sub-Navigation -->
+    <div class="sub-nav-wrap" id="sub-nav-wrap" aria-label="Section Modules">
+      <div class="sub-nav" id="sub-nav" role="tablist"></div>
     </div>
   </nav>
 
   <main class="main-container">
-    <section class="chapter-panel active" id="panel-constellations" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-boundary" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-sources" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-arabia" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-saqifah" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-shia" role="tabpanel"></section>
-    <section class="chapter-panel" id="panel-global" role="tabpanel"></section>
+    <!-- PILLAR 1: LECTURE (7 Existing Chapters Nested as Sub-Modules) -->
+    <section class="pillar-panel active" id="pillar-lecture" role="tabpanel">
+      <div class="chapter-panel active" id="panel-constellations"></div>
+      <div class="chapter-panel" id="panel-boundary"></div>
+      <div class="chapter-panel" id="panel-sources"></div>
+      <div class="chapter-panel" id="panel-arabia"></div>
+      <div class="chapter-panel" id="panel-saqifah"></div>
+      <div class="chapter-panel" id="panel-shia"></div>
+      <div class="chapter-panel" id="panel-global"></div>
+      <div class="lecture-pager" id="lecture-pager"></div>
+    </section>
 
-    <section class="chapter-panel" id="panel-controversies" role="tabpanel">
+    <!-- PILLAR 2: CONTROVERSIES & FAULT LINES (Preserved Top-Level Explorer) -->
+    <section class="pillar-panel" id="pillar-controversies" role="tabpanel">
       <div class="chapter-hero">
         <h2>Controversies &amp; Fault Lines</h2>
         <div class="chapter-lead">Tracing diachronic trajectories, internal schisms, and epistemological clashes across Islamic history and contemporary life.</div>
@@ -85,14 +109,48 @@
         <article class="controversy-detail-pane" id="controversy-detail-pane" aria-live="polite"></article>
       </div>
     </section>
+
+    <!-- PILLAR 3: CIVILIZATIONS & EMPIRES (Hodgson Vols. 1-3 + Ansary) -->
+    <section class="pillar-panel" id="pillar-civilizations" role="tabpanel"></section>
+
+    <!-- PILLAR 4: HADITH & CANON (Daniel W. Brown + Jonathan A. C. Brown) -->
+    <section class="pillar-panel" id="pillar-hadith" role="tabpanel"></section>
+
+    <!-- PILLAR 5: MODERNITY, REFORM & SALAFISM (Qadhi + Hodgson Vol. 3 + Ansary) -->
+    <section class="pillar-panel" id="pillar-modernity" role="tabpanel"></section>
   </main>
+
+  <!-- Scholarly Glossary & Source Bibliography Drawer Modal -->
+  <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="site-kicker" style="color:var(--accent-gold);margin-bottom:0.15rem;">Reference Companion</div>
+          <h2 id="glossary-modal-title" style="margin:0;font-family:var(--font-serif);font-size:1.75rem;">Glossary &amp; Core Bibliography</h2>
+        </div>
+        <button class="modal-close-btn" id="close-glossary-btn" type="button" aria-label="Close glossary">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="pill-btn active" id="modal-tab-glossary" type="button">Key Terms Glossary</button>
+        <button class="pill-btn" id="modal-tab-bib" type="button">Core Monograph Sources (7)</button>
+      </div>
+      <div id="modal-glossary-view">
+        <input type="search" id="glossary-search" class="search-input" placeholder="Filter terms (e.g., Islamicate, isnad-cum-matn, Principle of Charity, al-wala wa-l-bara)..." style="margin-bottom:1rem;" />
+        <div id="glossary-list" class="glossary-grid"></div>
+      </div>
+      <div id="modal-bib-view" hidden>
+        <div id="bibliography-list" class="bib-list"></div>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <strong>The Constellations of Islam</strong> &middot; Interactive Scholarly Atlas &middot; Built for GitHub Pages (<code>islam.syedraza.com</code>)
   </footer>
 
-  <script src="js/chapters-data.js?v=20270101b"></script>
-  <script src="js/controversies-data.js?v=20270101b"></script>
-  <script src="js/app.js?v=20270101b"></script>
+  <script src="js/chapters-data.js?v=20270102"></script>
+  <script src="js/controversies-data.js?v=20270102"></script>
+  <script src="js/books-data.js?v=20270102"></script>
+  <script src="js/app.js?v=20270102"></script>
 </body>
 </html>

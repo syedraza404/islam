@@ -1,30 +1,24 @@
-# The Constellations of Islam (`islam.syedraza.com`)
+# The Constellations of Islam — Interactive Scholarly Atlas
 
-Self-contained static interactive scholarly atlas ready for GitHub Pages and offline local browsing.
+Static GitHub Pages scholarly atlas (`https://islam.syedraza.com/`) organized around a two-tier, five-pillar architecture combining introductory lecture modules, an 80-debate controversies explorer, and deep thematic reference tabs grounded in seven foundational monographs.
 
-## Files Included
-- `index.html` — Main web application with clean unnumbered navigation tabs preserving all seven foundational chapters plus **Controversies & Fault Lines**.
-- `css/styles.css` — Manuscript-inspired editorial stylesheet (warm parchment, deep lapis, burnished gold, muted teal, crimson).
-- `js/chapters-data.js` — All seven preserved foundational chapters and interactive datasets (Shahab Ahmed's Triad, Universal Legal Maxims, Boundary Cases, Prophetic Reality Decision Tree, Arabia & Prophetic Revolution, Saqifah Matrix, Four Sunni Madhhabs & Kalam Schools, Shi‘i Constellations, and Global Regional Worlds).
-- `js/controversies-data.js` — Complete dataset of 80 scholarly controversies with multi-sentence paragraphs, competing poles, institutional stakes, historical trajectories, anchor readings, Era/Geography tags, and cross-chapter links.
-- `js/app.js` — Zero-dependency interactive application logic with multi-axis filters, instant full-text search, deep-link URL hashes (`#controversies/<id>`), and one-click JSON/CSV export.
-- `data/controversies.json` & `data/controversies.csv` — Standalone structured data exports for research, syllabus handouts, or spreadsheet editing in Excel.
-- `CNAME` — Preconfigured for `islam.syedraza.com`.
+## Site Architecture (5 Top-Level Pillars)
 
-## How to Upload to GitHub Pages
+1. **Lecture** — Groups all seven foundational course chapters into a sequential sub-navigation with Previous/Next syllabus navigation:
+   - Constellations & Maxims
+   - Who Is a Muslim?
+   - Sources & Historiography
+   - Arabia & Prophetic Revolution
+   - Saqifah & Sunni Synthesis
+   - Shi‘i Constellations
+   - Global Presence & Debates
+2. **Controversies & Fault Lines** — Searchable, multi-axis explorer of 80 chronological scholarly debates across eight domains, four eras, eight regions, and three split types, bidirectionally cross-linked to the Lecture and Reference pillars.
+3. **Civilizations & Empires** — Synthesizes Marshall G. S. Hodgson's *The Venture of Islam* (Vols. 1–3) with Tamim Ansary's *Destiny Disrupted* across the Middle World & High Caliphate, the Middle Periods & International Civilization, and the Gunpowder Empires (Ottoman, Safavid, Mughal).
+4. **Hadith & Canon** — Synthesizes Daniel W. Brown's *The Wiley Blackwell Concise Companion to the Hadith* and Jonathan A. C. Brown's *The Canonization of al-Bukhārī and Muslim* across Classical vs. Western Hadith Studies, Canon Formation & the Principle of Charity, and Hadith Across Traditions & Modernity.
+5. **Modernity, Reform & Salafism** — Synthesizes Yasir Qadhi's *Understanding Salafism* alongside Hodgson (Vol. 3, Book 6) and Ansary (Chs. 11–17) across the Great Western Transmutation & Modernisms, the Historical Arc of Salafism, and Salafi Theology, Multivariable Typology & Post-Salafism.
 
-### Option A: GitHub Web Interface (Fastest)
-1. Unzip `constellations-of-islam-upload.zip` on your computer.
-2. Open your repository for `islam.syedraza.com` on GitHub.
-3. Click **Add file → Upload files**, then drag and drop **all contents inside the unzipped folder** (`index.html`, `CNAME`, `README.md`, `css/`, `js/`, `data/`) into the repository root.
-4. Click **Commit changes**. GitHub Pages will publish automatically within 1–2 minutes.
+## Deploying to GitHub Pages
 
-### Option B: Git Command Line
-```bash
-git add index.html CNAME README.md css js data
-git commit -m "Update Constellations of Islam atlas with exhaustive Controversies & Fault Lines"
-git push origin main
-```
-
-### Local Preview
-Double-click `index.html` directly on Windows/macOS—no local web server or build step required.
+1. Upload the contents of this folder to the root of your GitHub repository (replacing existing `index.html`, `css/`, and `js/` files while preserving `CNAME`).
+2. In GitHub repository **Settings → Pages**, verify deployment from the `main` branch (`/` root) and custom domain `islam.syedraza.com`.
+3. Zero build tools or server dependencies are required; all modules run as static HTML, CSS, and vanilla JavaScript.
