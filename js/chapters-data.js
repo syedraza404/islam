@@ -322,8 +322,8 @@ window.CHAPTERS_DATA = {
       },
       {
         "name": "Athari Traditionalism",
-        "founder": "Ahmad ibn Hanbal (d. 855) & Classical Hanbalis; later split in Section 2A by Ibn Taymiyyah (d. 1328)",
-        "summary": "Skeptical of speculative Aristotelian theology (kalam), Atharis anchored creed directly in plain scriptural affirmation without asking 'how' (bi-la kayf)—though splitting internally (Section 2A) between classical Hanbali tafwid of meaning (Ibn Qudama) and Ibn Taymiyyah's realist affirmation of intelligible apparent meaning."
+        "founder": "Ahmad ibn Hanbal (d. 855) & Classical Hanbalis; later split by Ibn Taymiyyah (d. 1328)",
+        "summary": "Skeptical of speculative Aristotelian theology (kalam), Atharis anchored creed directly in plain scriptural affirmation without asking 'how' (bi-la kayf)—though splitting internally between classical Hanbali tafwid of meaning (Ibn Qudama) and Ibn Taymiyyah's realist affirmation of intelligible apparent meaning."
       }
     ]
   },

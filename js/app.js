@@ -3,7 +3,14 @@
   'use strict';
 
   const CHAPTERS = window.CHAPTERS_DATA || {};
-  const CONTROVERSIES = window.CONTROVERSIES_DATA || [];
+  function compareChrono(a, b) {
+    const ya = Number.isFinite(Number(a.chrono_year)) ? Number(a.chrono_year) : 9999;
+    const yb = Number.isFinite(Number(b.chrono_year)) ? Number(b.chrono_year) : 9999;
+    if (ya !== yb) return ya - yb;
+    return String(a.title || '').localeCompare(String(b.title || ''));
+  }
+
+  const CONTROVERSIES = (window.CONTROVERSIES_DATA || []).slice().sort(compareChrono);
 
   const DOMAINS = [
     'All Domains',
@@ -32,7 +39,7 @@
   ];
 
   const QUICK_JUMPS = [
-    { id: 'theo-2a-athari-taymiyyan', label: 'Athari vs. Taymiyyan (2A)' },
+    { id: 'theo-2a-athari-taymiyyan', label: 'Athari vs. Taymiyyan' },
     { id: 'mod-blackamerican-islam', label: 'Blackamerican Islam' },
     { id: 'mod-islamic-secular', label: 'The Islamic Secular' },
     { id: 'mod-ghamidi', label: 'Ghamidi & Critical Traditionalism' },
@@ -49,7 +56,7 @@
   ];
 
   const state = {
-    activeTab: 'controversies',
+    activeTab: 'constellations',
     domain: 'All Domains',
     splitType: 'All Split Types',
     era: 'All Eras',
@@ -78,7 +85,7 @@
       'constellations', 'boundary', 'sources', 'arabia',
       'saqifah', 'shia', 'global', 'controversies'
     ];
-    if (!validTabs.includes(tabId)) tabId = 'controversies';
+    if (!validTabs.includes(tabId)) tabId = 'constellations';
     state.activeTab = tabId;
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -94,11 +101,17 @@
       openControversyById(controversyId);
     }
 
-    const hash = tabId === 'controversies' && state.selectedControversyId
-      ? `#controversies/${state.selectedControversyId}`
-      : `#${tabId}`;
-    if (window.location.hash !== hash) {
-      history.replaceState(null, '', hash);
+    if (tabId === 'constellations') {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } else {
+      const hash = tabId === 'controversies' && state.selectedControversyId
+        ? `#controversies/${state.selectedControversyId}`
+        : `#${tabId}`;
+      if (window.location.hash !== hash) {
+        history.replaceState(null, '', hash);
+      }
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,7 +137,7 @@
   function parseInitialHash() {
     const raw = (window.location.hash || '').replace(/^#/, '');
     if (!raw) {
-      setActiveTab('controversies', state.selectedControversyId);
+      setActiveTab('constellations');
       return;
     }
     const parts = raw.split('/');
@@ -134,10 +147,15 @@
   }
 
   /* ==================== CONTROVERSIES ENGINE ==================== */
+  function normalizeDomain(d) {
+    return String(d || '').replace(/[\u2018\u2019]/g, "'").trim();
+  }
+
   function getFilteredControversies() {
     const q = state.search.trim().toLowerCase();
+    const targetDomain = normalizeDomain(state.domain);
     return CONTROVERSIES.filter(c => {
-      if (state.domain !== 'All Domains' && c.domain !== state.domain) return false;
+      if (targetDomain !== 'All Domains' && normalizeDomain(c.domain) !== targetDomain) return false;
       if (state.splitType !== 'All Split Types' && c.split_type !== state.splitType) return false;
       if (state.era !== 'All Eras' && !(c.era_tags || []).includes(state.era)) return false;
       if (state.geography !== 'All Regions' && !(c.geo_tags || []).includes(state.geography)) return false;
@@ -151,7 +169,7 @@
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort(compareChrono);
   }
 
   function syncFilterControls() {
@@ -193,6 +211,8 @@
           state.domain = btn.dataset.domain;
           syncFilterControls();
           renderControversies();
+          const listPane = document.querySelector('.controversies-list-pane');
+          if (listPane) listPane.scrollTop = 0;
         });
       });
     }
@@ -230,9 +250,21 @@
     const detailWrap = document.getElementById('controversy-detail-pane');
 
     if (statusEl) {
-      statusEl.textContent = filtered.length === 0
-        ? 'No matching debates found'
-        : `Showing ${filtered.length} of ${CONTROVERSIES.length} scholarly debates`;
+      const targetDomain = normalizeDomain(state.domain);
+      if (filtered.length === 0) {
+        statusEl.textContent = targetDomain === 'All Domains'
+          ? 'No matching debates found'
+          : `No matching debates in ${state.domain}`;
+      } else if (targetDomain !== 'All Domains') {
+        const domainTotal = CONTROVERSIES.filter(c => normalizeDomain(c.domain) === targetDomain).length;
+        statusEl.textContent = filtered.length === domainTotal
+          ? `Showing ${filtered.length} debates in ${state.domain} · Chronological`
+          : `Showing ${filtered.length} of ${domainTotal} debates in ${state.domain} · Chronological`;
+      } else {
+        statusEl.textContent = filtered.length === CONTROVERSIES.length
+          ? `Showing all ${filtered.length} scholarly debates · Chronological`
+          : `Showing ${filtered.length} of ${CONTROVERSIES.length} scholarly debates · Chronological`;
+      }
     }
 
     if (filtered.length === 0) {
@@ -243,6 +275,9 @@
 
     if (!filtered.some(c => c.id === state.selectedControversyId)) {
       state.selectedControversyId = filtered[0].id;
+      if (state.activeTab === 'controversies') {
+        history.replaceState(null, '', `#controversies/${state.selectedControversyId}`);
+      }
     }
 
     const activeIdx = filtered.findIndex(c => c.id === state.selectedControversyId);
@@ -252,11 +287,10 @@
       <button class="controversy-item ${c.id === active.id ? 'active' : ''}" data-id="${esc(c.id)}">
         <div class="controversy-item-title">${esc(c.title)}</div>
         <div class="controversy-item-meta">
+          ${c.chrono_label ? `<span><strong>${esc(c.chrono_label)}</strong></span><span>&middot;</span>` : ''}
           <span>${esc(c.domain)}</span>
           <span>&middot;</span>
           <span>${esc(c.split_type)}</span>
-          <span>&middot;</span>
-          <span>${esc(c.era)}</span>
         </div>
       </button>
     `).join('');
