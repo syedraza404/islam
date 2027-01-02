@@ -103,7 +103,7 @@ document.addEventListener('click',e=>{
  e.preventDefault();window.IslamNetwork?.showProfile(link.dataset.personId);
 });
 document.addEventListener('DOMContentLoaded',()=>{
- const roots=['lecture','controversies','civilizations','hadith','modernity','glossary'].map(x=>document.getElementById('pillar-'+x)).filter(Boolean);
+ const roots=['lecture','controversies','civilizations','hadith','modernity','glossary','traditions','law'].map(x=>document.getElementById('pillar-'+x)).filter(Boolean);
  // Observe rerendered subpanels as well as first render; never touch the network itself.
  for(const root of roots){
   const observer=new MutationObserver(records=>{
