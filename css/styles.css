@@ -2279,3 +2279,73 @@ body {
 .site-nav { gap: 0.15rem; }
 .nav-tab { padding: 0.78rem 0.72rem; font-size: 0.85rem; }
 .nav-tab-count { font-size: 0.68rem; padding: 0.1rem 0.38rem; }
+
+
+/* Reference pillars only: progressive, responsive exploration within the existing atlas. */
+.reference-explorer { --ref-accent: var(--accent-gold); min-width: 0; }
+.reference-explorer .ref-chapter-hero { margin-bottom: 1.25rem; padding-bottom: 1.15rem; }
+.reference-explorer .ref-chapter-hero .chapter-lead { margin-bottom: .75rem; }
+.reference-explorer .ref-takeaway { max-width: none; border-left: 3px solid var(--ref-accent); padding: .15rem 0 .15rem .85rem; }
+.reference-explorer .ref-takeaway p { margin: 0; color: var(--ink-secondary); font-size: .96rem; line-height: 1.65; }
+.reference-explorer .ref-view-nav { display: flex; flex-wrap: wrap; gap: .28rem; padding: .3rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 1.4rem; }
+.reference-explorer .ref-view-tab { padding: .62rem .9rem; background: transparent; color: var(--ink-secondary); border: 1px solid transparent; border-radius: 7px; font: 600 .9rem/1.35 var(--font-sans); text-align: center; cursor: pointer; flex: 1 1 150px; min-width: 0; }
+.reference-explorer .ref-view-tab:hover { background: rgba(255,255,255,.55); color: var(--ink-primary); }
+.reference-explorer .ref-view-tab.active { background: var(--bg-surface); color: var(--ref-accent); border-color: var(--border-light); box-shadow: var(--shadow-sm); }
+.reference-explorer .ref-section-head { display:flex; align-items: baseline; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--border-light); padding: 0 0 .55rem; margin: 0 0 .9rem; flex-wrap: wrap; }
+.reference-explorer .ref-section-head .section-heading { margin: 0; padding: 0; border: 0; flex: 1 1 230px; min-width: 0; line-height: 1.2; }
+.reference-explorer .ref-mode-btn { background: var(--bg-surface); color: var(--ref-accent); border: 1px solid var(--border-strong); border-radius: 6px; padding: .45rem .75rem; cursor: pointer; font: 600 .83rem/1.3 var(--font-sans); white-space: nowrap; }
+.reference-explorer .ref-mode-btn:hover { border-color: var(--ref-accent); }
+.reference-explorer .ref-mode-btn.active { background: var(--bg-lapis); color: #fff; border-color: var(--bg-lapis); }
+.reference-explorer .ref-options { margin: 0 0 1.1rem; gap: .48rem; }
+.reference-explorer .ref-pill { padding: .5rem .9rem; min-height: 39px; font-size: .88rem; line-height: 1.3; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+.reference-explorer .ref-detail { border-left-color: var(--ref-accent); min-width: 0; padding: clamp(1rem, 2.1vw, 1.8rem); overflow-wrap: anywhere; }
+.reference-explorer .ref-detail .detail-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; }
+.reference-explorer .ref-detail .detail-badges span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.reference-explorer .ref-detail h3 { margin: 0 0 .85rem; line-height: 1.15; font-size: clamp(1.55rem,2.4vw,1.95rem); }
+.reference-explorer .ref-detail p.ref-copy { max-width: none; margin: 0 0 .85rem; color: var(--ink-secondary); line-height: 1.75; }
+.reference-explorer .ref-detail p.ref-copy:last-child { margin-bottom: 0; }
+.reference-explorer .ref-detail-lead { font-weight: 600; color: var(--ref-accent); margin: 0 0 .75rem; }
+.reference-explorer .ref-field { margin: .65rem 0 0; padding: .85rem 1rem; line-height: 1.65; }
+.reference-explorer .ref-detail .jump-link-btn { margin-top: .85rem; text-align: left; white-space: normal; }
+.reference-explorer .ref-compare-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; align-items: start; }
+.reference-explorer .ref-compare-side { min-width: 0; display:flex; flex-direction:column; gap:.65rem; }
+.reference-explorer .ref-compare-choice { display: flex; flex-direction: column; gap: .25rem; color: var(--ink-secondary); font-size: .82rem; font-weight: 600; min-width: 0; }
+.reference-explorer .ref-compare-choice select { appearance: auto; display: block; color: var(--ink-primary); background: var(--bg-surface); font: 500 .92rem/1.3 var(--font-sans); width:100%; min-width:0; border:1px solid var(--border-strong); border-radius:6px; padding:.65rem .6rem; }
+.reference-explorer .ref-compare-card { height: auto; min-width:0; }
+.reference-explorer .ref-compare-card h3 { font-size: 1.6rem; }
+.reference-explorer .ref-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px,100%),1fr)); gap: .45rem; margin: 0 0 1rem; position: relative; }
+.reference-explorer .ref-time-btn { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:.35rem; min-width:0; background:var(--bg-surface); border:1px solid var(--border-light); border-top:3px solid var(--border-strong); padding:.65rem .7rem; border-radius:6px; color:var(--ink-primary); text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+.reference-explorer .ref-time-btn:hover { border-color:var(--ref-accent); }
+.reference-explorer .ref-time-btn.active { background:var(--bg-lapis); border-color:var(--bg-lapis); border-top-color:var(--ref-accent); color:#fff; }
+.reference-explorer .ref-timeline-date { font: 600 .73rem/1.35 var(--font-sans); color:var(--ref-accent); }
+.reference-explorer .ref-time-btn.active .ref-timeline-date { color:#E7D7B7; }
+.reference-explorer .ref-timeline-label { font: 600 .87rem/1.35 var(--font-sans); }
+.reference-explorer .ref-date { display:inline-block; color:var(--ref-accent); font-weight:700; font-size:.84rem; padding-bottom:.5rem; }
+.reference-explorer .ref-step-nav { display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin:.8rem 0 0; color:var(--ink-muted); font-size:.8rem; }
+.reference-explorer .ref-step-btn { padding:.5rem .7rem; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:6px; font:600 .8rem/1.3 var(--font-sans); cursor:pointer; }
+.reference-explorer .ref-step-btn:disabled { opacity:.4; cursor:default; }
+.reference-explorer .ref-matrix-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:.7rem; }
+.reference-explorer .ref-matrix-cell { margin:0; padding:1rem; }
+.reference-explorer .ref-matrix-cell h4 { font:600 1.16rem/1.25 var(--font-serif); margin:0 0 .6rem; color:var(--ink-primary); }
+.reference-explorer .ref-matrix-cell p { margin:0; line-height:1.6; }
+.reference-explorer .ref-footer { margin-top:1.8rem; }
+.reference-explorer .ref-footer .section-heading { font-size:1.35rem; margin:0 0 .6rem; }
+.reference-explorer .ref-readings { border:1px solid var(--border-light); border-radius:var(--radius-md); background:var(--bg-surface); margin:1.65rem 0 1rem; }
+.reference-explorer .ref-readings summary { color:var(--ink-primary); font:600 .92rem/1.5 var(--font-sans); padding:.75rem 1rem; cursor:pointer; }
+.reference-explorer .ref-source-count { color:var(--ink-muted); font-size:.8rem; font-weight:400; margin-left:.45rem; }
+.reference-explorer .ref-readings[open] summary { border-bottom:1px solid var(--border-light); }
+.reference-explorer .ref-readings .readings-list { padding:1rem 1.3rem 1rem 2rem; }
+.reference-explorer button:focus-visible,.reference-explorer select:focus-visible,.reference-explorer summary:focus-visible { outline:2px solid var(--ref-accent); outline-offset:3px; }
+@media(max-width:680px){
+  .reference-explorer .ref-view-tab { flex:1 1 120px; font-size:.83rem; padding:.5rem .65rem; }
+  .reference-explorer .ref-section-head { align-items:flex-start; gap:.55rem; }
+  .reference-explorer .ref-section-head .section-heading { font-size:1.45rem; flex-basis:100%; }
+  .reference-explorer .ref-options { gap:.35rem; }
+  .reference-explorer .ref-pill { font-size:.81rem; min-height:38px; padding:.45rem .7rem; }
+  .reference-explorer .ref-compare-grid { grid-template-columns:minmax(0,1fr); }
+  .reference-explorer .ref-timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .reference-explorer .ref-time-btn { padding:.6rem; }
+  .reference-explorer .ref-step-nav { flex-wrap:wrap; }
+  .reference-explorer .ref-step-nav span { order: -1; width:100%; text-align:center; }
+  .reference-explorer .ref-source-count { display:none; }
+}

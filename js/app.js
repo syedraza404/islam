@@ -842,349 +842,280 @@
   }
 
   /* ==================== NEW PILLAR HELPERS ==================== */
-  function renderModuleHeader(mod) {
-    return `
-      <div class="chapter-hero">
-        <h2>${esc(mod.title)}</h2>
-        <div class="chapter-lead">${esc(mod.subtitle)}</div>
-        <div class="plain-takeaway">
-          <div class="plain-takeaway-label">At a Glance &middot; Accessible Overview</div>
-          <p>${esc(mod.takeaway)}</p>
-        </div>
-        <div class="chapter-prose">
-          ${(mod.intro || []).map(p => `<p>${esc(p)}</p>`).join('')}
-        </div>
-      </div>
-    `;
+  /* ==================== INTERACTIVE REFERENCE PILLARS ==================== */
+  // State is local to these nine modules. Changing an explorer does not rerender
+  // the main navigation or any other pillar, and selections persist when revisited.
+  const referenceSelections = Object.create(null);
+
+  function referenceViewConfig(id, mod) {
+    const paragraph = value => value ? [value] : [];
+    const field = (label, value) => ({ label, value });
+    const link = item => item.controversy_id ? [{id:item.controversy_id,label:item.controversy_label}] : [];
+    const badge = (text, style) => ({text,style:style || 'teal'});
+    const list = (key, label, heading, items, compare) => ({key,label,heading,items,compare:!!compare});
+    const topicLabels = {
+      'middle-world':['Medina & the Umayyads','Abbasid revolution','Law & authority','Knowledge & society'],
+      'middle-periods':['Regional sovereignties','War & recovery','Africa & the Maghreb','Asia & Indian Ocean','Intellectual life'],
+      'gunpowder':['Imperial government','Confessional politics','Art & commerce','18th-century change'],
+      'methods':['Early transmission','Verification','Hadith & legal judgment','Historical dating','Standards of evidence'],
+      'canonization':['The two Sahihs','Making a canon','Other Sunni collections','Commentary & ritual'],
+      'traditions-modernity':['Imami hadith','Akhbari & Usuli debates','Zaydi, Ismaili & Ibadi','Women & scholarship'],
+      'transmutation':['Early renewal','Colonialism & states','Education & print','National sovereignty','Postcolonial movements'],
+      'salafism-history':['The term & its genealogy','Medieval antecedents','Najd & Saudi state','Yemen, India & Arab reform','Global institutions'],
+      'salafism-typology':['Theology','Jurisprudence & devotion','Politics & states','Militant rupture','Local & post-Salafi currents']
+    };
+    const history = (label, heading) => list('history',label,heading,[
+      {id:'overview',label:'Overview',title:mod.title,paragraphs:mod.intro || []},
+      ...(mod.narrative || []).map((section,i) => ({
+        id:'topic-'+i,label:(topicLabels[id] || [])[i] || section.title,title:section.title,paragraphs:section.paragraphs || []
+      })),
+      {id:'interpretation',label:'Historical perspectives',title:'Historical perspectives & interpretive questions',paragraphs:paragraph(mod.historiography)}
+    ],false);
+    const timeline = (key,label,heading,items,labels) => ({
+      ...list(key,label,heading,items.map((s,i)=>({
+        id:'stage-'+i,label:labels[i] || s.title,title:s.title,date:s.phase.replace(/^(Stage\s+\d+|\d+)\s*·\s*/,''),paragraphs:paragraph(s.body)
+      })),false),timeline:true
+    });
+    const matrix = (key,label,heading,rows,columns) => ({
+      key,label,heading,type:'matrix',columns,rows
+    });
+    const collections = {
+      'middle-world': () => [
+        history('Historical trajectory','Explore the early Islamic world'),
+        list('registers','Intellectual worlds',mod.registers_heading,mod.registers.map(r=>({
+          id:r.id,label:r.name,title:r.name,badges:[badge(r.arabic,'gold')],lead:r.tagline,
+          paragraphs:paragraph(r.body),fields:[field('Historical expressions',r.examples)],links:link(r)
+        })),true)
+      ],
+      'middle-periods': () => [
+        history('Historical trajectory','Explore the middle periods'),
+        list('institutions','Institutions & networks',mod.pillars_heading,mod.pillars.map(p=>({
+          id:p.id,label:p.name,title:p.name,badges:[badge(p.badge)],paragraphs:paragraph(p.body),
+          fields:[field('Civilizational impact',p.stakes)]
+        })),true)
+      ],
+      'gunpowder': () => [
+        list('empires','Explore the empires','Explore the three empires',mod.empires.map(e=>({
+          id:e.id,label:({ottoman:'Ottoman Empire',safavid:'Safavid Empire',mughal:'Mughal Empire'})[e.id] || e.name,
+          title:e.name,badges:[badge(e.span,'gold'),badge(e.hodgson_tag)],
+          fields:[field('Governance model',e.core_model),field('Religious settlement',e.religious_policy),field('Cultural life',e.cultural_hallmark)],links:link(e)
+        })),true),
+        matrix('imperial-matrix','Compare imperial systems','Compare the empires by dimension',mod.comparison_rows,[
+          {key:'ottoman',label:'Ottoman Empire'},{key:'safavid',label:'Safavid Empire'},{key:'mughal',label:'Mughal Empire'}
+        ]),
+        history('Shared history','Explore the wider early-modern world')
+      ],
+      'methods': () => [
+        list('paradigms','Methodological paradigms',mod.paradigms_heading,mod.paradigms.map(p=>({
+          id:p.id,label:p.name,title:p.name,badges:[badge(p.badge,'lapis'),badge(p.figures,'gold')],
+          fields:[field('Core methodology',p.core_method),field('Epistemic limits & critiques',p.blind_spots)]
+        })),true),
+        matrix('epistemology','Compare methodologies','Compare methodological approaches',mod.comparison_rows.map((r,i)=>({...r,memory:["How do reports acquire social meaning and authority?","Commentaries, biography, sermons, devotional practice and reception","Oral performance, written texts and the communities that transmit them","Meaning and use do not independently establish historical attribution or obligation"][i]})),[
+          {key:'classical',label:'Classical ‘Ulum al-Hadith'},{key:'western_early',label:'Goldziher–Schacht skepticism'},{key:'icma',label:'Isnad-cum-matn analysis'},{key:'memory',label:'Memory, genre & reception'}
+        ]),
+        history('Foundations & transmission','Explore the history and practice of hadith')
+      ],
+      'canonization': () => [
+        timeline('canon-timeline','Canonization timeline',mod.stages_heading,mod.stages,
+          ['Compilation','Transmission networks','Common ground','Canonical culture','Modern reassessment']),
+        history('Texts & authority','Explore the formation of the Sunni hadith canon')
+      ],
+      'traditions-modernity': () => [
+        list('traditions','Religious traditions',mod.traditions_heading,mod.traditions.map(t=>({
+          id:t.id,label:t.name,title:t.name,badges:[badge(t.badge)],paragraphs:paragraph(t.body)
+        })),true),
+        list('modern-arenas','Modern reappraisals',mod.modern_heading,mod.modern_arenas.map((t,i)=>({
+          id:'arena-'+i,label:t.title,title:t.title,badges:[badge(t.badge,'crimson')],paragraphs:paragraph(t.body)
+        })),true),
+        history('Histories & debates','Explore distinct traditions of transmission')
+      ],
+      'transmutation': () => [
+        list('currents','Reform movements',mod.currents_heading,mod.currents.map(c=>({
+          id:c.id,label:c.name,title:c.name,badges:[badge(c.figure,'crimson')],
+          fields:[field('Diagnosis of crisis',c.diagnosis),field('Program for renewal',c.prescription)]
+        })),true),
+        list('regions','Regional trajectories',mod.regional_heading,mod.regions.map((r,i)=>({
+          id:'region-'+i,label:r.name,title:r.name,paragraphs:paragraph(r.body)
+        })),true),
+        history('Historical transformations','Explore modernity, empire and reform')
+      ],
+      'salafism-history': () => [
+        timeline('salafi-timeline','Historical timeline',mod.timeline_heading,mod.timeline,
+          ['Early traditionalism','Hanbali flourishing','Sunni theology','Ibn Taymiyya','Early-modern reform','Najd & Ahl-i Hadith','Print & reform','Globalization']),
+        history('Genealogy & debates','Explore competing histories of Salafism')
+      ],
+      'salafism-typology': () => [
+        list('doctrines','Doctrine & methodology',mod.pillars_heading,mod.doctrinal_pillars.map((p,i)=>({
+          id:'doctrine-'+i,label:p.term,title:p.term,badges:[badge(p.arabic,'gold')],paragraphs:paragraph(p.body)
+        })),true),
+        matrix('dimensions','Dimensions of variation',mod.typology_heading,mod.typology_rows,[
+          {key:'limit',label:'Framework & variables'},{key:'qadhi_upgrade',label:'Interpretive significance'}
+        ]),
+        list('strands','Contemporary currents',mod.strands_heading,mod.strands.map(s=>({
+          id:s.id,label:s.name,title:s.name,badges:[badge(s.badge,'lapis')],paragraphs:paragraph(s.body),links:link(s)
+        })),true),
+        history('Theology & political life','Explore the contested boundaries of Salafi identity')
+      ]
+    };
+    return collections[id] ? collections[id]() : [history('Historical context','Explore the historical context')];
   }
 
-  function renderModuleNarrative(mod) {
-    return (mod.narrative || []).map(section => `
-      <section class="chapter-prose" style="margin-bottom:1.55rem;">
-        <h3 class="section-heading">${esc(section.title)}</h3>
-        ${(section.paragraphs || []).map(p => `<p style="max-width:none;">${esc(p)}</p>`).join('')}
-      </section>
-    `).join('');
+  function renderReferenceHeader(mod) {
+    return '<div class="chapter-hero ref-chapter-hero">' +
+      '<h2>'+esc(mod.title)+'</h2>' +
+      '<div class="chapter-lead">'+esc(mod.subtitle)+'</div>' +
+      '<div class="ref-takeaway"><p>'+esc(mod.takeaway)+'</p></div>' +
+      '</div>';
   }
 
-  function renderModuleFooter(mod) {
-    return `
-      <section class="chapter-prose" style="margin-top:1.8rem;">
-        <h3 class="section-heading">Historical Perspectives &amp; Interpretive Questions</h3>
-        <p style="max-width:none;">${esc(mod.historiography)}</p>
-      </section>
-
-      <h3 class="section-heading">Connected Fault Lines in the Atlas</h3>
-      <div class="crosslink-strip">
-        ${(mod.crosslinks || []).map(cl => `
-          <button class="jump-link-btn" data-open-controversy="${esc(cl.id)}">&rarr; ${esc(cl.label)}</button>
-        `).join('')}
-      </div>
-
-      <section class="chapter-prose" style="margin-bottom:1.8rem;">
-        <h3 class="section-heading">Sources &amp; Further Reading</h3>
-        <ul class="readings-list">
-          ${(mod.sources || []).map(s => `<li>${esc(s)}</li>`).join('')}
-        </ul>
-      </section>
-    `;
+  function referenceDetail(item, accent, comparison) {
+    if (!item) return '';
+    const badges = (item.badges || []).filter(b=>b.text).map(b=>'<span class="badge-'+esc(b.style)+'">'+esc(b.text)+'</span>').join('');
+    return '<article class="feature-detail-box ref-detail'+(comparison?' ref-compare-card':'')+'" style="--ref-accent:'+accent+'">' +
+      (item.date ? '<div class="ref-date">'+esc(item.date)+'</div>' : '') +
+      (badges ? '<div class="detail-badges">'+badges+'</div>' : '') +
+      '<h3>'+esc(item.title)+'</h3>' +
+      (item.lead ? '<p class="ref-detail-lead">'+esc(item.lead)+'</p>' : '') +
+      (item.paragraphs || []).map(p=>'<p class="ref-copy">'+esc(p)+'</p>').join('') +
+      (item.fields || []).filter(f=>f.value).map(f=>'<div class="sub-callout ref-field"><strong>'+esc(f.label)+':</strong> '+esc(f.value)+'</div>').join('') +
+      (item.links || []).map(l=>'<button class="jump-link-btn" data-open-controversy="'+esc(l.id)+'">↗ '+esc(l.label)+'</button>').join('') +
+      '</article>';
   }
 
-  /* ==================== PILLAR 3: CIVILIZATIONS & EMPIRES ==================== */
+  function referenceFooter(mod) {
+    return '<div class="ref-footer">' +
+      '<h3 class="section-heading">Connected Fault Lines in the Atlas</h3>' +
+      '<div class="crosslink-strip">'+(mod.crosslinks || []).map(cl=>
+        '<button class="jump-link-btn" data-open-controversy="'+esc(cl.id)+'">↗ '+esc(cl.label)+'</button>'
+      ).join('')+'</div>' +
+      '<details class="ref-readings"><summary>Sources &amp; Further Reading <span class="ref-source-count">'+(mod.sources || []).length+' references</span></summary>' +
+      '<ul class="readings-list">'+(mod.sources || []).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details></div>';
+  }
+
+  function renderReferenceModule(panel, id, mod, color) {
+    if (!panel || !mod) return;
+    const views = referenceViewConfig(id,mod);
+    const accent = 'var(--accent-'+color+')';
+    const selection = referenceSelections[id] || (referenceSelections[id]={view:views[0].key,views:Object.create(null)});
+    if (!views.some(v=>v.key===selection.view)) selection.view=views[0].key;
+    const activeView = () => views.find(v=>v.key===selection.view) || views[0];
+    const viewState = view => selection.views[view.key] || (selection.views[view.key]={index:0,compare:false,left:0,right:1,all:false});
+    const num = (value,min,max) => Math.max(min,Math.min(max,Number.isFinite(Number(value))?Number(value):min));
+    panel.innerHTML = '<div class="reference-explorer" style="--ref-accent:'+accent+'">' +
+      renderReferenceHeader(mod) +
+      '<div class="ref-view-nav" role="group" aria-label="Explore by perspective">'+views.map(v=>
+        '<button type="button" class="ref-view-tab'+(v.key===selection.view?' active':'')+'" data-ref-view="'+esc(v.key)+'" aria-pressed="'+String(v.key===selection.view)+'">'+esc(v.label)+'</button>'
+      ).join('')+'</div>' +
+      '<div class="ref-view-content"></div>' +
+      referenceFooter(mod)+'</div>';
+
+    const content = panel.querySelector('.ref-view-content');
+    function setFocus(action,value) {
+      if (!action) return;
+      const controls = content.querySelectorAll('[data-ref-action]');
+      const next = Array.from(controls).find(el=>el.dataset.refAction===action && (value===undefined || String(el.dataset.refValue)===String(value) || el.tagName==='SELECT'));
+      if(next) next.focus({preventScroll:true});
+    }
+    function button(label,action,value,active,extraClass) {
+      return '<button type="button" class="'+(extraClass || 'pill-btn ref-pill')+(active?' active':'')+'" data-ref-action="'+esc(action)+'" data-ref-value="'+esc(String(value))+'" aria-pressed="'+String(!!active)+'">'+label+'</button>';
+    }
+    function choiceSelect(items,current,action,label) {
+      return '<label class="ref-compare-choice"><span>'+esc(label)+'</span><select data-ref-action="'+action+'">'+items.map((item,i)=>
+        '<option value="'+i+'"'+(i===current?' selected':'')+'>'+esc(item.label)+'</option>'
+      ).join('')+'</select></label>';
+    }
+    function renderMatrix(view,vs) {
+      vs.index=num(vs.index,0,view.rows.length-1);
+      const row=view.rows[vs.index];
+      return '<div class="ref-section-head"><h3 class="section-heading">'+esc(view.heading)+'</h3>'+
+        button(vs.all?'Show selected dimension':'Show full matrix','matrix-all','toggle',vs.all,'ref-mode-btn')+'</div>'+
+        (vs.all ? '<div class="matrix-wrap"><table class="matrix-table"><thead><tr><th>Dimension</th>'+view.columns.map(c=>'<th>'+esc(c.label)+'</th>').join('')+
+          '</tr></thead><tbody>'+view.rows.map(r=>'<tr><td>'+esc(r.axis)+'</td>'+view.columns.map(c=>'<td>'+esc(r[c.key])+'</td>').join('')+'</tr>').join('')+
+          '</tbody></table></div>' :
+          '<div class="selector-strip ref-options" role="group" aria-label="Choose comparison dimension">'+view.rows.map((r,i)=>button(esc(r.axis),'item',i,i===vs.index)).join('')+'</div>'+
+          '<article class="feature-detail-box ref-detail"><h3>'+esc(row.axis)+'</h3><div class="ref-matrix-grid">'+view.columns.map(c=>
+            '<section class="sub-callout ref-matrix-cell"><h4>'+esc(c.label)+'</h4><p>'+esc(row[c.key])+'</p></section>'
+          ).join('')+'</div></article>');
+    }
+    function renderCollection(view,vs) {
+      const items=view.items;
+      vs.index=num(vs.index,0,items.length-1);
+      vs.left=num(vs.left,0,items.length-1);
+      vs.right=num(vs.right,0,items.length-1);
+      const allowCompare=view.compare&&items.length>1;
+      let html='<div class="ref-section-head"><h3 class="section-heading">'+esc(view.heading)+'</h3>';
+      if(allowCompare) html+=button(vs.compare?'Single view':'Compare two','compare','toggle',vs.compare,'ref-mode-btn');
+      html+='</div>';
+      if(vs.compare && allowCompare) {
+        return html+'<div class="ref-compare-grid">'+
+          '<div class="ref-compare-side">'+choiceSelect(items,vs.left,'left','First item')+referenceDetail(items[vs.left],accent,true)+'</div>'+
+          '<div class="ref-compare-side">'+choiceSelect(items,vs.right,'right','Second item')+referenceDetail(items[vs.right],accent,true)+'</div></div>';
+      }
+      if(view.timeline) {
+        html+='<div class="ref-timeline" role="group" aria-label="Choose historical phase">'+items.map((item,i)=>
+          button('<span class="ref-timeline-date">'+esc(item.date)+'</span><span class="ref-timeline-label">'+esc(item.label)+'</span>','item',i,i===vs.index,'ref-time-btn')
+        ).join('')+'</div>';
+      } else {
+        html+='<div class="selector-strip ref-options" role="group" aria-label="Choose topic">'+items.map((item,i)=>button(esc(item.label),'item',i,i===vs.index)).join('')+'</div>';
+      }
+      html+=referenceDetail(items[vs.index],accent,false);
+      if(view.timeline) html+='<div class="ref-step-nav"><button type="button" class="ref-step-btn" data-ref-action="previous" '+(vs.index===0?'disabled':'')+'>← Previous phase</button><span>Phase '+(vs.index+1)+' of '+items.length+'</span><button type="button" class="ref-step-btn" data-ref-action="next" '+(vs.index===items.length-1?'disabled':'')+'>Next phase →</button></div>';
+      return html;
+    }
+    function paint(action,value) {
+      const view=activeView(),vs=viewState(view);
+      content.innerHTML=view.type==='matrix'?renderMatrix(view,vs):renderCollection(view,vs);
+      bindControversyJumps(content);
+      setFocus(action,value);
+    }
+    panel.querySelectorAll('[data-ref-view]').forEach(btn=>btn.addEventListener('click',()=>{
+      selection.view=btn.dataset.refView;
+      panel.querySelectorAll('[data-ref-view]').forEach(b=>{
+        const selected=b.dataset.refView===selection.view;
+        b.classList.toggle('active',selected);
+        b.setAttribute('aria-pressed',String(selected));
+      });
+      paint();
+    }));
+    content.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-ref-action]');
+      if(!button||button.disabled) return;
+      const view=activeView(),vs=viewState(view);
+      const action=button.dataset.refAction,value=button.dataset.refValue;
+      if(action==='item')vs.index=Number(value);
+      else if(action==='compare'){
+        vs.compare=!vs.compare;
+        if(vs.compare){vs.left=vs.index;vs.right=(vs.index+1)%view.items.length;}
+        else vs.index=vs.left;
+      } else if(action==='matrix-all')vs.all=!vs.all;
+      else if(action==='previous'||action==='next'){
+        vs.index+=action==='next'?1:-1;
+        paint('item',vs.index);return;
+      } else return;
+      paint(action,value);
+    });
+    content.addEventListener('change',event=>{
+      const control=event.target;
+      if(control.tagName!=='SELECT'||!['left','right'].includes(control.dataset.refAction))return;
+      const vs=viewState(activeView()),action=control.dataset.refAction;
+      const other=action==='left'?'right':'left';
+      const previous=vs[action];
+      vs[action]=Number(control.value);
+      if(vs[action]===vs[other])vs[other]=previous;
+      paint(action);
+    });
+    bindControversyJumps(panel.querySelector('.ref-footer'));
+    paint();
+  }
+
   function renderCivilizations() {
-    const panel = document.getElementById('pillar-civilizations');
-    const mod = BOOKS.civilizations.modules[state.activeCivSub];
-    if (!panel || !mod) return;
-
-    let bodyHtml = '';
-    if (state.activeCivSub === 'middle-world') {
-      const active = mod.registers.find(r => r.id === state.selectedRegister) || mod.registers[0];
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.registers_heading)}</h3>
-        <div class="selector-strip">
-          ${mod.registers.map(r => `<button class="pill-btn ${r.id === active.id ? 'active' : ''}" data-register="${esc(r.id)}">${esc(r.name)}</button>`).join('')}
-        </div>
-        <div class="feature-detail-box">
-          <span class="arabic-tag">${esc(active.arabic)}</span>
-          <h3>${esc(active.name)}</h3>
-          <p style="font-weight:600;color:var(--accent-teal);margin-top:0;">${esc(active.tagline)}</p>
-          <p>${esc(active.body)}</p>
-          <div class="sub-callout"><strong>Historical Expressions:</strong> ${esc(active.examples)}</div>
-          <button class="jump-link-btn" data-open-controversy="${esc(active.controversy_id)}">&rarr; ${esc(active.controversy_label)}</button>
-        </div>
-      `;
-    } else if (state.activeCivSub === 'middle-periods') {
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.pillars_heading)}</h3>
-        <div class="grid-2">
-          ${mod.pillars.map(p => `
-            <div class="card">
-              <span class="badge-teal">${esc(p.badge)}</span>
-              <h4 style="margin:0.55rem 0 0.45rem;font-family:var(--font-serif);font-size:1.42rem;">${esc(p.name)}</h4>
-              <p style="margin:0 0 0.7rem;color:var(--ink-secondary);">${esc(p.body)}</p>
-              <div class="sub-callout" style="margin-top:0;"><strong>Civilizational Impact:</strong> ${esc(p.stakes)}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (state.activeCivSub === 'gunpowder') {
-      const active = mod.empires.find(e => e.id === state.selectedEmpire) || mod.empires[0];
-      bodyHtml = `
-        <h3 class="section-heading">Explore the Three Empires</h3>
-        <div class="selector-strip">
-          ${mod.empires.map(e => `<button class="pill-btn pill-teal ${e.id === active.id ? 'active' : ''}" data-empire="${esc(e.id)}">${esc(e.name)}</button>`).join('')}
-        </div>
-        <div class="feature-detail-box" style="border-left-color:var(--accent-teal);">
-          <div class="detail-badges">
-            <span class="badge-gold">${esc(active.span)}</span>
-            <span class="badge-teal">${esc(active.hodgson_tag)}</span>
-          </div>
-          <h3>${esc(active.name)}</h3>
-          <div class="grid-3" style="margin-top:0.9rem;">
-            <div class="sub-callout" style="margin-top:0;"><strong>Governance Model:</strong> ${esc(active.core_model)}</div>
-            <div class="sub-callout" style="margin-top:0;"><strong>Religious Settlement:</strong> ${esc(active.religious_policy)}</div>
-            <div class="sub-callout" style="margin-top:0;"><strong>Cultural Hallmark:</strong> ${esc(active.cultural_hallmark)}</div>
-          </div>
-          <button class="jump-link-btn" data-open-controversy="${esc(active.controversy_id)}">&rarr; ${esc(active.controversy_label)}</button>
-        </div>
-
-        <h3 class="section-heading">Side-by-Side Imperial Comparison Matrix</h3>
-        <div class="matrix-wrap">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>Analytical Axis</th>
-                <th>Ottoman Empire</th>
-                <th>Safavid Empire</th>
-                <th>Mughal Empire</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${mod.comparison_rows.map(r => `
-                <tr>
-                  <td>${esc(r.axis)}</td>
-                  <td>${esc(r.ottoman)}</td>
-                  <td>${esc(r.safavid)}</td>
-                  <td>${esc(r.mughal)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
-
-    panel.querySelectorAll('[data-register]').forEach(b => b.addEventListener('click', () => {
-      state.selectedRegister = b.dataset.register;
-      renderCivilizations();
-    }));
-    panel.querySelectorAll('[data-empire]').forEach(b => b.addEventListener('click', () => {
-      state.selectedEmpire = b.dataset.empire;
-      renderCivilizations();
-    }));
-    bindControversyJumps(panel);
+    renderReferenceModule(document.getElementById('pillar-civilizations'),state.activeCivSub,BOOKS.civilizations.modules[state.activeCivSub],'teal');
   }
-
-  /* ==================== PILLAR 4: HADITH & CANON ==================== */
   function renderHadith() {
-    const panel = document.getElementById('pillar-hadith');
-    const mod = BOOKS.hadith.modules[state.activeHadithSub];
-    if (!panel || !mod) return;
-
-    let bodyHtml = '';
-    if (state.activeHadithSub === 'methods') {
-      const active = mod.paradigms.find(p => p.id === state.selectedHadithParadigm) || mod.paradigms[0];
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.paradigms_heading)}</h3>
-        <div class="selector-strip">
-          ${mod.paradigms.map(p => `<button class="pill-btn ${p.id === active.id ? 'active' : ''}" data-hparadigm="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
-        </div>
-        <div class="feature-detail-box">
-          <div class="detail-badges">
-            <span class="badge-lapis">${esc(active.badge)}</span>
-            <span class="badge-gold">${esc(active.figures)}</span>
-          </div>
-          <h3>${esc(active.name)}</h3>
-          <div class="sub-callout" style="margin-top:0.65rem;"><strong>Core Methodology:</strong> ${esc(active.core_method)}</div>
-          <div class="sub-callout"><strong>Epistemic Limits &amp; Critiques:</strong> ${esc(active.blind_spots)}</div>
-        </div>
-
-        <h3 class="section-heading">Comparative Epistemology Matrix</h3>
-        <div class="matrix-wrap">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>Dimension</th>
-                <th>Classical ‘Ulum al-Hadith</th>
-                <th>Goldziher–Schacht Skepticism</th>
-                <th>Isnad-cum-Matn (ICMA)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${mod.comparison_rows.map(r => `
-                <tr>
-                  <td>${esc(r.axis)}</td>
-                  <td>${esc(r.classical)}</td>
-                  <td>${esc(r.western_early)}</td>
-                  <td>${esc(r.icma)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    } else if (state.activeHadithSub === 'canonization') {
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.stages_heading)}</h3>
-        ${mod.stages.map(s => `
-          <div class="timeline-stage">
-            <div class="stage-phase">${esc(s.phase)}</div>
-            <h3>${esc(s.title)}</h3>
-            <p>${esc(s.body)}</p>
-          </div>
-        `).join('')}
-      `;
-    } else if (state.activeHadithSub === 'traditions-modernity') {
-      const active = mod.traditions.find(t => t.id === state.selectedHadithTradition) || mod.traditions[0];
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.traditions_heading)}</h3>
-        <div class="selector-strip">
-          ${mod.traditions.map(t => `<button class="pill-btn pill-teal ${t.id === active.id ? 'active' : ''}" data-htrad="${esc(t.id)}">${esc(t.name)}</button>`).join('')}
-        </div>
-        <div class="feature-detail-box" style="border-left-color:var(--accent-teal);">
-          <span class="badge-teal">${esc(active.badge)}</span>
-          <h3 style="margin-top:0.45rem;">${esc(active.name)}</h3>
-          <p>${esc(active.body)}</p>
-        </div>
-
-        <h3 class="section-heading">${esc(mod.modern_heading)}</h3>
-        <div class="grid-3">
-          ${mod.modern_arenas.map(a => `
-            <div class="card">
-              <span class="badge-crimson">${esc(a.badge)}</span>
-              <h4 style="margin:0.5rem 0 0.45rem;font-family:var(--font-serif);font-size:1.35rem;">${esc(a.title)}</h4>
-              <p style="margin:0;color:var(--ink-secondary);font-size:0.91rem;">${esc(a.body)}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
-
-    panel.querySelectorAll('[data-hparadigm]').forEach(b => b.addEventListener('click', () => {
-      state.selectedHadithParadigm = b.dataset.hparadigm;
-      renderHadith();
-    }));
-    panel.querySelectorAll('[data-htrad]').forEach(b => b.addEventListener('click', () => {
-      state.selectedHadithTradition = b.dataset.htrad;
-      renderHadith();
-    }));
-    bindControversyJumps(panel);
+    renderReferenceModule(document.getElementById('pillar-hadith'),state.activeHadithSub,BOOKS.hadith.modules[state.activeHadithSub],'gold');
   }
-
-  /* ==================== PILLAR 5: MODERNITY, REFORM & SALAFISM ==================== */
   function renderModernity() {
-    const panel = document.getElementById('pillar-modernity');
-    const mod = BOOKS.modernity.modules[state.activeModSub];
-    if (!panel || !mod) return;
-
-    let bodyHtml = '';
-    if (state.activeModSub === 'transmutation') {
-      const active = mod.currents.find(c => c.id === state.selectedModernCurrent) || mod.currents[0];
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.currents_heading)}</h3>
-        <div class="selector-strip">
-          ${mod.currents.map(c => `<button class="pill-btn pill-crimson ${c.id === active.id ? 'active' : ''}" data-mcurrent="${esc(c.id)}">${esc(c.name.split('(')[0].trim())}</button>`).join('')}
-        </div>
-        <div class="feature-detail-box" style="border-left-color:var(--accent-crimson);">
-          <span class="badge-crimson">${esc(active.figure)}</span>
-          <h3 style="margin-top:0.45rem;">${esc(active.name)}</h3>
-          <div class="grid-2" style="margin-top:0.9rem;">
-            <div class="sub-callout" style="margin-top:0;"><strong>Diagnosis of Crisis:</strong> ${esc(active.diagnosis)}</div>
-            <div class="sub-callout" style="margin-top:0;"><strong>Program for Renewal:</strong> ${esc(active.prescription)}</div>
-          </div>
-        </div>
-
-        <h3 class="section-heading">${esc(mod.regional_heading)}</h3>
-        <div class="grid-2">
-          ${mod.regions.map(r => `
-            <div class="card">
-              <h4 style="margin:0 0 0.45rem;font-family:var(--font-serif);font-size:1.38rem;">${esc(r.name)}</h4>
-              <p style="margin:0;color:var(--ink-secondary);">${esc(r.body)}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (state.activeModSub === 'salafism-history') {
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.timeline_heading)}</h3>
-        ${mod.timeline.map(t => `
-          <div class="timeline-stage">
-            <div class="stage-phase">${esc(t.phase)}</div>
-            <h3>${esc(t.title)}</h3>
-            <p>${esc(t.body)}</p>
-          </div>
-        `).join('')}
-      `;
-    } else if (state.activeModSub === 'salafism-typology') {
-      bodyHtml = `
-        <h3 class="section-heading">${esc(mod.pillars_heading)}</h3>
-        <div class="grid-2">
-          ${mod.doctrinal_pillars.map(p => `
-            <div class="card">
-              <span class="arabic-tag">${esc(p.arabic)}</span>
-              <h4 style="margin:0 0 0.45rem;font-family:var(--font-serif);font-size:1.38rem;">${esc(p.term)}</h4>
-              <p style="margin:0;color:var(--ink-secondary);">${esc(p.body)}</p>
-            </div>
-          `).join('')}
-        </div>
-
-        <h3 class="section-heading">${esc(mod.typology_heading)}</h3>
-        <div class="matrix-wrap">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>Analytical Model</th>
-                <th>Framework &amp; Variables</th>
-                <th>Interpretive Significance</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${mod.typology_rows.map(r => `
-                <tr>
-                  <td>${esc(r.axis)}</td>
-                  <td>${esc(r.limit)}</td>
-                  <td>${esc(r.qadhi_upgrade)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="section-heading">${esc(mod.strands_heading)}</h3>
-        <div class="grid-3">
-          ${mod.strands.map(s => `
-            <div class="card">
-              <span class="badge-lapis">${esc(s.badge)}</span>
-              <h4 style="margin:0.5rem 0 0.45rem;font-family:var(--font-serif);font-size:1.35rem;">${esc(s.name)}</h4>
-              <p style="margin:0;color:var(--ink-secondary);font-size:0.91rem;">${esc(s.body)}</p>
-              <button class="jump-link-btn" data-open-controversy="${esc(s.controversy_id)}">&rarr; ${esc(s.controversy_label)}</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
-
-    panel.querySelectorAll('[data-mcurrent]').forEach(b => b.addEventListener('click', () => {
-      state.selectedModernCurrent = b.dataset.mcurrent;
-      renderModernity();
-    }));
-    bindControversyJumps(panel);
+    renderReferenceModule(document.getElementById('pillar-modernity'),state.activeModSub,BOOKS.modernity.modules[state.activeModSub],'crimson');
   }
 
   /* ==================== JUMP BINDERS ==================== */
