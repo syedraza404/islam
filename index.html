@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=glossary-profiles-1" />
+  <link rel="stylesheet" href="css/styles.css?v=authority-20270101" />
 </head>
 <body>
 
@@ -18,7 +18,7 @@
         <div class="site-kicker">Interactive Scholarly Atlas &middot; Comparative Ethics &amp; Sociology of Religion</div>
         <h1 class="site-title">The Constellations of Islam</h1>
         <p class="site-subtitle">
-          Mapping fourteen centuries of revelation, civilization, Hadith canonization, modern reform, political authority, and living internal fault lines across global Islamicate worlds.
+          Mapping fourteen centuries of revelation, scholarly traditions, law, textual authority, civilization, and living internal fault lines across global Islamicate worlds.
         </p>
       </div>
       <div class="header-actions">
@@ -33,11 +33,20 @@
     <div class="site-nav" role="tablist">
       <button class="nav-tab active" role="tab" data-pillar="network" aria-selected="true">
         <span class="nav-tab-label">Network</span>
-        <span class="nav-tab-count" id="network-tab-count">755 Thinkers</span>
+        <span class="nav-tab-count" id="network-tab-count">765 Thinkers</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="traditions" aria-selected="false">
+        <span class="nav-tab-label">Traditions</span>
       </button>
       <button class="nav-tab" role="tab" data-pillar="lecture" aria-selected="false">
         <span class="nav-tab-label">Lecture</span>
         <span class="nav-tab-count">7 Modules</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="law" aria-selected="false">
+        <span class="nav-tab-label">Law &amp; Jurisprudence</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="hadith" aria-selected="false">
+        <span class="nav-tab-label">Hadith &amp; Canon</span>
       </button>
       <button class="nav-tab nav-tab-featured" role="tab" data-pillar="controversies" aria-selected="false">
         <span class="nav-tab-label">Controversies &amp; Fault Lines</span>
@@ -45,15 +54,9 @@
       </button>
       <button class="nav-tab" role="tab" data-pillar="civilizations" aria-selected="false">
         <span class="nav-tab-label">Civilizations &amp; Empires</span>
-        <span class="nav-tab-count">600&ndash;1750</span>
-      </button>
-      <button class="nav-tab" role="tab" data-pillar="hadith" aria-selected="false">
-        <span class="nav-tab-label">Hadith &amp; Canon</span>
-        <span class="nav-tab-count">Epistemology</span>
       </button>
       <button class="nav-tab" role="tab" data-pillar="modernity" aria-selected="false">
-        <span class="nav-tab-label">Modernity, Reform &amp; Salafism</span>
-        <span class="nav-tab-count">1700&ndash;Present</span>
+        <span class="nav-tab-label">Modernity &amp; Reform</span>
       </button>
       <button class="nav-tab" role="tab" data-pillar="glossary" aria-selected="false">
         <span class="nav-tab-label">Glossary</span>
@@ -138,7 +141,7 @@
         <div class="net-scopebar">
           <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
             <strong id="netScopeStatus">Loading network…</strong>
-            <span class="net-stat-pill" id="netStatBadge">755 thinkers</span>
+            <span class="net-stat-pill" id="netStatBadge">765 thinkers</span>
           </div>
           <span class="net-hint">Click any thinker to open their ID Profile Card &amp; trace lineages.</span>
           <button type="button" class="net-btn" id="netBtnOverview" aria-pressed="false">Compact overview</button>
@@ -173,6 +176,9 @@
         </div>
       </div>
     </section>
+
+    <section class="pillar-panel" id="pillar-traditions" role="tabpanel" aria-label="Traditions"></section>
+    <section class="pillar-panel" id="pillar-law" role="tabpanel" aria-label="Law and Jurisprudence"></section>
 
     <!-- PILLAR 1: LECTURE (7 Existing Chapters Nested as Sub-Modules) -->
     <section class="pillar-panel" id="pillar-lecture" role="tabpanel">
@@ -308,10 +314,13 @@
   <script src="js/controversies-data.js?v=20270103"></script>
   <script src="js/books-data.js?v=narrative-3"></script>
   <script src="js/network-data.js?v=20270103"></script>
+  <script src="js/authority-data.js?v=authority-20270101"></script>
+  <script src="js/authority-network.js?v=authority-20270101"></script>
   <script src="js/network.js?v=glossary-profiles-1"></script>
-  <script src="js/people-links.js?v=glossary-profiles-1"></script>
+  <script src="js/people-links.js?v=authority-20270101"></script>
   <script src="js/glossary-data.js?v=glossary-profiles-1"></script>
   <script src="js/glossary.js?v=glossary-profiles-1"></script>
-  <script src="js/app.js?v=glossary-profiles-1"></script>
+  <script src="js/authority.js?v=authority-20270101"></script>
+  <script src="js/app.js?v=authority-20270101"></script>
 </body>
 </html>
