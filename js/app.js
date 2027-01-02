@@ -858,18 +858,21 @@
     `;
   }
 
+  function renderModuleNarrative(mod) {
+    return (mod.narrative || []).map(section => `
+      <section class="chapter-prose" style="margin-bottom:1.55rem;">
+        <h3 class="section-heading">${esc(section.title)}</h3>
+        ${(section.paragraphs || []).map(p => `<p style="max-width:none;">${esc(p)}</p>`).join('')}
+      </section>
+    `).join('');
+  }
+
   function renderModuleFooter(mod) {
     return `
-      <details class="scholarly-drawer">
-        <summary>Historiographical Note &amp; Anchor Sources</summary>
-        <div class="scholarly-drawer-body">
-          <p style="margin:0 0 0.75rem;">${esc(mod.historiography)}</p>
-          <strong>Anchor Volumes:</strong>
-          <ul class="readings-list" style="margin-top:0.35rem;">
-            ${(mod.sources || []).map(s => `<li>${esc(s)}</li>`).join('')}
-          </ul>
-        </div>
-      </details>
+      <section class="chapter-prose" style="margin-top:1.8rem;">
+        <h3 class="section-heading">Historical Perspectives &amp; Interpretive Questions</h3>
+        <p style="max-width:none;">${esc(mod.historiography)}</p>
+      </section>
 
       <h3 class="section-heading">Connected Fault Lines in the Atlas</h3>
       <div class="crosslink-strip">
@@ -877,6 +880,13 @@
           <button class="jump-link-btn" data-open-controversy="${esc(cl.id)}">&rarr; ${esc(cl.label)}</button>
         `).join('')}
       </div>
+
+      <section class="chapter-prose" style="margin-bottom:1.8rem;">
+        <h3 class="section-heading">Sources &amp; Further Reading</h3>
+        <ul class="readings-list">
+          ${(mod.sources || []).map(s => `<li>${esc(s)}</li>`).join('')}
+        </ul>
+      </section>
     `;
   }
 
@@ -900,7 +910,6 @@
           <p style="font-weight:600;color:var(--accent-teal);margin-top:0;">${esc(active.tagline)}</p>
           <p>${esc(active.body)}</p>
           <div class="sub-callout"><strong>Historical Expressions:</strong> ${esc(active.examples)}</div>
-          <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(active.source)}</span></div>
           <button class="jump-link-btn" data-open-controversy="${esc(active.controversy_id)}">&rarr; ${esc(active.controversy_label)}</button>
         </div>
       `;
@@ -914,7 +923,6 @@
               <h4 style="margin:0.55rem 0 0.45rem;font-family:var(--font-serif);font-size:1.42rem;">${esc(p.name)}</h4>
               <p style="margin:0 0 0.7rem;color:var(--ink-secondary);">${esc(p.body)}</p>
               <div class="sub-callout" style="margin-top:0;"><strong>Civilizational Impact:</strong> ${esc(p.stakes)}</div>
-              <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(p.source)}</span></div>
             </div>
           `).join('')}
         </div>
@@ -922,7 +930,7 @@
     } else if (state.activeCivSub === 'gunpowder') {
       const active = mod.empires.find(e => e.id === state.selectedEmpire) || mod.empires[0];
       bodyHtml = `
-        <h3 class="section-heading">Interactive Gunpowder Empires Explorer</h3>
+        <h3 class="section-heading">Explore the Three Empires</h3>
         <div class="selector-strip">
           ${mod.empires.map(e => `<button class="pill-btn pill-teal ${e.id === active.id ? 'active' : ''}" data-empire="${esc(e.id)}">${esc(e.name)}</button>`).join('')}
         </div>
@@ -937,7 +945,6 @@
             <div class="sub-callout" style="margin-top:0;"><strong>Religious Settlement:</strong> ${esc(active.religious_policy)}</div>
             <div class="sub-callout" style="margin-top:0;"><strong>Cultural Hallmark:</strong> ${esc(active.cultural_hallmark)}</div>
           </div>
-          <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(active.source)}</span></div>
           <button class="jump-link-btn" data-open-controversy="${esc(active.controversy_id)}">&rarr; ${esc(active.controversy_label)}</button>
         </div>
 
@@ -967,7 +974,7 @@
       `;
     }
 
-    panel.innerHTML = `${renderModuleHeader(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
+    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
 
     panel.querySelectorAll('[data-register]').forEach(b => b.addEventListener('click', () => {
       state.selectedRegister = b.dataset.register;
@@ -1002,7 +1009,6 @@
           <h3>${esc(active.name)}</h3>
           <div class="sub-callout" style="margin-top:0.65rem;"><strong>Core Methodology:</strong> ${esc(active.core_method)}</div>
           <div class="sub-callout"><strong>Epistemic Limits &amp; Critiques:</strong> ${esc(active.blind_spots)}</div>
-          <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(active.source)}</span></div>
         </div>
 
         <h3 class="section-heading">Comparative Epistemology Matrix</h3>
@@ -1037,7 +1043,6 @@
             <div class="stage-phase">${esc(s.phase)}</div>
             <h3>${esc(s.title)}</h3>
             <p>${esc(s.body)}</p>
-            <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(s.source)}</span></div>
           </div>
         `).join('')}
       `;
@@ -1052,7 +1057,6 @@
           <span class="badge-teal">${esc(active.badge)}</span>
           <h3 style="margin-top:0.45rem;">${esc(active.name)}</h3>
           <p>${esc(active.body)}</p>
-          <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(active.source)}</span></div>
         </div>
 
         <h3 class="section-heading">${esc(mod.modern_heading)}</h3>
@@ -1068,7 +1072,7 @@
       `;
     }
 
-    panel.innerHTML = `${renderModuleHeader(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
+    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
 
     panel.querySelectorAll('[data-hparadigm]').forEach(b => b.addEventListener('click', () => {
       state.selectedHadithParadigm = b.dataset.hparadigm;
@@ -1102,7 +1106,6 @@
             <div class="sub-callout" style="margin-top:0;"><strong>Diagnosis of Crisis:</strong> ${esc(active.diagnosis)}</div>
             <div class="sub-callout" style="margin-top:0;"><strong>Program for Renewal:</strong> ${esc(active.prescription)}</div>
           </div>
-          <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(active.source)}</span></div>
         </div>
 
         <h3 class="section-heading">${esc(mod.regional_heading)}</h3>
@@ -1123,7 +1126,6 @@
             <div class="stage-phase">${esc(t.phase)}</div>
             <h3>${esc(t.title)}</h3>
             <p>${esc(t.body)}</p>
-            <div class="source-citation-bar"><span class="badge-gold">Source</span> <span>${esc(t.source)}</span></div>
           </div>
         `).join('')}
       `;
@@ -1147,7 +1149,7 @@
               <tr>
                 <th>Analytical Model</th>
                 <th>Framework &amp; Variables</th>
-                <th>Scholarly Assessment (Qadhi)</th>
+                <th>Interpretive Significance</th>
               </tr>
             </thead>
             <tbody>
@@ -1176,7 +1178,7 @@
       `;
     }
 
-    panel.innerHTML = `${renderModuleHeader(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
+    panel.innerHTML = `${renderModuleHeader(mod)}${renderModuleNarrative(mod)}${bodyHtml}${renderModuleFooter(mod)}`;
 
     panel.querySelectorAll('[data-mcurrent]').forEach(b => b.addEventListener('click', () => {
       state.selectedModernCurrent = b.dataset.mcurrent;

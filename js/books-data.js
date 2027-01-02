@@ -8,585 +8,1168 @@
  */
 window.BOOKS_DATA = {
   civilizations: {
-    subtabs: [
-      { id: 'middle-world', label: 'Middle World & High Caliphate (600–945)' },
-      { id: 'middle-periods', label: 'Middle Periods & Internationalism (945–1503)' },
-      { id: 'gunpowder', label: 'The Gunpowder Empires (1500–1750)' }
+    "subtabs": [
+      {
+        "id": "middle-world",
+        "label": "Middle World & High Caliphate (600–945)"
+      },
+      {
+        "id": "middle-periods",
+        "label": "Middle Periods & Internationalism (945–1503)"
+      },
+      {
+        "id": "gunpowder",
+        "label": "The Gunpowder Empires (1500–1750)"
+      }
     ],
-    modules: {
-      'middle-world': {
-        title: 'The Middle World & High Caliphate (c. 600–945)',
-        subtitle: 'Reframing world history from the Nile-to-Oxus axis and mapping the four cultural registers of classical Islamicate civilization.',
-        takeaway: 'Standard Western textbooks treat Islam as a medieval detour between Rome and the Renaissance. Pairing Tamim Ansary’s "Middle World" narrative with Marshall G. S. Hodgson’s analytical vocabulary shows Islamic civilization as the central connective hub of Afro-Eurasia for over a millennium.',
-        intro: [
-          'In Destiny Disrupted, Tamim Ansary argues that world history looks fundamentally different when narrated from the "Middle World"—the continuous belt of urban civilizations stretching from the Mediterranean to the Oxus and Indus—rather than from Western Europe. From this vantage point, the Hijra (622 CE), the early Caliphate, and the Umayyad and Abbasid empires did not interrupt history; they integrated Persianate administrative culture, Hellenistic philosophy, and Semitic monotheism into a single cosmopolitan zone.',
-          'Marshall G. S. Hodgson’s The Venture of Islam (Volume 1: The Classical Age of Islam) gives this macro-history its indispensable analytical precision. Hodgson distinguishes "Islamic" (pertaining strictly to religious faith and practice) from "Islamicate" (the broader social, literary, scientific, and artistic culture shared by Muslims and non-Muslims living across "Islamdom"). Even as High Caliphal political absolutism peaked and fractured between 750 and 945, four distinct cultural registers matured alongside one another.'
+    "modules": {
+      "middle-world": {
+        "title": "The Middle World & High Caliphate (c. 600–945)",
+        "subtitle": "From late-antique Arabia to the Abbasid world: conquest, conversion, institutions, intellectual life and rival claims to authority.",
+        "takeaway": "The early caliphates reorganized a world already connected by trade, empire and religious exchange. Over several centuries, Muslims and non-Muslims fashioned a new civilization through contested political authority, the gradual elaboration of Islamic religious disciplines and the circulation of knowledge across languages and communities.",
+        "intro": [
+          "Islam arose in seventh-century Arabia within the interconnected world of late antiquity. The Byzantine and Sasanian empires, Christian communities in Syria and Arabia, Jewish settlements, Arabian trading networks and older religious traditions formed part of the environment in which the Qur’an was revealed. The Hijra of Muhammad and his followers from Mecca to Medina in 622 established a community whose spiritual commitments also had legal, economic and political implications. The meaning of leadership after his death in 632 became a foundational dispute: Sunni and Shi‘i traditions preserve different accounts of legitimate succession and of the authority of the Prophet’s family.",
+          "The conquests that followed brought Syria, Iraq, Egypt, Iran and eventually much of North Africa, Iberia and parts of Central and South Asia under Muslim rule. Political conquest and religious conversion unfolded on different timescales. Christian, Jewish, Zoroastrian and other communities remained integral to the economies and institutions of the new states, often for centuries. Arabic spread through administration, religious learning and literature, alongside Persian, Syriac, Coptic, Berber and other languages. The resulting civilization can be described as Islamicate: its social and cultural life was deeply connected with Islam while also being made by people of many faiths."
         ],
-        registers_heading: 'Hodgson’s Four Cultural Registers of the High Caliphate (c. 750–945)',
-        registers: [
+        "registers_heading": "Interconnected cultural and intellectual worlds",
+        "registers": [
           {
-            id: 'shari-vision',
-            name: 'The Shar‘i Islamic Vision',
-            arabic: 'Shari‘ah & Fiqh',
-            tagline: 'Populist, egalitarian moral law anchored outside state control',
-            body: 'Hodgson emphasizes that classical Islamic law (shari‘ah) did not grow out of imperial decrees from the caliph’s palace. Instead, it was forged by independent pious scholars (‘ulama) who insisted on a single moral standard binding ruler and subject alike. This created an autonomous civic-legal sphere that survived long after the Abbasid caliphate lost effective military power.',
-            examples: 'Formative legal schools (madhhabs), commercial contract law, pious endowments (awqaf), and the Mihna victory of scholarly independence over caliphal theology.',
-            source: 'Hodgson, Vol. 1, Book Two, Ch. III ("The Shar‘i Islamic Vision, c. 750–945"); Ansary, Ch. 7 ("The Scholars").',
-            controversy_id: 'theo-mihna-quran',
-            controversy_label: 'Explore the Abbasid Mihna & Scholarly Authority'
+            "id": "shari-vision",
+            "name": "The Shar‘i Islamic Vision",
+            "arabic": "Shari‘ah & Fiqh",
+            "tagline": "Moral and legal authority distributed across scholars, courts and communities",
+            "body": "Shari‘a refers to the divinely grounded normative path; fiqh concerns its fallible scholarly elaboration. Legal traditions developed through transmitted reports, customary practices, interpretive reasoning and argument among scholars. Caliphs appointed judges and sought religious legitimacy, yet authority also rested in teachers, scholarly networks and communities beyond the palace. Sunni and Shi‘i jurisprudential traditions articulated different accounts of the sources of law and the authority of the Prophet’s companions and family.",
+            "examples": "Legal schools, market regulation, inheritance and family law, contracts, waqf endowments, and conflicts over caliphal doctrinal intervention.",
+            "controversy_id": "theo-mihna-quran",
+            "controversy_label": "Explore the Abbasid Mihna & Scholarly Authority"
           },
           {
-            id: 'personal-piety',
-            name: 'Personal Piety & Early Sufism',
-            arabic: 'Zuhd & Tasawwuf',
-            tagline: 'Inward conscience confronting imperial wealth and historical tragedy',
-            body: 'Alongside legalism, early Muslims cultivated intense inward devotion—initially as ascetic renunciation (zuhd) reacting against Umayyad and Abbasid luxury, and then as systematic mystical psychology (tasawwuf). Figures from Hasan al-Basri and Rabi‘a al-‘Adawiyya to al-Junayd and al-Hallaj wrestled with selfhood, divine love, and the moral ambiguities of history.',
-            examples: 'Baghdad’s sober mysticism (sahw), ecstatic spiritual longing (sukr), and devotional lineages that later crystallized into international Sufi brotherhoods.',
-            source: 'Hodgson, Vol. 1, Book Two, Ch. IV ("Muslim Personal Piety"); Ansary, Ch. 7 ("The Sufis").',
-            controversy_id: 'mys-sahw-sukr',
-            controversy_label: 'Explore Sober vs. Intoxicated Sufism'
+            "id": "personal-piety",
+            "name": "Personal Piety & Early Sufism",
+            "arabic": "Zuhd & Tasawwuf",
+            "tagline": "Inward conscience confronting imperial wealth and historical tragedy",
+            "body": "Ascetic practices of self-discipline and devotion emerged in diverse settings, including Basra and Kufa. Hasan al-Basri and Rabi‘a al-‘Adawiyya became associated with piety, divine love and accountability; al-Junayd and al-Hallaj represent distinct approaches to spiritual experience and its public expression. Later Sufis developed methods of remembrance, ethical training and companionship while debating the relation of mystical knowledge to law and prophecy. Organized orders took shape over subsequent centuries.",
+            "examples": "Asceticism (zuhd), remembrance (dhikr), divine love, spiritual companionship, and debates over sobriety and ecstatic expression.",
+            "controversy_id": "mys-sahw-sukr",
+            "controversy_label": "Explore Sober vs. Intoxicated Sufism"
           },
           {
-            id: 'speculation',
-            name: 'Speculation: Falsafah & Kalam',
-            arabic: '‘Aql & Hikmah',
-            tagline: 'Systematic theology and the Arabic-Hellenistic philosophical synthesis',
-            body: 'Through the Abbasid translation movement and debates with Christian, Jewish, and Zoroastrian interlocutors, Muslim thinkers developed two rational sciences: kalam (dialectical theology defending revelation’s coherence) and falsafah (universal philosophy engaging Aristotle and Neoplatonism via al-Kindi, al-Farabi, and Ibn Sina).',
-            examples: 'Mu‘tazili vs. Ash‘ari debates on free will and divine justice; Avicennan metaphysics; medicine, optics, and astronomy.',
-            source: 'Hodgson, Vol. 1, Book Two, Ch. V ("Speculation: Falsafah and Kalam"); Ansary, Ch. 7 ("The Philosophers").',
-            controversy_id: 'theo-greek-sages',
-            controversy_label: 'Explore Greek Philosophy & Aristotelian Logic'
+            "id": "speculation",
+            "name": "Speculation: Falsafah & Kalam",
+            "arabic": "‘Aql & Hikmah",
+            "tagline": "Systematic theology and the Arabic-Hellenistic philosophical synthesis",
+            "body": "Kalam used argumentative reasoning to address revelation, divine attributes, freedom and justice. Falsafa developed through engagement with Greek and late-antique philosophical traditions, transformed by thinkers such as al-Kindi and al-Farabi. Ibn Sina’s influential synthesis belongs chiefly to the following period. Philosophers, jurists and theologians disagreed about the legitimacy and scope of reason even while sharing concepts and techniques. Distinct Shi‘i theological traditions also investigated divine justice and the Imamate.",
+            "examples": "Mu‘tazili vs. Ash‘ari debates on free will and divine justice; Avicennan metaphysics; medicine, optics, and astronomy.",
+            "controversy_id": "theo-greek-sages",
+            "controversy_label": "Explore Greek Philosophy & Aristotelian Logic"
           },
           {
-            id: 'adab-culture',
-            name: 'Adab & High Courtly Culture',
-            arabic: 'Adab',
-            tagline: 'Cosmopolitan belle-lettres, etiquette, historiography, and aesthetic refinement',
-            body: 'Adab represented the urbane, literary humanism of secretaries, poets, physicians, and courtiers in Baghdad, Basra, and Shiraz. Encompassing poetry, geography, music, statecraft, and wit, adab operated in creative tension with strict shari‘ah norms—demonstrating Hodgson’s core thesis that Islamicate civilization was never reducible to a single austere register.',
-            examples: 'Al-Jahiz’s essays, courtly wine and love poetry, mirrors for princes, and encyclopedic belles-lettres.',
-            source: 'Hodgson, Vol. 1, Book Two, Ch. VI ("Adab: The Bloom of Arabic Literary Culture, c. 813–945").',
-            controversy_id: 'mys-wine-poetry',
-            controversy_label: 'Explore Wine Poetry & the Paradox of Islamicate Culture'
+            "id": "adab-culture",
+            "name": "Adab & High Courtly Culture",
+            "arabic": "Adab",
+            "tagline": "Cosmopolitan belle-lettres, etiquette, historiography, and aesthetic refinement",
+            "body": "Adab comprised the ethical, literary and practical cultivation expected of educated persons, including secretaries and courtiers. Writers such as al-Jahiz investigated language, social types, animals and human behavior; poets experimented with religious and worldly themes. Persianate traditions of kingship, Arabic belles-lettres and other intellectual inheritances shaped this world. The tension between courtly pleasure and pious discipline was a recurring subject of criticism and creativity.",
+            "examples": "Al-Jahiz’s essays, courtly wine and love poetry, mirrors for princes, and encyclopedic belles-lettres.",
+            "controversy_id": "mys-wine-poetry",
+            "controversy_label": "Explore Wine Poetry & the Paradox of Islamicate Culture"
           }
         ],
-        historiography: 'Hodgson’s Introduction to Volume 1 critiques both Orientalist essentialism and uncritical apologetics, coining "Islamicate" so historians can analyze shared cultural spheres (such as Baghdadi medicine, Persian miniature painting, or Andalusian architecture) without collapsing religion into ethnicity or empire. Ansary complements this by showing how the Sunni–Shi‘i schism (Ch. 4) and Umayyad-to-Abbasid transitions (Chs. 5–6) shaped collective memory across the Middle World.',
-        sources: [
-          'Marshall G. S. Hodgson, The Venture of Islam, Vol. 1: The Classical Age of Islam (Books 1–2)',
-          'Tamim Ansary, Destiny Disrupted (Chs. 1–7)'
+        "historiography": "The categories of law, personal piety, speculative reasoning and literary culture help distinguish forms of authority without treating them as isolated spheres. A jurist could be a poet, a physician a theologian, and a courtier a patron of devotional learning. The history of early Islam therefore requires attention to the interaction between revelation, empire, social life and plural intellectual traditions.",
+        "sources": [
+          "Marshall G. S. Hodgson, The Venture of Islam, Vol. 1: The Classical Age of Islam (Books 1–2)",
+          "Tamim Ansary, Destiny Disrupted (Chs. 1–7)",
+          "Hugh Kennedy, The Prophet and the Age of the Caliphates (3rd ed., 2016).",
+          "Tayeb El-Hibri, The Abbasid Caliphate: A History (2021).",
+          "Ira M. Lapidus, A History of Islamic Societies (3rd ed., 2014).",
+          "Dimitri Gutas, Greek Thought, Arabic Culture (1998).",
+          "Fred M. Donner, Muhammad and the Believers (2010)."
         ],
-        crosslinks: [
-          { id: 'pol-caliphate-siyasa', label: 'Ideal Caliphate vs. Siyasa Shar‘iyya' },
-          { id: 'theo-mihna-quran', label: 'Abbasid Mihna & Created Qur’an' },
-          { id: 'mys-wine-poetry', label: 'Wine Poetry & Islamicate Paradox' }
+        "crosslinks": [
+          {
+            "id": "pol-caliphate-siyasa",
+            "label": "Ideal Caliphate vs. Siyasa Shar‘iyya"
+          },
+          {
+            "id": "theo-mihna-quran",
+            "label": "Abbasid Mihna & Created Qur’an"
+          },
+          {
+            "id": "mys-wine-poetry",
+            "label": "Wine Poetry & Islamicate Paradox"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "From Medina to imperial government (632–750)",
+            "paragraphs": [
+              "The early caliphates confronted a dilemma: could the political order of a rapidly expanding community reproduce the moral and consultative ideals associated with Medina? Conflict over leadership, wealth, provincial autonomy and justice culminated in the first civil war, the rule of Imam Ali and the establishment of Umayyad power in Damascus in 661. The martyrdom of Imam Husayn at Karbala in 680 became a defining memory of injustice and resistance in Shi‘i Islam, with wider resonance among Muslims.",
+              "The Umayyads drew on late-antique fiscal and administrative institutions while establishing a recognizable imperial identity. Arabic increasingly replaced Greek and Middle Persian in central administration; coinage and monuments articulated claims to monotheistic authority. New garrison towns, including Kufa and Basra, became spaces where soldiers, converts, jurists and merchants negotiated belonging. The position of non-Arab Muslims (often described as mawali), patterns of taxation and competing understandings of communal equality contributed to opposition, though regional experiences varied considerably."
+            ]
+          },
+          {
+            "title": "The Abbasid revolution and the limits of universal monarchy",
+            "paragraphs": [
+              "The Abbasid revolution of 750 mobilized discontent in Khurasan and elsewhere through appeals to justice and the family of the Prophet. The new dynasty claimed legitimacy through descent from Muhammad’s uncle al-‘Abbas, disappointing supporters who expected leadership by descendants of Ali and Fatima. Baghdad, founded in 762, became a political and commercial capital linking the Mediterranean, Central Asia and the Indian Ocean. Persianate administrative practices and court culture became especially influential.",
+              "Power was never fully concentrated in a single capital. A surviving Umayyad established an emirate in al-Andalus; Idrisid rule developed in Morocco; Aghlabids governed Ifriqiya; and Tahirids, Saffarids and Samanids consolidated power in the east. The ninth century saw fiscal strain, military competition, the Zanj rebellion and the rise of powerful provincial elites. By the mid-tenth century, Abbasid caliphs remained symbols of authority even where practical sovereignty rested with other dynasties. The Fatimid caliphate, established in North Africa in 909, offered a rival Ismaili conception of legitimate leadership."
+            ]
+          },
+          {
+            "title": "Law, knowledge and the formation of religious authority",
+            "paragraphs": [
+              "Legal scholarship developed through local scholarly communities, debates about Qur’an and Sunna, transmitted practice, judgment and analogical reasoning. Kufa, Medina, Mecca and other centers cultivated different repertoires of argument; Sunni legal schools crystallized gradually around scholarly lineages. Shi‘i learning drew especially on the teachings of the Imams, including Muhammad al-Baqir and Ja‘far al-Sadiq, whose authority and scholarly legacies were understood differently across traditions. Neither religious law nor doctrine was simply promulgated by imperial command.",
+              "The Abbasid Mihna (833–848/849) exposed the contested relationship between rulers and theologians. The question of the createdness of the Qur’an became a test of public conformity, and scholars such as Ahmad ibn Hanbal resisted coercive state enforcement. Its termination strengthened certain forms of scholarly authority, but caliphs continued to patronize and discipline religious institutions. Debate among Mu‘tazili, traditionalist and other intellectual currents remained vigorous."
+            ]
+          },
+          {
+            "title": "A multilingual civilization of learning",
+            "paragraphs": [
+              "Translation and scholarship in Baghdad operated through households, libraries, courts, physicians and scholars rather than a single all-powerful academy. Translators including Hunayn ibn Ishaq, a Christian physician, carried Greek texts into Syriac and Arabic; scholars also engaged Persian and Indian mathematical and astronomical traditions. Al-Khwarizmi’s work in algebra, al-Kindi’s philosophy and al-Razi’s medicine demonstrate how imported knowledge was criticized, transformed and extended. Paper production and manuscript circulation expanded the social possibilities of learning.",
+              "Urban life also depended on agriculture, irrigation, long-distance trade, craft production and labor. Merchants linked Basra and Siraf to ports across the Indian Ocean, and networks of Christian, Jewish and Muslim traders interacted with local societies. Such prosperity coexisted with slavery, unequal taxation, gendered restrictions and social hierarchy. Women participated in intellectual, devotional, commercial and household life in ways that varied with status; elite patronage and remembered exemplary figures should not obscure the experiences of ordinary people."
+            ]
+          }
         ]
       },
-      'middle-periods': {
-        title: 'The Middle Periods & International Civilization (945–1503)',
-        subtitle: 'Why the end of unified caliphal empire produced the widest cultural, mystical, and geographic expansion in Islamic history.',
-        takeaway: 'A common myth holds that Islamic civilization "declined" after the Buyid takeover (945) or the Mongol sack of Baghdad (1258). Hodgson’s Volume 2 demonstrates the opposite: once freed from a single imperial capital, Islamdom became a resilient, decentralized international civilization spanning West Africa to Southeast Asia.',
-        intro: [
-          'In The Venture of Islam (Volume 2: The Expansion of Islam in the Middle Periods), Hodgson overturns the "classical golden age followed by decline" cliché. Between 945 and 1503, political sovereignty fragmented into regional dynasties—Buyids, Seljuks, Ayyubids, Mamluks, Ilkhanids, Timurids, and Delhi Sultans—yet Muslim societies achieved unprecedented social cohesion through portable institutions that required no single caliph.',
-          'Ansary’s Chapters 8–9 ("Enter the Turks" and "Havoc") narrate the dramatic twin shocks of this era—Crusader invasions from the West and the devastating Mongol conquests from the East—showing how Turkic and Mongol conquerors ultimately converted to Islam and became patrons of a renewed Persianate-Islamicate synthesis.'
+      "middle-periods": {
+        "title": "The Middle Periods & International Civilization (945–1503)",
+        "subtitle": "Regional sultanates, decentralized sovereignty, scholarly networks and Islam’s expansion across Africa and Asia.",
+        "takeaway": "The fragmentation of caliphal government transformed the organization of Muslim societies. Cities, courts, schools, trade routes, Sufi institutions and competing dynasties sustained forms of connectivity across regions, even as war, conquest and economic upheaval produced destruction and inequality.",
+        "intro": [
+          "By 945 the Buyids, a Shi‘i dynasty, exercised power in Baghdad while retaining the Abbasid caliph. In the ensuing centuries, caliphal legitimacy, sultanic military power and local social authority became increasingly differentiated across many regions. The Fatimids in Cairo, Umayyads and successors in Iberia, Seljuks in Iran and Iraq, Almoravids and Almohads in the western Islamic world, and Ghaznavids and Ghurids in the east created distinctive political and intellectual landscapes.",
+          "The period is often treated as a transition from Abbasid achievement to Mongol devastation. That narrative conceals the formation of durable institutions and large new Muslim societies. A world of multiple capitals allowed intellectual centers to flourish beyond Baghdad, even while battles, displacement, coercion, and environmental and fiscal crises repeatedly reshaped populations. The shared culture of Muslim societies depended as much on mobile scholars, artisans, merchants and pilgrims as on imperial armies."
         ],
-        pillars_heading: 'Four Structural Engines of the Middle Periods',
-        pillars: [
+        "pillars_heading": "Institutions and cultural networks of the middle periods",
+        "pillars": [
           {
-            id: 'ayan-amir',
-            name: 'The A‘yan–Amir Social Order',
-            badge: 'Political Sociology (945–1258)',
-            body: 'Hodgson models Middle Period governance as a recurring partnership between transient military rulers (amirs, often Turkic garrison elites) and durable urban notables (a‘yan—merchants, judges, guild heads, and ‘ulama). Because civic life was anchored by shari‘ah courts, madrasas, and charitable endowments (awqaf), cities remained stable and commercially vibrant even when dynasties rose and fell.',
-            stakes: 'Explains why Muslim urban civilization survived repeated invasions without collapsing into feudal serfdom.',
-            source: 'Hodgson, Vol. 2, Book Three, Chs. I–II ("The Formation of the International Political Order" & "The Social Order").'
+            "id": "ayan-amir",
+            "name": "The A‘yan–Amir Social Order",
+            "badge": "Political Sociology (945–1258)",
+            "body": "Military commanders and ruling households controlled armed force and revenue; local notables, jurists, merchants and endowment managers maintained urban institutions. Relationships varied from negotiation and mutual dependence to exploitation and violence. Iqta‘ arrangements and taxation connected armies to agricultural production, while waqf endowments helped preserve schools, mosques and welfare across dynastic changes.",
+            "stakes": "Separates changes in ruling dynasties from the more durable institutions of social and religious life."
           },
           {
-            id: 'tariqah-internationalism',
-            name: 'Tariqah Sufism & Sunni Internationalism',
-            badge: 'Institutional Religion (945–1273)',
-            body: 'Following al-Ghazali’s intellectual synthesis and the spread of Seljuk-era madrasas, organized Sufi orders (tariqahs—Qadiriyya, Suhrawardiyya, Chishti, Mevlevi, Shadhiliyya) paired with madrasa-trained jurists to form an interlocking transregional network. A scholar or merchant could travel from Fez to Delhi and find recognizable legal norms, hospices (khanqahs), and spiritual lineages.',
-            stakes: 'Turned Islam into a truly global, self-reproducing civil society capable of peaceful expansion across Africa, Central Asia, and the Indian Ocean.',
-            source: 'Hodgson, Vol. 2, Book Three, Chs. IV–V ("The Sufism of the Tariqah Orders" & "The Victory of the New Sunni Internationalism").'
+            "id": "tariqah-internationalism",
+            "name": "Tariqah Sufism & Sunni Internationalism",
+            "badge": "Institutional Religion (945–1273)",
+            "body": "Sufi orders formed around teaching relationships, spiritual training, shrines and hospices, frequently overlapping with jurisprudential networks and scholarly travel. Qadiri, Suhrawardi, Chishti, Mevlevi and Shadhili institutions developed different relationships with state power, local communities and legal norms. Pilgrimage and scholarly authorization facilitated mobility across regions while preserving distinctive local practices.",
+            "stakes": "Helps explain transregional religious belonging without assuming a single uniform Sunni civilization."
           },
           {
-            id: 'persianate-bloom',
-            name: 'The Bloom of Persianate Culture',
-            badge: 'Aesthetics & Literature (1111–1274)',
-            body: 'While Arabic remained the universal language of scripture and jurisprudence, New Persian emerged as the second great cosmopolitan tongue of Islamdom—from Anatolia and Iran to Central Asia and northern India. Poets such as ‘Attar, Rumi, Sa‘di, and later Hafez forged a shared ethical and mystical vocabulary that bridged courts, bazaars, and Sufi lodges.',
-            stakes: 'Created a bilingual Islamicate zone (Arabic for law/scripture; Persian for courtly aesthetics, history, and mystical poetry) that lasted into the nineteenth century.',
-            source: 'Hodgson, Vol. 2, Book Three, Ch. VI ("The Bloom of Persian Literary Culture and Its Times").'
+            "id": "persianate-bloom",
+            "name": "The Bloom of Persianate Culture",
+            "badge": "Aesthetics & Literature (1111–1274)",
+            "body": "New Persian became an important literary and administrative language from Iran and Central Asia to Anatolia and South Asia. ‘Attar, Rumi, Sa‘di and later Hafez contributed to a transregional vocabulary of ethics, love, kingship and spiritual transformation. Arabic retained great religious and scholarly importance, while Ottoman Turkish, Chagatai, Swahili, Malay and other languages developed their own literary traditions.",
+            "stakes": "Shows why Islamicate intellectual history cannot be reduced to Arabic-speaking regions."
           },
           {
-            id: 'mongol-patronage',
-            name: 'Mongol Irruption & Military Patronage States',
-            badge: 'Crisis & Renewal (1258–1503)',
-            body: 'The 1258 sack of Baghdad ended the Abbasid caliphate, yet the ensuing Pax Mongolica linked Iran, Central Asia, and China into tighter trade and artistic circuits. Hodgson traces how Turko-Mongol "military patronage states" (Ilkhanids, Timurids, Mamluks) channelled vast wealth into monumental architecture, manuscript illumination, and historical scholarship (Ibn Khaldun), while Islam expanded rapidly into Anatolia, the Deccan, Java, and West Africa.',
-            stakes: 'Set the institutional blueprint directly inherited by the three great early modern Gunpowder Empires.',
-            source: 'Hodgson, Vol. 2, Book Four, Chs. I–IV ("After the Mongol Irruption" through "The Expansion of Islam"); Ansary, Ch. 9 ("Havoc").'
+            "id": "mongol-patronage",
+            "name": "Mongol Irruption & Military Patronage States",
+            "badge": "Crisis & Renewal (1258–1503)",
+            "body": "Mongol conquest produced catastrophic disruption, followed in some regions by new networks of commerce, political patronage and cross-cultural exchange. Ilkhanid and Timurid rulers supported historical writing, astronomy, architecture and manuscript production; the Mamluks built major institutions in Cairo and Damascus through a different military order. These developments coexisted with local recovery, continuing conflict and political fragmentation.",
+            "stakes": "Shows how cultural patronage and political reconstruction could arise from war without diminishing its destructive consequences."
           }
         ],
-        historiography: 'In Book Three, Chapter VII ("Cultural Patterning in Islamdom and the Occident"), Hodgson directly compares medieval Latin Christendom with Middle Period Islamdom: whereas Europe relied on territorial corporations and church hierarchy, Islamdom relied on contractual networks, personal isnad/ijaza authorization, and mobile legal-Sufi institutions.',
-        sources: [
-          'Marshall G. S. Hodgson, The Venture of Islam, Vol. 2: The Expansion of Islam in the Middle Periods (Books 3–4)',
-          'Tamim Ansary, Destiny Disrupted (Chs. 8–9)'
+        "historiography": "The end of a unified imperial center was not equivalent to the end of an interconnected civilization. Yet decentralized networks did not eliminate coercion, conflict or regional inequality. Comparing the different settings of Muslim life—urban courts, pastoral societies, imperial frontiers, maritime cities and agrarian communities—makes both continuity and transformation visible.",
+        "sources": [
+          "Marshall G. S. Hodgson, The Venture of Islam, Vol. 2: The Expansion of Islam in the Middle Periods (Books 3–4)",
+          "Tamim Ansary, Destiny Disrupted (Chs. 8–9)",
+          "Ira M. Lapidus, A History of Islamic Societies (3rd ed., 2014).",
+          "Richard M. Eaton, The Rise of Islam and the Bengal Frontier, 1204–1760 (1993).",
+          "Nehemia Levtzion and Randall L. Pouwels (eds.), The History of Islam in Africa (2000).",
+          "Richard W. Bulliet, Islam: The View from the Edge (1994).",
+          "The New Cambridge History of Islam, Vol. 2: The Western Islamic World, Eleventh to Eighteenth Centuries; Vol. 3: The Eastern Islamic World, Eleventh to Eighteenth Centuries (2010)."
         ],
-        crosslinks: [
-          { id: 'mys-antinomian-sharia', label: 'Antinomian Mysticism vs. Shari‘a-Bound Orders' },
-          { id: 'law-ijtihad-taqlid', label: 'Ijtihad, Taqlid & the Myth of the Closing Gate' },
-          { id: 'pol-decolonial-orientalism', label: 'Decolonial Islam & Critique of Orientalism' }
+        "crosslinks": [
+          {
+            "id": "mys-antinomian-sharia",
+            "label": "Antinomian Mysticism vs. Shari‘a-Bound Orders"
+          },
+          {
+            "id": "law-ijtihad-taqlid",
+            "label": "Ijtihad, Taqlid & the Myth of the Closing Gate"
+          },
+          {
+            "id": "pol-decolonial-orientalism",
+            "label": "Decolonial Islam & Critique of Orientalism"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Rival sovereignties and institutional transformation",
+            "paragraphs": [
+              "The Seljuks entered Baghdad in 1055 and became protectors of the Abbasid caliphs, while exercising political authority through sultans. Land-revenue assignments (iqta‘), military households and provincial commanders helped sustain armies. The relations between rulers, judges, urban elites and rural producers differed widely, and political stability often depended on fragile negotiations rather than a simple constitutional division of power.",
+              "The Fatimid caliphs claimed authority through Ismaili Imamate and cultivated religious learning and missionary networks; al-Azhar in Cairo originated under Fatimid rule before becoming a major Sunni institution after the Ayyubid takeover. The Nizamiyya madrasas, associated with Seljuk patronage in the eleventh century, contributed to the institutionalization of Sunni jurisprudence and theology. Madrasas varied by benefactor, curriculum and locality, and were not the only places of education."
+            ]
+          },
+          {
+            "title": "War, pilgrimage and intellectual resilience",
+            "paragraphs": [
+              "Crusader states established in the eastern Mediterranean after 1099 challenged regional powers; competition among Muslim rulers and local alliances initially complicated coordinated resistance. Salah al-Din captured Jerusalem in 1187 and the Mamluks ultimately expelled remaining major Crusader strongholds in 1291. Muslim, Jewish and Christian communities interacted in periods of warfare and negotiated coexistence alike.",
+              "Mongol conquest devastated Khwarazm, Iran, Central Asia and Baghdad, where the Abbasid caliphate ended in 1258. Mamluk forces stopped further Mongol advance into Syria at ‘Ayn Jalut in 1260. Ilkhanid rulers later adopted Islam, most decisively under Ghazan in 1295, and supported institutions of learning, trade and art. The rise of the Timurids in the fourteenth century again combined conquest and destruction with patronage of urban architecture, manuscript culture and science."
+            ]
+          },
+          {
+            "title": "West Africa, the Swahili coast and the Maghreb",
+            "paragraphs": [
+              "Muslim merchants, scholars and rulers built interconnected networks across the Sahara. In the empires of Mali and Songhay, Islam became embedded in political and scholarly institutions in interaction with local practices and systems of authority. Mansa Musa’s pilgrimage in 1324–25 symbolized trans-Saharan and wider connections. Timbuktu and Jenne developed teaching lineages, libraries, commercial institutions and jurisprudence, with scholarship pursued by African communities themselves.",
+              "Along the Swahili coast, towns such as Kilwa and Mombasa developed distinctive African Muslim urban cultures sustained by commerce with Arabia, Persia, India and beyond. Islamization varied between port towns and hinterlands; language, kinship and political organization reflected local histories. In North Africa the Almoravid and Almohad reform movements mobilized Berber constituencies and transformed authority in the Maghreb and al-Andalus."
+            ]
+          },
+          {
+            "title": "South Asia, Central Asia and the Indian Ocean",
+            "paragraphs": [
+              "The Delhi Sultanate, founded in 1206, brought new political structures into a subcontinent of existing dynastic, commercial and religious networks. Persianate courts supported literature and administration, while Chishti and other Sufi traditions cultivated devotional communities. In Bengal and the Deccan, settlement, land reclamation, patronage and local religious traditions contributed to distinctive paths of conversion and Muslim community formation.",
+              "Muslim trading communities appeared around the Indian Ocean long before Muslim states consolidated in Southeast Asia. Pasai in northern Sumatra and Malacca developed as Muslim-ruled commercial centers; Javanese polities and scholarly networks formed through trade, diplomacy, local patronage and changing religious practice. East Asian Muslims also maintained communities under Chinese dynasties, including in maritime and Central Asian networks. These developments cannot be understood simply as expansion from Arab imperial centers."
+            ]
+          },
+          {
+            "title": "Intellectual pluralization and new centers of authority",
+            "paragraphs": [
+              "Theologians and philosophers, including al-Ghazali, Ibn Rushd, Suhrawardi and later Nasir al-Din al-Tusi, debated the validity of philosophy, rational theology and spiritual insight. The Maragha observatory, established under Mongol patronage, became a notable center of mathematical astronomy. Persian, Arabic, Turkic and regional literatures transmitted forms of ethics, historiography and mystical reflection.",
+              "Twelver Shi‘i scholarship developed in centers such as Hilla, with jurists including al-Muhaqqiq al-Hilli and al-‘Allama al-Hilli elaborating methods of reasoning during the Occultation. Ismaili institutions underwent severe disruptions after the Mongol defeat of Alamut, yet communities and networks persisted. Zaydi traditions in Yemen evolved through local Imamate, scholarship and political struggles. The wider Islamicate world remained internally diverse."
+            ]
+          }
         ]
       },
-      'gunpowder': {
-        title: 'The Gunpowder Empires (1500–1750)',
-        subtitle: 'Hodgson’s "Second Flowering": comparing the Ottoman, Safavid, and Mughal imperial syntheses on the eve of European hegemony.',
-        takeaway: 'Between 1500 and 1700, Islamicate civilization reached a peak of architectural, artistic, and administrative power across three massive, firearms-equipped empires—Ottoman, Safavid, and Mughal—that controlled the central arteries of Afro-Eurasian wealth.',
-        intro: [
-          'Hodgson’s Volume 3 (Book Five: "Second Flowering: The Empires of Gunpowder Times") and Ansary’s Chapter 10 ("Rebirth") show how gunpowder artillery and centralized bureaucracy enabled three Turko-Persianate dynasties to replace the fragmented post-Mongol order with enduring imperial states. Each empire negotiated a distinct settlement between military absolutism, religious orthodoxy, Sufi spirituality, and non-Muslim subjects.',
-          'Understanding these three empires is essential for modern Islamic history: the sectarian boundary between Ottoman Sunni orthodoxy and Safavid Twelver Shi‘ism reshaped the Middle East, while Mughal pluralism and its eighteenth-century breakdown set the stage for South Asian reformism and British colonial intervention.'
+      "gunpowder": {
+        "title": "The Gunpowder Empires (1500–1750)",
+        "subtitle": "Comparing Ottoman, Safavid and Mughal systems of rule within a wider early-modern Muslim world.",
+        "takeaway": "Between the fifteenth and eighteenth centuries, major Muslim dynasties combined mobile armies, firearms, agrarian taxation, sophisticated bureaucracies and competing religious claims to consolidate sovereignty. Their parallel trajectories reveal different ways of governing religious diversity, legitimizing kingship and distributing authority.",
+        "intro": [
+          "The Ottoman, Safavid and Mughal empires shared elements of Turko-Mongol political practice, Persianate kingship and Islamic religious vocabulary. Their consolidation depended on more than artillery: each assembled alliances among military households, landholders, administrators, merchants and religious authorities. Their institutions emerged from distinct regional histories and never governed their territories uniformly.",
+          "Islamicate early modernity also extended beyond these three powers. The Uzbek khanates, Moroccan Sa‘di and later ‘Alawi dynasties, West African Muslim polities, the sultanates of Aceh and other Southeast Asian kingdoms shaped commercial, intellectual and diplomatic worlds. The three empires offer a valuable comparison, provided they are situated within a larger history of oceanic exchange and regional creativity."
         ],
-        empires: [
+        "empires": [
           {
-            id: 'ottoman',
-            name: 'The Ottoman Empire',
-            span: 'c. 1300–1922 (Imperial Peak 1517–1718)',
-            hodgson_tag: 'Shari‘ah–Military Alliance',
-            core_model: 'Integrated Hanafi jurisprudence directly into state bureaucracy via the Shaykh al-Islam and salaried judges (qadis), balancing shari‘ah with sultanic administrative law (kanun).',
-            religious_policy: 'Champion of Sunni orthodoxy and guardian of Mecca, Medina, and Jerusalem; governed Christian and Jewish communities through semi-autonomous millet arrangements while facing internal puritan challenges from the 17th-century Kadizadelis.',
-            cultural_hallmark: 'Monumental mosque complexes (Mimar Sinan), imperial legal codification, and cosmopolitan Mediterranean-Balkan-Arab administration.',
-            source: 'Hodgson, Vol. 3, Book Five, Ch. III ("The Ottoman Empire: Shari‘ah-Military Alliance"); Ansary, Ch. 10 ("The Ottomans").',
-            controversy_id: 'reg-kadizadelis',
-            controversy_label: 'Explore Ottoman Kadizadelis vs. Sufis'
+            "id": "ottoman",
+            "name": "The Ottoman Empire",
+            "span": "c. 1300–1922 (Imperial Peak 1517–1718)",
+            "hodgson_tag": "Imperial law and negotiated governance",
+            "core_model": "The sultan’s household, military-administrative elites, provincial governors and the learned hierarchy linked central government to local society. Hanafi jurists, judges and the Shaykh al-Islam operated alongside sultanic kanun. The balance evolved through consultation, conflict and reform.",
+            "religious_policy": "Sunni legitimization increasingly distinguished the empire from its Safavid rival. Christians, Jews and other communities maintained communal institutions subject to unequal legal status and locally variable arrangements. Sufi orders enjoyed substantial patronage but also faced criticism, including the Kadizadeli movement.",
+            "cultural_hallmark": "Mosque and charitable complexes, including the works of Mimar Sinan; multilingual Mediterranean-Balkan-Arab intellectual life; court and provincial traditions of poetry and music.",
+            "controversy_id": "reg-kadizadelis",
+            "controversy_label": "Explore Ottoman Kadizadelis vs. Sufis"
           },
           {
-            id: 'safavid',
-            name: 'The Safavid Empire',
-            span: '1501–1722 (Peak under Shah ‘Abbas)',
-            hodgson_tag: 'Triumph of Twelver Shi‘ism',
-            core_model: 'Originated as a militant Sufi order (Safaviyya) led by Qizilbash Turkmen warriors, then transformed Iran into a Twelver Shi‘i state by importing Arab ‘ulama from Jabal ‘Amil and Bahrain.',
-            religious_policy: 'Institutionalized Twelver Shi‘ism as the state religion, fostering both the brilliant Illuminationist-philosophical School of Isfahan (Mulla Sadra, Mir Damad) and fierce juristic battles between Akhbari traditionalists and Usuli mujtahids.',
-            cultural_hallmark: 'Isfahan’s royal urbanism, Persian miniature painting, silk trade monopolies, and the long-term institutionalization of an independent Shi‘i clerical hierarchy.',
-            source: 'Hodgson, Vol. 3, Book Five, Ch. I ("The Safavi Empire: Triumph of the Shi‘ah"); Ansary, Ch. 10 ("The Safavids").',
-            controversy_id: 'shia-akhbari-usuli',
-            controversy_label: 'Explore the Akhbari vs. Usuli Controversy'
+            "id": "safavid",
+            "name": "The Safavid Empire",
+            "span": "1501–1722 (Peak under Shah ‘Abbas)",
+            "hodgson_tag": "Twelver Shi‘i state-building",
+            "core_model": "The Safaviyya Sufi lineage mobilized Qizilbash military supporters. Under later shahs, especially ‘Abbas I, royal military households and administrators reduced dependence on competing tribal power. Fiscal and judicial institutions linked the monarchy with urban elites and clerical authorities.",
+            "religious_policy": "Twelver Shi‘ism was made the official confession; conversion, polemic, patronage and coercion transformed Iranian religious life. Shi‘i jurists and philosophers debated authority, law and metaphysics. Akhbari–Usuli disputes intensified in the later Safavid and post-Safavid periods; scholarly authority developed through complex relationships with the court.",
+            "cultural_hallmark": "Isfahan’s urban design, Persian manuscript and textile arts, Armenian merchant networks, illuminationist and philosophical thought, and expanded Shi‘i devotional institutions.",
+            "controversy_id": "shia-akhbari-usuli",
+            "controversy_label": "Explore the Akhbari vs. Usuli Controversy"
           },
           {
-            id: 'mughal',
-            name: 'The Mughal (Indian Timuri) Empire',
-            span: '1526–1857 (Imperial Peak 1556–1707)',
-            hodgson_tag: 'Muslim–Hindu Coexistence',
-            core_model: 'Ruled a vast Hindu-majority subcontinent through Persianate court culture, mansabdari military-administrative ranks, and Rajput alliances—ranging from Akbar’s universal peace (sulh-i kull) to Aurangzeb’s stricter Hanafi legalism.',
-            religious_policy: 'Arena of intense debate over pluralism vs. boundary-maintenance, exemplified by Dara Shikoh’s interfaith translations and Shaykh Ahmad Sirhindi’s critique of Ibn ‘Arabi’s Wahdat al-Wujud in favor of Wahdat al-Shuhud.',
-            cultural_hallmark: 'Indo-Persian architecture (Taj Mahal, Fatehpur Sikri), Urdu literary genesis, and global dominance in textile manufacturing prior to British industrialization.',
-            source: 'Hodgson, Vol. 3, Book Five, Ch. II ("The Indian Timuri Empire: Coexistence of Muslims and Hindus"); Ansary, Ch. 10 ("The Moghuls").',
-            controversy_id: 'mys-wujud-shuhud',
-            controversy_label: 'Explore Wahdat al-Wujud vs. Wahdat al-Shuhud'
+            "id": "mughal",
+            "name": "The Mughal (Indian Timuri) Empire",
+            "span": "1526–1857 (Imperial Peak 1556–1707)",
+            "hodgson_tag": "Plural imperial sovereignty",
+            "core_model": "The Mughal court incorporated Persianate administrators, Muslim and Hindu military elites, regional landholders and Rajput allies. The mansabdari ranks and jagir revenue assignments connected military obligations and imperial administration.",
+            "religious_policy": "Akbar’s sulh-i kull encouraged an expansive imperial ethic; later rulers pursued varying combinations of patronage and Islamic legal authority. Dara Shikoh’s translation of the Upanishads and Ahmad Sirhindi’s reformist critique illustrate religious debates. The politics of Aurangzeb included legalistic policies and renewed conflict, but continued reliance on Hindu elites.",
+            "cultural_hallmark": "Indo-Persian architecture and painting, multiple literary languages, manuscript production, and a major role in global textile markets.",
+            "controversy_id": "mys-wujud-shuhud",
+            "controversy_label": "Explore Wahdat al-Wujud vs. Wahdat al-Shuhud"
           }
         ],
-        comparison_rows: [
-          { axis: 'State–Clergy Relation', ottoman: 'State-integrated Hanafi hierarchy (Shaykh al-Islam + kanun)', safavid: 'Imported Twelver ‘ulama gaining autonomous judicial & fiscal power', mughal: 'Imperial court balancing Persianate notables, Sufi orders, and Hanafi jurists' },
-          { axis: 'Confessional Posture', ottoman: 'Sunni orthodoxy + millet pluralism for non-Muslims', safavid: 'State-enforced Twelver Shi‘ism across previously Sunni Iran', mughal: 'Ruling Muslim minority navigating Hindu-majority society (Akbar to Aurangzeb)' },
-          { axis: '18th-Century Turning Point', ottoman: 'Territorial retreats after 1699; Tanzimat & centralization pressures', safavid: 'Afghan sack of Isfahan (1722); rise of independent Usuli marja‘iyya', mughal: 'Post-1707 fragmentation; Shah Waliullah’s revival & East India Company ascendancy' }
+        "comparison_rows": [
+          {
+            "axis": "Political and military institutions",
+            "ottoman": "Imperial household; provincial administration; timar and tax farming",
+            "safavid": "Qizilbash elites, royal households, administrators, and merchants",
+            "mughal": "Mansabdari ranks, jagirs, zamindars, and regional alliances"
+          },
+          {
+            "axis": "Religious authority",
+            "ottoman": "State-appointed Hanafi hierarchy; diverse Sufi, Christian and Jewish institutions",
+            "safavid": "Twelver patronage; conversion and contestation; clerical networks",
+            "mughal": "Persianate kingship, jurists, Sufi networks and Hindu elites"
+          },
+          {
+            "axis": "Economic foundations",
+            "ottoman": "Agrarian revenues, eastern Mediterranean and Red Sea commerce",
+            "safavid": "Agrarian revenue, silk commerce and Eurasian trading networks",
+            "mughal": "Large agrarian economy; textiles and Indian Ocean trade"
+          },
+          {
+            "axis": "Eighteenth-century transformation",
+            "ottoman": "War, fiscal reform and changing provincial authority",
+            "safavid": "Fall of Isfahan (1722); successive dynasties and clerical reorganization",
+            "mughal": "Regional successor states and expanding company power"
+          }
         ],
-        historiography: 'Hodgson’s Book Five, Chapter IV ("Before the Deluge: The Eighteenth Century") warns against reading eighteenth-century decentralization as mere stagnation: it was also an era of vigorous internal renewal—from Shah Waliullah in Delhi to Muhammad b. ‘Abd al-Wahhab in Najd—before European industrial hegemony radically altered global power.',
-        sources: [
-          'Marshall G. S. Hodgson, The Venture of Islam, Vol. 3: The Gunpowder Empires and Modern Times (Book 5)',
-          'Tamim Ansary, Destiny Disrupted (Ch. 10)'
+        "historiography": "Gunpowder provides a comparative label rather than a sufficient explanation of imperial power. Shared military and administrative practices coexisted with contrasting religious settlements and histories of regional autonomy. These empires also formed part of an interconnected economy in which Asian and African producers and traders remained major actors.",
+        "sources": [
+          "Marshall G. S. Hodgson, The Venture of Islam, Vol. 3: The Gunpowder Empires and Modern Times (Book 5)",
+          "Tamim Ansary, Destiny Disrupted (Ch. 10)",
+          "Stephen F. Dale, The Muslim Empires of the Ottomans, Safavids, and Mughals (2010).",
+          "Ira M. Lapidus, A History of Islamic Societies (3rd ed., 2014).",
+          "Ayşe Zarakol, Before the West: The Rise and Fall of Eastern World Orders (2022).",
+          "Rudi Matthee, Persia in Crisis: Safavid Decline and the Fall of Isfahan (2012).",
+          "John F. Richards, The Mughal Empire (1993).",
+          "Karen Barkey, Empire of Difference: The Ottomans in Comparative Perspective (2008)."
         ],
-        crosslinks: [
-          { id: 'reg-kadizadelis', label: 'Ottoman Kadizadelis vs. Sufis' },
-          { id: 'shia-akhbari-usuli', label: 'Akhbari vs. Usuli Shi‘i Jurisprudence' },
-          { id: 'mys-wujud-shuhud', label: 'Wahdat al-Wujud vs. Wahdat al-Shuhud' }
+        "crosslinks": [
+          {
+            "id": "reg-kadizadelis",
+            "label": "Ottoman Kadizadelis vs. Sufis"
+          },
+          {
+            "id": "shia-akhbari-usuli",
+            "label": "Akhbari vs. Usuli Shi‘i Jurisprudence"
+          },
+          {
+            "id": "mys-wujud-shuhud",
+            "label": "Wahdat al-Wujud vs. Wahdat al-Shuhud"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Imperial sovereignty, administration and military labor",
+            "paragraphs": [
+              "The Ottomans expanded from an Anatolian frontier principality, taking Constantinople in 1453 and the Mamluk territories of Syria and Egypt in 1516–17. The Safavids established power in Tabriz in 1501 under Shah Ismail. Babur’s defeat of the Lodi sultan at Panipat in 1526 inaugurated Mughal rule in northern India. Each dynasty drew claims of legitimate sovereignty from different combinations of conquest, royal ancestry, Islamic norms and charismatic authority.",
+              "Revenue from land supported military forces, courts and monumental construction. The Ottoman timar and tax-farming arrangements, Safavid tribal and royal domains, and Mughal mansab and jagir systems distributed rights to income in different ways. Local intermediaries remained indispensable. Military slavery, enslaved domestic labor, agrarian inequality and tribute formed part of imperial power, alongside patronage of commerce, craftsmanship and scholarship."
+            ]
+          },
+          {
+            "title": "Confessionalization and the limits of state orthodoxy",
+            "paragraphs": [
+              "Safavid promotion of Twelver Shi‘i Islam profoundly reconfigured Iran’s religious institutions and relations with the Ottoman state. Twelver beliefs, scholarly networks and devotional practices long predated Safavid rule; the dynasty did not create Shi‘ism. Its patronage, coercive policies and sponsorship of jurists helped expand a confessional order over a previously religiously diverse population. Scholars from Jabal ‘Amil, Iraq and Bahrain interacted with Iranian networks and competing philosophical and mystical traditions.",
+              "Ottoman rulers increasingly articulated Sunni legitimacy through institutions of Hanafi law, imperial appointments and patronage of the holy cities. Religious diversity was administered through varying community arrangements rather than one fixed and uniform millet system. Mughal emperors pursued a shifting combination of Hindu and Muslim elite alliances, Islamic legal norms and imperial visions of justice. The policies of Akbar and Aurangzeb differed substantially, but both governed through complex regional bargains rather than a single unchanging approach to religion."
+            ]
+          },
+          {
+            "title": "Commerce, art and the early modern world economy",
+            "paragraphs": [
+              "Merchants exchanged Indian textiles, Iranian silk, coffee, spices, horses and precious metals across networks linking the Mediterranean and Red Sea with the Indian Ocean and Southeast Asia. Armenian, Gujarati, Jewish, Arab and other diasporic merchants operated across political boundaries. Portuguese, Dutch and English companies entered existing trade routes and gradually used fortified ports, monopolies and military leverage to reshape them.",
+              "Imperial capitals and regional courts supported architecture, calligraphy, painting, literature and religious learning. Ottoman mosque complexes, Safavid Isfahan and Mughal gardens and monuments expressed royal authority through distinct aesthetic languages. Shah Jahan’s patronage, Safavid manuscript production and Ottoman architectural experimentation were sustained by artisans and laborers as well as elite patrons. Women, including royal patrons such as Hürrem Sultan and Nur Jahan, could influence institutional and cultural life despite gendered restrictions."
+            ]
+          },
+          {
+            "title": "Eighteenth-century reconfiguration",
+            "paragraphs": [
+              "The Ottoman state faced wars, fiscal problems and changing military competition, but also commercial and administrative transformations. The Safavid dynasty fell after the Afghan capture of Isfahan in 1722; Afsharid, Zand and later Qajar rule followed. Mughal central power weakened after Aurangzeb’s death in 1707 while successor states and regional elites reorganized sovereignty. The British East India Company exploited political and commercial opportunities, gaining especially consequential power in Bengal after 1757.",
+              "These changes involved regional innovation as well as imperial crisis. The rise of new reform currents, shifting patterns of religious scholarship and merchant capitalism cannot be reduced to a civilizational decline. The decisive imbalance accompanying European industrialization and colonial rule unfolded unevenly through the nineteenth century."
+            ]
+          }
         ]
       }
     }
   },
 
   hadith: {
-    subtabs: [
-      { id: 'methods', label: 'Classical Science vs. Western Studies' },
-      { id: 'canonization', label: 'Canonization of al-Bukhari & Muslim' },
-      { id: 'traditions-modernity', label: 'Traditions, Shi‘ism & Modern Reappraisals' }
+    "subtabs": [
+      {
+        "id": "methods",
+        "label": "Classical Science vs. Western Studies"
+      },
+      {
+        "id": "canonization",
+        "label": "Canonization of al-Bukhari & Muslim"
+      },
+      {
+        "id": "traditions-modernity",
+        "label": "Traditions, Shi‘ism & Modern Reappraisals"
+      }
     ],
-    modules: {
-      'methods': {
-        title: 'Classical Hadith Science vs. Western Historical-Critical Studies',
-        subtitle: 'Mapping the "clash of epistemologies" over how prophetic reports were transmitted, recorded, verified, and dated.',
-        takeaway: 'Hadith—reports of the Prophet Muhammad’s sayings, actions, and approvals—form the second major source of Islamic law and spirituality alongside the Qur’an. Daniel W. Brown’s Companion shows how classical Muslim scholars and modern historical-critical researchers ask overlapping questions using fundamentally different epistemological assumptions.',
-        intro: [
-          'In The Wiley Blackwell Concise Companion to the Hadith, Daniel W. Brown frames modern Hadith study around a "clash of epistemologies." Classical Muslim traditionists (‘ulama al-hadith) developed one of the premodern world’s most sophisticated systems of source verification—scrutinizing chains of transmission (isnads) and transmitter biographies (‘ilm al-rijal) alongside text (matn) coherence—to safeguard the living prophetic paradigm (Sunna).',
-          'Modern Western Hadith studies, beginning with Ignaz Goldziher and Joseph Schacht, approached the same corpus with radical historical skepticism, treating many reports as back-projections of second- and third-century legal and sectarian disputes. Over the last four decades, however, newer methods—especially isnad-cum-matn analysis (ICMA) and textual-memory studies—have moved past simplistic "all authentic vs. all forged" binaries.'
+    "modules": {
+      "methods": {
+        "title": "Hadith: Transmission, Authentication and Historical Criticism",
+        "subtitle": "How reported prophetic teachings became evidence, and why different traditions disagree about what that evidence can establish.",
+        "takeaway": "A hadith is a report attributed to an authoritative figure; Sunna refers to exemplary practice or norm. Determining the reliability of a report, establishing its historical origin and judging its relevance to law or ethics are distinct questions. Muslim scholarly traditions and modern historians have developed several overlapping approaches to these problems.",
+        "intro": [
+          "The Qur’an repeatedly presents Muhammad as a messenger and exemplar. After his death, Muslims preserved his teachings through family members, Companions, students, remembered practices and written notes. A report generally consists of an isnad (chain of authorities) and matn (its content). Hadith collections preserve speech, actions, approvals and descriptions; Shi‘i and other traditions also preserve reports from additional authoritative figures.",
+          "Transmission took place in a world of political conflict, regional difference and evolving legal and theological debate. The growth of a sophisticated critical discipline reflected recognition that reports could be mistaken, misattributed, transmitted incompletely or deliberately fabricated. Modern historical criticism raises partly different questions: scholars seek to reconstruct when accounts circulated, how wording developed, and what they reveal about the communities transmitting them."
         ],
-        paradigms_heading: 'Four Methodological Paradigms in Hadith Scholarship',
-        paradigms: [
+        "paradigms_heading": "Four Methodological Paradigms in Hadith Scholarship",
+        "paradigms": [
           {
-            id: 'classical-ulum',
-            name: 'Classical ‘Ulum al-Hadith',
-            badge: 'Traditional Islamic Science',
-            figures: 'Ibn al-Salah, al-Bukhari, Muslim, al-Dhahabi, Ibn Hajar',
-            core_method: 'Grades reports (sahih, hasan, da‘if, mawdu‘) primarily by evaluating continuity of the isnad, moral probity (‘adala) and precision (dabt) of each narrator, corroborating routes (mutaba‘at), and absence of hidden defects (‘ilal) or anomalous wording (shudhudh).',
-            blind_spots: 'Assumes the collective reliability of the Companions (ta‘dil al-sahaba) and treats third-century canonical filters as generally sufficient to isolate authentic first-century material.',
-            source: 'Daniel W. Brown (ed.), Concise Companion to the Hadith, Ch. 1 ("The Classical Tradition") & Ch. 5 ("Recording").'
+            "id": "classical-ulum",
+            "name": "Classical ‘Ulum al-Hadith",
+            "badge": "Traditional Islamic Science",
+            "figures": "Ibn al-Salah, al-Bukhari, Muslim, al-Dhahabi, Ibn Hajar",
+            "core_method": "Evaluate chain continuity, transmitter accuracy and probity, corroboration, unusual readings and hidden defects; compare texts and transmission routes, and classify reports with attention to differing levels of reliability.",
+            "blind_spots": "Requires judgments about transmitters and the surviving evidence. Sunni and Imami traditions have distinct approaches to early authorities; even scholars within one tradition may disagree about a report. Religious grading does not directly answer all questions of historical dating."
           },
           {
-            id: 'skeptical-revisionism',
-            name: 'Goldziher–Schacht Revisionism',
-            badge: 'Classical Western Skepticism',
-            figures: 'Ignaz Goldziher, Joseph Schacht, Patricia Crone',
-            core_method: 'Argues that legal hadiths grew backward ("isnads tend to grow backwards") as regional legal practice sought prophetic authority. Schacht’s "common link" theory dated a report’s circulation only to the earliest shared transmitter—often in the second Islamic century—rather than to the Prophet.',
-            blind_spots: 'Overgeneralizes from legal disputes to the entire corpus, underestimates early written lecture notebooks (sahifas), and struggles to explain early convergence across rival sectarian traditions.',
-            source: 'Daniel W. Brown (ed.), Concise Companion to the Hadith, Ch. 2 ("Western Hadith Studies").'
+            "id": "skeptical-revisionism",
+            "name": "Goldziher–Schacht Revisionism",
+            "badge": "Classical Western Skepticism",
+            "figures": "Ignaz Goldziher, Joseph Schacht, later revisionist historians",
+            "core_method": "Investigate whether a report reflects disputes or legal positions emerging after the period it describes. Compare chains, doctrinal vocabulary, earlier legal arguments and the distribution of variants. Distinguish the date of circulation from a claimed date of origin.",
+            "blind_spots": "Anachronism and backward projection do occur, but the presence of a later dispute does not establish the origin of every report. Earlier written and oral networks, source preservation and independent corroboration require case-by-case consideration."
           },
           {
-            id: 'icma-synthesis',
-            name: 'Isnad-cum-Matn Analysis (ICMA)',
-            badge: 'Contemporary Historical-Critical',
-            figures: 'Harald Motzki, Gregor Schoeler, G. H. A. Juynboll, Andreas Görke',
-            core_method: 'Combines detailed isnad bundles (Juynboll’s common links and partial common links) with systematic comparison of textual variants across matns. Where independent transmission branches show organic wording shifts matching their geographic isnad splits, scholars can reliably trace traditions back to late first-century collectors like ‘Urwa b. al-Zubayr and al-Zuhri.',
-            blind_spots: 'Requires dense multi-chain corpora and still cannot mathematically bridge the final gap between a Companion’s memory and the Prophet’s exact verbatim words.',
-            source: 'Daniel W. Brown (ed.), Concise Companion to the Hadith, Ch. 2 & Ch. 6 ("Dating").'
+            "id": "icma-synthesis",
+            "name": "Isnad-cum-Matn Analysis (ICMA)",
+            "badge": "Contemporary Historical-Critical",
+            "figures": "Harald Motzki, Gregor Schoeler, Andreas Görke, G. H. A. Juynboll (distinct approaches to chains)",
+            "core_method": "Compare transmission paths with patterned differences in wording to infer earlier forms and dissemination points. Examine whether intersections in the chains track meaningful textual relationships, allowing for copying, borrowing, lost versions and independent testimony.",
+            "blind_spots": "A common link need not be the report’s originator. Evidence depends on the surviving corpus and the independence of transmission routes; early circulation does not automatically prove exact prophetic attribution."
           },
           {
-            id: 'beyond-authenticity',
-            name: 'Memory, Genre & Discursive Analysis',
-            badge: 'Cultural & Literary Turn',
-            figures: 'Contemporary Hadith & Sira Historians (Concise Companion Chs. 3–4, 7–9)',
-            core_method: 'Moves beyond the binary question "did the Prophet say this verbatim?" to ask how oral and written teaching interacted, how Hadith differs from Qur’anic revelation and Sira biography, how Hadith Qudsi ("Divine Hadith") functions, and how Hadith shaped literature, preaching, and communal memory.',
-            blind_spots: 'Illuminates reception history and social meaning powerfully, though jurists and theologians still require normative criteria for legal authority.',
-            source: 'Daniel W. Brown (ed.), Concise Companion to the Hadith, Ch. 3 ("Revelation"), Ch. 4 ("Muhammad"), Ch. 9 ("Genres").'
+            "id": "beyond-authenticity",
+            "name": "Memory, Genre & Discursive Analysis",
+            "badge": "Cultural & Literary Turn",
+            "figures": "Historians of oral and written transmission, memory, literature and religion",
+            "core_method": "Study how reports function in biography, devotional practice, storytelling, legal reasoning, commentary and collective memory. Analyze how reports were taught and repeated, and how social settings shaped their interpretation and authority.",
+            "blind_spots": "Reception history explains what a report did in a community; it does not independently establish historical attribution or binding religious authority."
           }
         ],
-        comparison_rows: [
-          { axis: 'Primary Object of Analysis', classical: 'Isnad continuity + narrator integrity (‘ilm al-rijal) + hidden defects (‘ilal)', western_early: 'Anachronisms in matn + legal back-projection (Schachtian common link)', icma: 'Correlation of isnad bundle splits with systematic textual variants in matns' },
-          { axis: 'Oral vs. Written View', classical: 'Early memorization backed by private notebooks; formal compilation in 2nd–3rd c. AH', western_early: 'Late oral invention crystallized into written books only in 3rd c. AH', icma: 'Symbiotic oral-written lecture culture (sama‘ + notes) from late 1st c. AH onward' },
-          { axis: 'Epistemic Horizon', classical: 'Probabilistic certainty (zann ghalib) sufficient for law and devotion', western_early: 'Default skepticism unless corroborated by external non-Islamic sources', icma: 'Case-by-case dating of transmission kernels back to early 1st/2nd c. authorities' }
+        "comparison_rows": [
+          {
+            "axis": "Primary question",
+            "classical": "Can the report be relied upon under the relevant religious criteria?",
+            "western_early": "When did the report or attribution enter circulation?",
+            "icma": "How do independent transmission paths and wording variants relate?"
+          },
+          {
+            "axis": "Evidence",
+            "classical": "Narrator evaluation, chains, comparisons, hidden defects and anomalies",
+            "western_early": "Historical context, earlier legal arguments, wording and common links",
+            "icma": "Correlated chains and textual variants; other dated sources where possible"
+          },
+          {
+            "axis": "Oral and written transmission",
+            "classical": "Teacher-based authorization, memorization and written aids",
+            "western_early": "Concern with retrospective development and later surviving collections",
+            "icma": "Investigates the interaction of oral instruction, notes and textual copying"
+          },
+          {
+            "axis": "Limit",
+            "classical": "Authenticity grades do not determine every legal interpretation",
+            "western_early": "Later use does not necessarily establish late origin",
+            "icma": "Probable dates and paths cannot guarantee exact original words"
+          }
         ],
-        historiography: 'Chapter 3 ("Revelation") and Chapter 5 ("Recording") highlight two crucial nuances often missed in popular debates: first, classical Islam recognized extra-Qur’anic prophetic inspiration (wahy ghayr matluw) alongside the unique category of Hadith Qudsi; second, the early prohibition on writing Hadith existed in dynamic tension with the practical necessity of written notes—paralleling oral/written pedagogy in Rabbinic Judaism and early Christianity.',
-        sources: [
-          'Daniel W. Brown (ed.), The Wiley Blackwell Concise Companion to the Hadith (2020), Intro & Chs. 1–7'
+        "historiography": "Hadith criticism encompasses a range of problems: attribution, reception, meaning and normative authority. Treating all these issues as a single authenticity test obscures what each approach contributes. Disagreements often reflect distinct standards of evidence as well as different readings of the source material.",
+        "sources": [
+          "Daniel W. Brown (ed.), The Wiley Blackwell Concise Companion to the Hadith (2020), Intro & Chs. 1–7",
+          "Jonathan A. C. Brown, Hadith: Muhammad’s Legacy in the Medieval and Modern World (2nd ed., 2017).",
+          "Harald Motzki, The Origins of Islamic Jurisprudence (2002).",
+          "Harald Motzki, Nicolet Boekhoff-van der Voort and Sean W. Anthony, Analysing Muslim Traditions (2010).",
+          "Gregor Schoeler, The Oral and the Written in Early Islam (2006).",
+          "Christopher Melchert (ed.), Modern Hadith Studies: Continuing Debates and New Approaches (2020).",
+          "Joseph Schacht, The Origins of Muhammadan Jurisprudence (1950).",
+          "Ignaz Goldziher, Muslim Studies, Vol. 2 (English translation, 1971)."
         ],
-        crosslinks: [
-          { id: 'qur-isnad-matn', label: 'Isnad vs. Matn Criticism & Ahad Reports' },
-          { id: 'law-ray-hadith', label: 'Ahl al-Ra’y vs. Ahl al-Hadith' },
-          { id: 'mod-modernist-traditionalist', label: 'Historical-Critical vs. Traditionalist Epistemology' }
+        "crosslinks": [
+          {
+            "id": "qur-isnad-matn",
+            "label": "Isnad vs. Matn Criticism & Ahad Reports"
+          },
+          {
+            "id": "law-ray-hadith",
+            "label": "Ahl al-Ra’y vs. Ahl al-Hadith"
+          },
+          {
+            "id": "mod-modernist-traditionalist",
+            "label": "Historical-Critical vs. Traditionalist Epistemology"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "From personal transmission to written collections",
+            "paragraphs": [
+              "The opposition between oral and written memory is misleading. Early transmitters taught through recitation, memorization, study sessions and written notes (sahifas). Later students might read a text to a teacher, hear it read aloud, or receive authorization (ijaza) to transmit it. Written materials provided aids to memory while oral transmission helped validate their pedigree and interpret wording. The surviving manuscript record is incomplete, and later collections often preserve earlier material.",
+              "By the eighth and ninth centuries, collections took varied forms. Malik ibn Anas’s Muwatta’ combined reports, legal judgments and Medinan practice. The musannaf collections of ‘Abd al-Razzaq and Ibn Abi Shayba classified reports by subject and included opinions of early authorities. Musnad collections arranged material by originating Companion. The Sahih collections sought to select reliable prophetic reports, while Sunan compilations organized materials relevant to practical law."
+            ]
+          },
+          {
+            "title": "The classical disciplines of verification",
+            "paragraphs": [
+              "Critics examined whether a chain was continuous, whether narrators could have met, and how their reliability and accuracy were assessed. Biographical dictionaries documented transmitters, teachers, pupils and scholarly evaluations. Comparison of alternative chains and texts allowed critics to identify subtle defects, omissions, interpolations and unusual readings. A sound chain could still carry a problematic text; assessment involved judgments about anomalous transmission (shudhudh) and hidden defects (‘ilal).",
+              "The conventional Sunni grades sahih, hasan, da‘if and mawdu‘ express different evaluations of reliability. The technical meanings and practical uses evolved over time and varied between scholars. Weak reports were sometimes accepted in limited devotional contexts, whereas accusations of fabrication carried much more serious implications. The distinction between mass-transmitted (mutawatir) and solitary or limited transmission (ahad) concerns epistemic certainty and the grounds of normative belief; it is not identical to the distinction between sound and weak."
+            ]
+          },
+          {
+            "title": "Hadith, Sunna and legal judgment",
+            "paragraphs": [
+              "A report can be accepted as authentic yet be interpreted differently by jurists. They consider language, context, chronology, specification of general rules, possible abrogation and compatibility with other evidence. Different schools weighed communal practice, analogical reasoning, juristic preference and reports differently. Al-Shafi‘i provided an influential defense of the Prophet’s Sunna as normative authority, but the legal tradition continued to develop divergent procedures for translating reports into rulings.",
+              "A central distinction separates recognition of a transmitted account from its operative legal force. A particular statement might apply to a specific circumstance or individual, describe an ordinary custom, or express recommended rather than obligatory action. The discipline of hadith criticism accordingly intersects with legal theory and hermeneutics without exhausting either one."
+            ]
+          },
+          {
+            "title": "Historical criticism and competing approaches to dating",
+            "paragraphs": [
+              "European historical-critical approaches questioned whether reports attributed to the earliest generations were composed or reshaped in later controversies. Goldziher examined political and religious disputes reflected in reports; Schacht analyzed legal argument and retrospective attribution. Their work raised important questions about the construction of authority, although later research has challenged the strength and generality of their skepticism.",
+              "Isnad-cum-matn analysis compares the wording of multiple versions with the branching patterns of their chains to identify probable stages of transmission. Studies of early compilations, lecture practices and manuscripts have supported earlier datings for parts of the corpus, while other reports remain uncertain. A common transmitter may be an influential collector or disseminator rather than the author of a report. Results depend on available evidence and assumptions and do not automatically establish the Prophet’s exact words."
+            ]
+          },
+          {
+            "title": "Different questions, different standards",
+            "paragraphs": [
+              "Classical hadith scholars developed criteria for justified religious reliance. Historians may instead investigate a collection as evidence of the time, community and intellectual conflicts in which it circulated. Literary and anthropological approaches study the formation of collective memory, genres of pious discourse and the practical life of reports in sermons, instruction and ritual.",
+              "These enterprises can inform one another without yielding identical conclusions. Historical analysis alone cannot establish divine authority; theological commitment alone does not settle historical questions of dating. The diversity of Sunni, Shi‘i, Ibadi and other traditions also cautions against treating one school of transmission criticism as universally representative."
+            ]
+          }
         ]
       },
-      'canonization': {
-        title: 'The Canonization of al-Bukhari & Muslim',
-        subtitle: 'Jonathan A. C. Brown’s landmark history of how two third-century Hadith books became the supreme Sunni canon.',
-        takeaway: 'Al-Bukhari (d. 256/870) and Muslim (d. 261/875) did not write "canonical" scriptures that the Muslim community instantly revered. Jonathan A. C. Brown proves that the Sahihayn were canonized more than a century later—between 390 and 460 AH—to give rival Sunni schools a shared measure of authenticity.',
-        intro: [
-          'In The Canonization of al-Bukhari and Muslim (Brill, 2007), Jonathan A. C. Brown applies comparative canon theory to Islamic intellectual history. When al-Bukhari and Muslim compiled their Sahih collections in the mid-third/ninth century, they were controversial innovators: many traditionalists feared that collecting only "authentic" reports in self-contained books would undermine the living isnad and elevate two scholars’ personal judgments over the broader Hadith corpus.',
-          'Over the next 150 years, however, a network of scholars—spearheaded by Shafi‘i-Ash‘ari thinkers in Nishapur, Jurjan, and Baghdad, and eventually embraced by Hanbalis, Malikis, and Hanafis—transformed the Sahihayn into an authoritative convention (canon) that bridged theological divides, generated a protective "Principle of Charity," and acquired ritual power across the Muslim world.'
+      "canonization": {
+        "title": "The Canonization of al-Bukhari & Muslim",
+        "subtitle": "The making of a Sunni canon through scholarly transmission, disagreement, commentary and communal practice.",
+        "takeaway": "The two Sahih collections became preeminent within Sunni Islam through a gradual process of reception, rather than acquiring universal authority on publication. Their canonization created a common vocabulary of evidence across diverse schools while leaving room for criticism and interpretation.",
+        "intro": [
+          "Muhammad ibn Isma‘il al-Bukhari (d. 870) and Muslim ibn al-Hajjaj (d. 875) compiled influential collections in the ninth century. Each sought to select sound reports according to scholarly criteria; neither claimed to contain every authentic hadith. Both arose from a much larger landscape of competing transmission networks and collections.",
+          "A canon is a socially recognized hierarchy of texts. The Qur’an occupies a unique status as revelation, whereas hadith collections represent scholarly work of compilation and evaluation. Over time the Sahihayn acquired exceptional prestige among Sunni scholars. This development involved networks of teaching and commentary, legal and theological debate, and the growing need for shared reference points. It was not an equivalent canon for other Muslim traditions."
         ],
-        stages_heading: 'Five Stages in the Making and Contesting of the Sahihayn Canon',
-        stages: [
+        "stages_heading": "The gradual formation and contestation of the Sahihayn’s authority",
+        "stages": [
           {
-            phase: 'Stage 1 · Mid-3rd/9th Century',
-            title: 'The Sahih Movement & Initial Resistance',
-            body: 'Al-Bukhari and Muslim broke with earlier musnad and musannaf formats by attempting to compile exclusively authentic reports. Far from instant acclaim, al-Bukhari faced fierce controversy in Nishapur over the createdness of the uttered wording of the Qur’an (lafz), while leading critics like Abu Zur‘a al-Razi warned Muslim that publishing a Sahih book would give theological opponents a weapon to dismiss authentic reports left outside its covers.',
-            source: 'Jonathan A. C. Brown, Ch. III ("The Genesis of al-Bukhari and Muslim").'
+            "phase": "Stage 1 · Mid-3rd/9th Century",
+            "title": "The Sahih Movement & Initial Resistance",
+            "body": "The Sahih movement selected reports claimed to meet demanding criteria. Al-Bukhari’s compilation included interpretive chapter headings, whereas Muslim’s often facilitated comparison of variants. Debates about criteria, omission and the authority of individual critics shaped early reception; al-Bukhari’s separate theological conflict in Nishapur further illustrates the contested scholarly world in which the books circulated."
           },
           {
-            phase: 'Stage 2 · 4th/10th Century (Long 4th Century)',
-            title: 'Regional Cults & the Shafi‘i Network',
-            body: 'Before pan-Sunni canonization, the Sahihayn circulated through tight regional study circles (especially Nishapur, Jurjan, and the "Baghdad Knot") dominated by Shafi‘i jurists. Scholars produced mustakhraj collections—re-narrating al-Bukhari’s and Muslim’s reports through their own living isnads—which inadvertently elevated the two books as templates of excellence.',
-            source: 'Jonathan A. C. Brown, Ch. IV ("The Sahihayn Network: A Shafi‘i Enterprise").'
+            "phase": "Stage 2 · 4th/10th Century (Long 4th Century)",
+            "title": "Transmission Networks and Regional Recognition",
+            "body": "Teaching lineages in places including Nishapur, Jurjan and Baghdad transmitted the books through authorized readings and manuscript copies. Mustakhraj works reproduced reports through alternative chains; scholarly efforts to collect related material helped establish the two books as reference points. Recognition spread unevenly across schools and regions."
           },
           {
-            phase: 'Stage 3 · c. 390–460 AH / 1000–1070 CE',
-            title: 'Al-Hakim al-Naysaburi & Sunni Common Ground',
-            body: 'Al-Hakim al-Naysaburi (d. 405/1014) articulated the decisive canonical thesis: al-Bukhari and Muslim embodied the highest consensus standards (shurut) of the community. Crucially, the canon crystallized because rival Sunni camps—Shafi‘i/Ash‘ari theologians (like al-Juwayni) and Hanbali "Über-Sunnis" (like Abu Ya‘la and Abu Nasr al-Wa’ili)—needed an agreed-upon evidentiary referee in their fierce theological debates.',
-            source: 'Jonathan A. C. Brown, Ch. V ("Canon and Community: al-Hakim al-Naysaburi and the Canonization of the Sahihayn").'
+            "phase": "Stage 3 · c. 390–460 AH / 1000–1070 CE",
+            "title": "Al-Hakim al-Naysaburi & Sunni Common Ground",
+            "body": "Al-Hakim al-Naysaburi’s scholarship treated the two books as major standards of reliable transmission. Sunni jurists and theologians from competing schools increasingly shared their authority even as they disagreed about doctrine and law. Canonization occurred through cumulative scholarly recognition rather than a single decree or event."
           },
           {
-            phase: 'Stage 4 · 5th/11th Century Onward',
-            title: 'Canonical Culture, Takhrij & the Principle of Charity',
-            body: 'Once canonized, the Sahihayn operated under what Brown terms the "Principle of Charity": scholars like al-Khatib al-Baghdadi and later Ibn Hajar al-‘Asqalani assumed the canon’s soundness by default, reinterpreting earlier criticisms (such as al-Daraqutni’s objections regarding tadlis or weak transmitters) so that the books’ prestige remained intact. Meanwhile, takhrij made citing "agreed upon by al-Bukhari and Muslim" the gold standard of proof.',
-            source: 'Jonathan A. C. Brown, Ch. VI ("Measure of Authenticity") & Ch. VII ("The Principle of Charity and the Creation of Canonical Culture").'
+            "phase": "Stage 4 · 5th/11th Century Onward",
+            "title": "Commentary, Criticism and Canonical Culture",
+            "body": "Takhrij identified the sources and transmission routes of reports cited in legal and theological works. Scholars offered explanations of disagreements and scrutinized critiques such as those of al-Daraqutni. Canonical inclusion normally carried a strong presumption of reliability; stronger authority also encouraged extensive interpretive and critical engagement."
           },
           {
-            phase: 'Stage 5 · Premodern Rituals to Modern Iconoclasm (al-Albani)',
-            title: 'Synecdochic Ritual Power & Modern Salafi Critique',
-            body: 'Beyond scholarship, the Sahihayn functioned as a synecdoche for the Prophet’s living presence—recited in public ceremonies to ward off plagues, droughts, and military threats (the "Muhammadan Blessing"). Yet an iconoclastic streak never vanished: in the twentieth century, Salafi scholar Muhammad Nasir al-Din al-Albani (d. 1999) broke canonical etiquette by directly grading select reports in Sahih al-Bukhari and Sahih Muslim as weak (da‘if), sparking fierce pushback from traditionalist defenders.',
-            source: 'Jonathan A. C. Brown, Ch. VIII ("Iconoclast Extraordinaire: al-Albani") & Ch. IX ("Canon and Synecdoche in Narrative and Ritual").'
+            "phase": "Stage 5 · Premodern Rituals to Modern Iconoclasm (al-Albani)",
+            "title": "Ritual Uses and Modern Reassessment",
+            "body": "Recitation of collections could express devotional attachment to the Prophet, including in gatherings during periods of social crisis. Modern reformers, notably al-Albani, reconsidered the grading of some canonical reports, illustrating enduring tensions between individual criticism and accumulated scholarly convention."
           }
         ],
-        historiography: 'In Chapter X, Jonathan Brown tests and refutes two reductive explanations: the Sahihayn canon was neither a top-down project of the Seljuk state nor merely a polemical reaction against Shi‘ism. It emerged organically from the internal epistemological needs of Sunni scholarly networks seeking a common measure of prophetic authority.',
-        sources: [
-          'Jonathan A. C. Brown, The Canonization of al-Bukhari and Muslim: The Formation and Function of the Sunni Hadith Canon (Brill, 2007)'
+        "historiography": "Canonization is best understood as a historical process involving authors, transmitters, scholars, institutions and communities. The recognition of textual authority is compatible with interpretive disagreement and cannot by itself determine the evidentiary force assigned to a report in every legal or theological context.",
+        "sources": [
+          "Jonathan A. C. Brown, The Canonization of al-Bukhari and Muslim: The Formation and Function of the Sunni Hadith Canon (Brill, 2007)",
+          "Daniel W. Brown (ed.), The Wiley Blackwell Concise Companion to the Hadith (2020).",
+          "Jonathan A. C. Brown, Hadith: Muhammad’s Legacy in the Medieval and Modern World (2nd ed., 2017).",
+          "Ibn Hajar al-‘Asqalani, Fath al-Bari (commentary on Sahih al-Bukhari).",
+          "Al-Nawawi, al-Minhaj fi Sharh Sahih Muslim (commentary on Sahih Muslim)."
         ],
-        crosslinks: [
-          { id: 'qur-isnad-matn', label: 'Isnad vs. Matn Criticism' },
-          { id: 'law-salafi-madhhab', label: 'Salafi Anti-Madhhabism & al-Albani' },
-          { id: 'theo-2a-athari-taymiyyan', label: 'Athari vs. Taymiyyan Epistemology' }
+        "crosslinks": [
+          {
+            "id": "qur-isnad-matn",
+            "label": "Isnad vs. Matn Criticism"
+          },
+          {
+            "id": "law-salafi-madhhab",
+            "label": "Salafi Anti-Madhhabism & al-Albani"
+          },
+          {
+            "id": "theo-2a-athari-taymiyyan",
+            "label": "Athari vs. Taymiyyan Epistemology"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Compilation: why two Sahih collections?",
+            "paragraphs": [
+              "Al-Bukhari traveled extensively to seek reports and organized his collection under chapter headings that frequently implied legal or theological arguments. Muslim arranged reports so readers could compare alternative transmission routes and wording. Their works overlap substantially, yet each contains material absent from the other. Differences in criteria of acceptance are discussed by later critics, whose accounts should not be reduced to a single formula.",
+              "Compiling a selective book raised questions among contemporaries about what exclusion signified. Did omission imply weakness? Could a book replace the living judgments of transmitters? Al-Bukhari also faced controversy about the recitation of the Qur’an and the status of human acts of utterance in Nishapur. The initial reception of both books was uneven."
+            ]
+          },
+          {
+            "title": "Circulation and the construction of authority",
+            "paragraphs": [
+              "Later generations copied, taught, excerpted and re-narrated the collections. Mustakhraj works presented versions via other chains; mustadrak works gathered material regarded as meeting criteria associated with the two compilers but absent from their books. Al-Hakim al-Naysaburi’s Mustadrak is a famous example. Such works elevated the collections as standards while showing that questions of authenticity did not end with them.",
+              "In the tenth and eleventh centuries, scholars from differing schools increasingly cited the books together. Shafi‘i scholarly networks were particularly significant in early reception, followed by broader recognition across Sunni intellectual communities. The phrase muttafaqun ‘alayh, generally indicating joint inclusion, acquired considerable evidential force. A canon helped organize disagreement: parties could refer to a shared set of texts even while interpreting them differently."
+            ]
+          },
+          {
+            "title": "The broader Sunni hadith corpus",
+            "paragraphs": [
+              "The commonly recognized Six Books include the two Sahihs and the compilations of Abu Dawud, al-Tirmidhi, al-Nasa’i and Ibn Majah. Lists varied historically; Malik’s Muwatta’ or al-Darimi’s collection were sometimes favored in alternative groupings. A vast body of reports continued to circulate in other collections, including Ahmad ibn Hanbal’s Musnad, early musannaf works and regional compilations.",
+              "The Sahihayn are normally ranked highest in Sunni hadith scholarship, yet canonical inclusion differs from unanimous agreement on every interpretation, wording or chain. Sunni critics such as al-Daraqutni examined selected reports. Later scholars defended, qualified or disputed criticisms through detailed commentary. Canonical prestige provided a strong presumption of reliability without erasing the possibility of learned debate."
+            ]
+          },
+          {
+            "title": "Commentary, ritual and modern reconsideration",
+            "paragraphs": [
+              "Commentators made canonical collections usable through linguistic analysis, legal interpretation, biographical assessment and reconciliation of divergent reports. Al-Nawawi’s commentary on Muslim and Ibn Hajar al-‘Asqalani’s Fath al-Bari became influential intellectual institutions in their own right. Public readings and devotional uses of the Sahih collections also connected scholarly authority with ordinary religious life.",
+              "Modern printing, schools, translations, digital search and online fatwa platforms have transformed access to the collections. Muhammad Nasir al-Din al-Albani’s assessments of individual reports challenged some established conventions of canonical deference. Modernist and feminist critiques have raised further questions about historical context, ethics and the distinction between authenticity and normative applicability. These disagreements continue to unfold within and across varied Sunni communities."
+            ]
+          }
         ]
       },
-      'traditions-modernity': {
-        title: 'Hadith Across Traditions, Shi‘ism & Modern Reappraisals',
-        subtitle: 'How Hadith shaped law, exegesis, Sufism, and Shi‘i jurisprudence—and how modern thinkers re-evaluate its authority.',
-        takeaway: 'Hadith never belonged exclusively to Sunni jurists. Daniel W. Brown’s Companion traces how commentaries, Sufis, theologians, and Twelver Shi‘i scholars built distinct Hadith cultures—and how colonial modernity catalyzed major reappraisals around scripturalism, reform, and gender.',
-        intro: [
-          'Parts III–V of The Wiley Blackwell Concise Companion to the Hadith expand the lens beyond early origins to show how Hadith actually lived inside Islamic civilization. Massive commentary traditions (shuruh—such as Ibn Hajar’s Fath al-Bari and al-Nawawi’s commentary on Muslim) did the real work of negotiating between canonical text, legal school loyalties, and changing social contexts.',
-          'Equally vital are the distinct Hadith worlds of Sufism and Twelver Shi‘ism—where Imami scholars compiled the Four Books transmitting reports through the infallible Imams—and the intense modern debates in South Asia, Turkey, Egypt, and global Muslim feminism over how to distinguish enduring prophetic ethics (Sunna) from historically contingent solitary reports.'
+      "traditions-modernity": {
+        "title": "Hadith Across Traditions, Shi‘ism & Modern Reappraisals",
+        "subtitle": "How different Muslim communities have transmitted, interpreted and debated hadith in law, theology, devotion and public life.",
+        "takeaway": "Hadith authority is relational: it depends on which figures are recognized as authoritative, how reports are evaluated, who may interpret them, and what questions are being asked. Sunni, Twelver, Ismaili, Zaydi and Ibadi traditions preserve different textual inheritances and scholarly procedures.",
+        "intro": [
+          "Hadith forms part of a broader intellectual and devotional world. Jurists use reports to infer norms; exegetes draw on them to interpret revelation; theologians examine reports concerning divine attributes, prophecy and eschatology; mystics appeal to prophetic models of inward virtue. A single report can therefore carry different meanings depending on its role within an argument or practice.",
+          "Theological differences over authority created distinct hadith traditions. Within Imami Shi‘ism the Imams are divinely designated guides and authoritative interpreters of the Prophet’s teaching; their statements and practices are integral to religious knowledge. Other Shi‘i and Ibadi communities developed distinctive textual and legal repertoires. Modern print, institutional reform, colonial governance and public debates have made these disagreements newly visible."
         ],
-        traditions_heading: 'Hadith Across Five Classical & Sectarian Disciplines',
-        traditions: [
+        "traditions_heading": "Hadith across Islamic intellectual and religious traditions",
+        "traditions": [
           {
-            id: 'hadith-law',
-            name: 'Law (Fiqh) & Legal Theory',
-            badge: 'Usul al-Fiqh',
-            body: 'Early jurists balanced local living practice (‘amal) and reasoned opinion (ra’y) against solitary reports (khabar al-wahid). Following al-Shafi‘i’s theoretical revolution, all Sunni legal schools formally anchored jurisprudence in authenticated Hadith while preserving sophisticated hermeneutical tools (abrogation, specification, juristic preference) to prevent rigid literalism.',
-            source: 'Concise Companion, Ch. 10 ("Law") & Ch. 8 ("Commentaries").'
+            "id": "hadith-law",
+            "name": "Law (Fiqh) & Legal Theory",
+            "badge": "Usul al-Fiqh",
+            "body": "Each legal school developed principles for evaluating and applying reports, weighing them alongside Qur’anic interpretation, legal reasoning and different kinds of consensus or practice. Early debates over Medinan ‘amal, analogy and individual reports shaped later jurisprudence. Authenticity does not alone settle whether a report is general or specific, command or recommendation, or superseded or contextual."
           },
           {
-            id: 'hadith-tafsir-kalam',
-            name: 'Exegesis (Tafsir) & Theology (Kalam)',
-            badge: 'Scripture & Creed',
-            body: 'In tafsir, Hadith provided occasions of revelation (asbab al-nuzul) and narrative context, though exegetes debated how far transmitted reports should constrain linguistic and rational interpretation. In kalam, Ash‘ari and Maturidi theologians typically refused to let solitary (ahad) reports override rational necessity in core creed, unlike Athari traditionalists.',
-            source: 'Concise Companion, Ch. 11 ("Exegesis") & Ch. 12 ("Theology").'
+            "id": "hadith-tafsir-kalam",
+            "name": "Exegesis (Tafsir) & Theology (Kalam)",
+            "badge": "Scripture & Creed",
+            "body": "Exegetes use reports on revelation, language and prophetic conduct while evaluating their relevance and reliability. Theologians disagree about the degree of certainty required for doctrinal claims, particularly concerning ahad reports and divine attributes. Ash‘ari, Maturidi, Athari, Mu‘tazili and Shi‘i traditions articulate distinct approaches to the relationship between reason, revelation and transmitted testimony."
           },
           {
-            id: 'hadith-sufism',
-            name: 'Sufism & Spiritual Lineage',
-            badge: 'Tasawwuf',
-            body: 'Far from being anti-Hadith, early and classical Sufis (from Khurasan to al-Ghazali) relied heavily on prophetic reports and modeled their spiritual initiatic chains (silsila) directly on the Hadith isnad. Later debates—from Ibn Taymiyya’s strict filtering of popular Sufi reports to modern Salafi critiques—centered on whether weak reports could be used for spiritual virtues (fada’il al-a‘mal).',
-            source: 'Concise Companion, Ch. 13 ("Sufism").'
+            "id": "hadith-sufism",
+            "name": "Sufism & Spiritual Lineage",
+            "badge": "Tasawwuf",
+            "body": "Sufi teachers drew on prophetic reports concerning intention, remembrance, sincerity and discipline. Spiritual lineages and hadith chains both preserved relationships of authorized instruction, though their purposes differ. Disagreements over weak reports, visionary experience, sainthood and the relation of spiritual insight to law have recurrently shaped Muslim devotional practice."
           },
           {
-            id: 'hadith-shiism',
-            name: 'Twelver Shi‘ism & the Four Books',
-            badge: 'Imami Tradition',
-            body: 'Twelver Shi‘ism defines Hadith more broadly to include the authoritative statements and practices of the Twelve Imams alongside the Prophet. Rather than the Sunni Six Books, Imami scholarship anchored itself in the Four Books—al-Kulayni’s al-Kafi, Ibn Babawayh’s Man la yahduruhu al-faqih, and al-Tusi’s Tahdhib al-ahkam and al-Istibsar—subjecting them to later Usuli rijal scrutiny rather than treating any collection as wholly sahih.',
-            source: 'Concise Companion, Ch. 14 ("Shi‘ism").'
+            "id": "hadith-shiism",
+            "name": "Twelver Shi‘ism & the Four Books",
+            "badge": "Imami Tradition",
+            "body": "In Twelver Shi‘ism, transmitted teachings of the Prophet and divinely designated Imams constitute sources of guidance. The Four Books gathered material into different arrangements over the tenth and eleventh centuries. Later scholars debated the assessment of individual reports and the relationship between transmitted texts and legal reasoning; the Akhbari–Usuli controversy illustrates the range of Imami approaches."
+          },
+          {
+            "id": "hadith-other-traditions",
+            "name": "Zaydi, Ismaili & Ibadi Traditions",
+            "badge": "Plural Canons",
+            "body": "Each tradition developed distinctive institutions of transmission and authoritative interpretation. Zaydi scholars drew on transmitted teachings of the Ahl al-Bayt along with other materials; Ismaili jurisprudence emphasized the authority of the Imam; Ibadi compilations and legal traditions developed through their own communities and lineages."
           }
         ],
-        modern_heading: 'Three Modern Arenas of Hadith Reform & Reappraisal',
-        modern_arenas: [
+        "modern_heading": "Modern reappraisals of transmission and authority",
+        "modern_arenas": [
           {
-            title: 'South Asian & Arab Revivalism (Ch. 15)',
-            badge: 'Institutional Renewal',
-            body: 'South Asia became the global epicenter of modern Hadith pedagogy through the madrasa dawr al-hadith curriculum (Deoband), the anti-madhhab Ahl-i Hadith movement, and the Tablighi Jama‘at’s "living Hadith" pietism—paralleling Arab critical editions, verification encyclopedias, and revived audition/licensing (sama‘ and ijaza) networks.'
+            "title": "Revival and new teaching institutions",
+            "badge": "Religious Renewal",
+            "body": "Deobandi madrasas made intensive hadith study a defining part of advanced training. South Asian Ahl-i Hadith scholars advocated more direct reliance on scriptural sources, while Barelvi scholars defended established devotional and legal practices. Tablighi Jama‘at used selected reports in everyday moral instruction. Arab publication, critical editions and new universities widened access to collections."
           },
           {
-            title: 'Scripturalism & Historical Contextualization (Ch. 16)',
-            badge: 'Epistemic Reappraisal',
-            body: 'From Sayyid Ahmad Khan, Ghulam Ahmad Parwez, and Abul A‘la Mawdudi in South Asia to Fazlur Rahman’s "living Sunna" and modern Turkish Hadith reform (Ankara School), reformers challenged the uncritical equation of solitary reports with binding eternal law—with radical Qur’an-only scripturalists rejecting Hadith authority altogether.'
+            "title": "Scripturalism and contextualization",
+            "badge": "Epistemic Reappraisal",
+            "body": "Sayyid Ahmad Khan, Fazlur Rahman and other reformers developed differing approaches to history, ethics and Sunna. Qur’an-centric movements such as that of Ghulam Ahmad Parwez rejected binding authority for conventional hadith corpora, whereas Abul A‘la Mawdudi defended the necessity of Sunna while engaging modern forms of interpretation and law."
           },
           {
-            title: 'Gender, Ethics & Non-Patriarchal Hermeneutics (Ch. 17)',
-            badge: 'Contemporary Ethics',
-            body: 'Contemporary scholars deploy both classical tools—distinguishing Sunna from Hadith, contextualizing via ‘ilm asbab al-wurud, and filtering through maqasid al-shari‘a—and contemporary rationalist ethics to re-examine patriarchal Hadith reports and recover women’s historical authority as major Hadith transmitters.'
+            "title": "Gender, ethics and interpretation",
+            "badge": "Contemporary Ethics",
+            "body": "Modern Muslim scholars and activists have debated reports about women's social and religious roles by examining chains, wording, historical circumstances, Qur’anic commitments and overarching purposes of law. Their approaches range from traditional commentary to feminist hermeneutics and new legal arguments."
+          },
+          {
+            "title": "Digital transmission and authority",
+            "badge": "Knowledge Infrastructure",
+            "body": "Online databases, editions, translations and searchable indexes make vast corpora accessible beyond traditional study circles. Searchability can obscure chains, context and scholarly disagreement, while also enabling new comparative analysis. The authority of scholars, editors, publishers and digital platforms has become an important part of hadith's contemporary reception."
           }
         ],
-        historiography: 'Chapter 8 ("Commentaries") reminds readers that a Hadith text rarely acts alone: premodern Muslims encountered al-Bukhari and Muslim through multi-volume commentaries that resolved contradictions, reconciled reports with madhhab law, and adapted prophetic sayings to new patronage and intellectual environments.',
-        sources: [
-          'Daniel W. Brown (ed.), The Wiley Blackwell Concise Companion to the Hadith (2020), Parts III–V (Chs. 8–17)'
+        "historiography": "The history of hadith is also a history of interpretation. Collections acquire their practical meaning through commentary, teaching, legal reasoning, communities of memory and debates over authority. Modern access to digitized texts does not remove these interpretive mediations; it changes who can participate in them.",
+        "sources": [
+          "Daniel W. Brown (ed.), The Wiley Blackwell Concise Companion to the Hadith (2020), Parts III–V (Chs. 8–17)",
+          "Robert Gleave, Scripturalist Islam: The History and Doctrines of the Akhbari Shi‘i School (2007).",
+          "Hossein Modarressi, Tradition and Survival: A Bibliographical Survey of Early Shi‘ite Literature (2003).",
+          "Asma Sayeed, Women and the Transmission of Religious Knowledge in Islam (2013).",
+          "Jonathan A. C. Brown, Hadith (2nd ed., 2017).",
+          "Fazlur Rahman, Islamic Methodology in History (1965).",
+          "Encyclopaedia Iranica, “Hadith ii. In Shi‘ism.”"
         ],
-        crosslinks: [
-          { id: 'reg-deobandi-barelvi', label: 'Deobandi vs. Barelvi vs. Ahl-i Hadith' },
-          { id: 'qur-quran-only', label: 'Qur’an-Only Scripturalism vs. Sunna' },
-          { id: 'mod-feminism-gender', label: 'Islamic Feminism & Gender Hermeneutics' },
-          { id: 'mod-ghamidi', label: 'Ghamidi & Critical Traditionalism' }
+        "crosslinks": [
+          {
+            "id": "reg-deobandi-barelvi",
+            "label": "Deobandi vs. Barelvi vs. Ahl-i Hadith"
+          },
+          {
+            "id": "qur-quran-only",
+            "label": "Qur’an-Only Scripturalism vs. Sunna"
+          },
+          {
+            "id": "mod-feminism-gender",
+            "label": "Islamic Feminism & Gender Hermeneutics"
+          },
+          {
+            "id": "mod-ghamidi",
+            "label": "Ghamidi & Critical Traditionalism"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Imami hadith and the authority of the Imams",
+            "paragraphs": [
+              "Reports associated with the Imams, especially Muhammad al-Baqir and Ja‘far al-Sadiq, circulated among students and teaching circles in Medina, Kufa, Qum and elsewhere. For Twelver Shi‘i believers, authority derives from the Imamate and the continuity of prophetic guidance through the Ahl al-Bayt. The collecting and classification of reports by scholars is a historical process distinct from the religious origin of the Imams’ authority.",
+              "The Four Books comprise al-Kulayni’s al-Kafi (completed around the end of the Minor Occultation), al-Saduq’s Man la yahduruhu al-faqih, and al-Tusi’s Tahdhib al-ahkam and al-Istibsar. Their structures respond to different needs: theology and practice, accessible guidance, jurisprudential reconciliation and conflicting reports. The Occultation gave particular weight to questions about how jurists could ascertain authoritative guidance in the absence of direct access to the Imam."
+            ]
+          },
+          {
+            "title": "Shi‘i debates about transmission and legal authority",
+            "paragraphs": [
+              "Imami rijal works evaluated narrators in relation to networks of transmission and reliability. Later systems classified reports, commonly distinguishing sahih, hasan, muwaththaq and da‘if. The presence of a report in a foundational collection was not always treated as sufficient for legal reliance. Scholars such as al-‘Allama al-Hilli helped develop formal approaches to transmission evaluation and jurisprudence.",
+              "Akhbari and Usuli scholars disagreed about the authority of transmitted reports, the scope of independent legal reasoning, and the methods required for practice. Among later Akhbaris the Four Books could hold exceptionally wide evidential authority, though Akhbari thinkers did not all take identical positions. Usuli approaches developed a larger role for jurisprudential principles and assessments of evidence; the eventual dominance of Usulism in major Twelver centers did not eliminate diversity."
+            ]
+          },
+          {
+            "title": "Zaydi, Ismaili and Ibadi repertoires",
+            "paragraphs": [
+              "Zaydi jurisprudence emphasizes the Qur’an, the Prophet’s Sunna and the learning of the Ahl al-Bayt, with transmitted materials associated with Zayd ibn Ali, Ahmad ibn ‘Isa and other authorities. Zaydi legal and theological traditions also engaged Sunni hadith collections and rational theological methods. Their approaches cannot be collapsed into the Twelver model.",
+              "Ismaili approaches center the interpretive authority of the Imam and developed rich jurisprudential and esoteric traditions; al-Qadi al-Nu‘man’s Da‘a’im al-Islam was particularly significant under the Fatimids. Ibadi communities, especially in Oman and North Africa, cultivated a distinctive body of jurisprudence and transmitted reports, including the compilation attributed to al-Rabi‘ ibn Habib. Each tradition has its own contested history of textual transmission and interpretation."
+            ]
+          },
+          {
+            "title": "Women, scholarship and the reception of reports",
+            "paragraphs": [
+              "Women contributed to hadith transmission from the early Islamic community onward. ‘A’isha is a major Sunni authority whose reports and criticisms inform debates about ritual, family life and legal practice; Shi‘i traditions give particular attention to Fatima and women of the Ahl al-Bayt. Over subsequent centuries women taught and transmitted hadith in study circles and through licenses, with their opportunities varying by region, status and historical period.",
+              "Modern debates over women’s authority investigate both transmission and interpretation. Scholars reconsider how reports have been authenticated, understood and applied, especially where they appear to conflict with Qur’anic ethics or broader principles of justice. Approaches range from contextualization and critical re-reading to more substantial challenges to inherited normative frameworks."
+            ]
+          }
         ]
       }
     }
   },
 
   modernity: {
-    subtabs: [
-      { id: 'transmutation', label: 'Western Transmutation & Modernisms' },
-      { id: 'salafism-history', label: 'Historical Arc of Salafism' },
-      { id: 'salafism-typology', label: 'Theology, Typology & Post-Salafism' }
+    "subtabs": [
+      {
+        "id": "transmutation",
+        "label": "Western Transmutation & Modernisms"
+      },
+      {
+        "id": "salafism-history",
+        "label": "Historical Arc of Salafism"
+      },
+      {
+        "id": "salafism-typology",
+        "label": "Theology, Typology & Post-Salafism"
+      }
     ],
-    modules: {
-      'transmutation': {
-        title: 'The Great Western Transmutation & Modern Islamic Reform',
-        subtitle: 'How European technical-industrial hegemony disrupted the Islamicate world and generated three competing modern responses.',
-        takeaway: 'Hodgson insists that Europe’s sudden dominance after 1789 was not the triumph of timeless "Western values" over "Islamic stagnation," but a structural technical-economic rupture—the Great Western Transmutation—that forced Muslim societies to rebuild politics, law, and identity under colonial pressure.',
-        intro: [
-          'In Volume 3, Book Six ("The Islamic Heritage in the Modern World"), Marshall G. S. Hodgson frames the nineteenth and twentieth centuries around the "Great Western Transmutation"—the unprecedented acceleration of industrial capitalism, scientific specialization, and bureaucratic nation-state power in Western Europe. Almost overnight, societies that had stood at the center of Afro-Eurasian civilization found themselves militarily outmatched and economically subordinated.',
-          'Tamim Ansary’s Chapters 11–17 ("Meanwhile in Europe," "West Comes East," and "The Reform Movements") translate this structural crisis into human terms: Muslim intellectuals had to diagnose why power had shifted and decide whether renewal required purging later accretions, adopting European institutions, or fusing Islamic principles with modern constitutionalism.'
+    "modules": {
+      "transmutation": {
+        "title": "Modernity, Imperialism and Islamic Reform",
+        "subtitle": "Changing global power, new institutions and diverse Muslim responses from the eighteenth century onward.",
+        "takeaway": "Modern Muslim reform movements grew from intertwined processes of internal religious renewal, colonial conquest, industrialization, new media, state-building and mass politics. They generated multiple visions of Islamic knowledge, moral community and political legitimacy that continue to coexist and compete.",
+        "intro": [
+          "The period from the eighteenth through the twentieth century transformed the organization of economic, political and intellectual life across the world. European industrialization, expansion of naval and financial power, military competition and colonialism produced profound inequalities between societies. These changes had different rhythms across the Ottoman lands, Safavid successor states, South Asia, Africa, Central Asia and Southeast Asia. They cannot be explained by a uniform Muslim failure to innovate or a single European breakthrough.",
+          "Muslim communities experienced these transformations through concrete institutions: colonial courts, new schools, bureaucracies, censuses, printed books and newspapers, Christian missionary activity, military occupation and newly defined national boundaries. Religious reform had earlier roots in traditions of tajdid (renewal) and islah (rectification). Modern conditions changed how reform was organized, who could claim authority and what religious language could accomplish in political life."
         ],
-        currents_heading: 'Three Foundational Modern Reform Currents (Ansary Ch. 13 & Hodgson Vol. 3 Book 6)',
-        currents: [
+        "currents_heading": "Competing and overlapping projects of reform",
+        "currents": [
           {
-            id: 'purist-revival',
-            name: 'Purist Revivalism (Wahhabism & Early Salafi Currents)',
-            figure: 'Muhammad b. ‘Abd al-Wahhab (1703–1792)',
-            diagnosis: 'Attributed Muslim weakness to internal religious corruption—specifically saint veneration, shrine rituals, Sufi metaphysics, and blind legal imitation (taqlid)—rather than European military technology.',
-            prescription: 'Return strictly to pristine monotheism (tawhid) and the earliest generations (al-salaf al-salih), enforcing theological boundaries decisively and allying with political power (the House of Sa‘ud) to purify society.',
-            source: 'Ansary, Ch. 13 ("Wahhabism"); Hodgson, Vol. 3, Book Five Ch. IV & Book Six.'
+            "id": "purist-revival",
+            "name": "Scriptural Revivalism",
+            "figure": "Muhammad ibn ‘Abd al-Wahhab; Ahl-i Hadith reformers",
+            "diagnosis": "Religious decline resulted from practices regarded as unauthorized innovation, misdirected veneration or uncritical imitation. Different movements emphasized distinct aspects of creed, law and ritual.",
+            "prescription": "Renew the understanding of tawhid and Sunna through scriptural study and reform of practice. In Najd the movement was linked to dynastic sovereignty; South Asian Ahl-i Hadith scholars developed a distinct institutional history centered on hadith and legal methodology."
           },
           {
-            id: 'secular-modernism',
-            name: 'Secular & Educational Modernism (Aligarh & Turkish Westernization)',
-            figure: 'Sayyid Ahmad Khan (1817–1898), Mustafa Kemal Atatürk',
-            diagnosis: 'Viewed medieval scholastic curricula and anti-scientific fatalism as the primary barriers keeping Muslims from matching European industrial, legal, and institutional strength.',
-            prescription: 'Build modern scientific universities (Aligarh), reinterpret scripture in harmony with natural law, or—in Republican Turkey—separate religion from state sovereignty to construct a modern nation-state.',
-            source: 'Ansary, Ch. 13 ("The Aligarh Movement") & Ch. 15; Hodgson, Vol. 3, Book Six, Chs. III & VI.'
+            "id": "secular-modernism",
+            "name": "Educational Modernism",
+            "figure": "Sayyid Ahmad Khan; Muhammad Iqbal",
+            "diagnosis": "Military defeat and colonial subordination exposed disparities in educational, political and economic institutions. Reformers also questioned inherited interpretations of science, history and the scope of scholarly authority.",
+            "prescription": "Develop modern educational institutions and pursue new encounters between Islamic revelation, philosophy and contemporary knowledge. Iqbal’s philosophical reconstruction placed particular emphasis on moral agency, creativity and religious experience."
           },
           {
-            id: 'islamist-modernism',
-            name: 'Islamist Modernism & Pan-Islamic Constitutionalism',
-            figure: 'Jamal al-Din al-Afghani (1838–1897), Muhammad ‘Abduh (1849–1905), Rashid Rida',
-            diagnosis: 'Rejected both uncritical Westernization (seen as cultural surrender) and rigid traditionalism (seen as stagnant), arguing that authentic Islam was inherently rational, anti-imperialist, and compatible with modern science.',
-            prescription: 'Revive independent reasoning (ijtihad), unite the global ummah against European imperialism, and build constitutional governance grounded in Islamic ethics—a stream that later diverged into liberal reformism and organized political Islamism (Muslim Brotherhood).',
-            source: 'Ansary, Ch. 13 ("Islamist Modernism"); Hodgson, Vol. 3, Book Six, Ch. IV ("Egypt and East Arab Lands").'
+            "id": "islamist-modernism",
+            "name": "Modernist & Pan-Islamic Reform",
+            "figure": "Jamal al-Din al-Afghani; Muhammad ‘Abduh; Rashid Rida",
+            "diagnosis": "Imperial domination, political fragmentation and forms of intellectual dependency threatened Muslim autonomy. These thinkers differed on the causes and remedies, including the role of theology, law and political unity.",
+            "prescription": "Combine education, revived legal reasoning and engagement with modern knowledge with projects of solidarity and political reform. Their legacies diverged, including through Rida’s later increasing sympathy for Salafi and caliphal projects."
+          },
+          {
+            "id": "traditionalist-renewal",
+            "name": "Madrasa & Devotional Renewal",
+            "figure": "Deoband; Barelvi scholars; Sufi networks",
+            "diagnosis": "Colonial disruption and changing patterns of education threatened scholarly continuity, communal practice and religious formation.",
+            "prescription": "Create durable educational and devotional institutions, publish scholarly works and organize lay religious communities. Traditionalist reformers debated the proper relation between law, saintly mediation, ritual and the institutions of modern society."
+          },
+          {
+            "id": "political-islamism",
+            "name": "Organized Islamism",
+            "figure": "Hasan al-Banna; Abul A‘la Mawdudi",
+            "diagnosis": "Colonial institutions and postcolonial governments fragmented religious authority and subordinated Islamic norms within public life.",
+            "prescription": "Build organized associations with programs of education, social welfare and political engagement. Theories of sovereignty, state law, democracy and strategies of participation varied substantially across movements and regions."
+          },
+          {
+            "id": "secular-nationalism",
+            "name": "State Modernization & Secular Nationalism",
+            "figure": "Mustafa Kemal Atatürk; regional nationalist movements",
+            "diagnosis": "Imperial vulnerability and political fragmentation required new institutions, centralized sovereignty, economic development and national identity.",
+            "prescription": "Reorganize civil law, education and administration around national states. In Turkey, the secular republic also created institutions to administer religious affairs; secularism has often involved state regulation of religion rather than a simple separation."
+          },
+          {
+            "id": "shia-reform",
+            "name": "Shi‘i Juristic & Intellectual Reform",
+            "figure": "Muhammad Husayn Na’ini; Muhammad Baqir al-Sadr; Ali Shariati",
+            "diagnosis": "Imperial domination, despotism, inequality and the modern state's claims to sovereignty reopened questions of juristic authority, justice and the role of the community during the Occultation.",
+            "prescription": "Developed competing theories of constitutionalism, economic justice, religious governance and revolutionary mobilization. Na’ini defended constrained constitutional government, while later thinkers articulated distinct conceptions of Islamic economics, revolutionary ethics and juristic leadership."
           }
         ],
-        regional_heading: 'Four Regional Trajectories Under European Hegemony (Hodgson Vol. 3, Book 6)',
-        regions: [
-          { name: 'Turkey: From Tanzimat to Secular Republic', body: 'Military-bureaucratic elites pursued defensive modernization (Tanzimat, Young Ottomans, Constitutionalism) before the collapse of the Ottoman Empire produced Kemalist Westernization and the 1924 abolition of the Caliphate.' },
-          { name: 'Egypt & East Arab Lands: Heritage Revival & Nationalism', body: 'Napoleon’s 1798 invasion catalyzed Muhammad ‘Ali’s state-building, ‘Abduh’s Azhari reformism, competing Arab nationalist (qawmiyya) and Islamist projects, and postcolonial authoritarianism.' },
-          { name: 'Iran: Constitutionalism & Revolutionary Dreams', body: 'Sandwiched between British and Russian imperial concessions, Shi‘i ‘ulama and secular constitutionalists allied in the 1906 Constitutional Revolution—a tension that later re-emerged in the 1979 Islamic Revolution.' },
-          { name: 'Muslim India: Communalism & Universalism', body: 'Following 1857, South Asian Muslims split across Deobandi traditionalism, Aligarh modernism, Iqbal’s philosophical reconstruction, and the bitter debate between composite Indian nationalism and the Two-Nation Theory (Pakistan).' }
+        "regional_heading": "Regional trajectories of reform and modernity",
+        "regions": [
+          {
+            "name": "Ottoman lands and Turkey",
+            "body": "Tanzimat reforms (1839–76), constitutional experiments, Young Ottoman and Young Turk politics transformed imperial administration. The republic established in 1923 abolished the caliphate in 1924, restructured law and education and created state institutions overseeing religion. Later electoral, nationalist and Islamic movements contested Turkish secularism."
+          },
+          {
+            "name": "Egypt and the Arab Mashriq",
+            "body": "Muhammad ‘Ali’s military and educational reforms, European debt intervention and British occupation opened competing projects of state-building and resistance. Al-Azhar reform, Arab nationalism, the Muslim Brotherhood and debates over socialism and Islam unfolded through different political regimes. Iraq and Lebanon developed distinctive Sunni and Shi‘i mobilizations."
+          },
+          {
+            "name": "Iran and Shi‘i scholarly networks",
+            "body": "The Tobacco Protest (1891–92) and Constitutional Revolution brought clerics, merchants and other groups into struggles over authority. Pahlavi centralization and secular reforms followed; the 1979 Revolution later institutionalized a form of guardianship of the jurist amid competing visions of Islam and political representation. Najaf, Qum and other scholarly centers remained sites of disagreement."
+          },
+          {
+            "name": "South Asia",
+            "body": "The loss of Mughal sovereignty, 1857 uprising and British consolidation stimulated Aligarh, Deoband, Nadwat al-‘Ulama, Barelvi and Ahl-i Hadith networks. Debates over composite nationalism, separate Muslim political representation, Islamic modernism and the creation of Pakistan produced sharply different pathways in India, Pakistan and Bangladesh."
+          },
+          {
+            "name": "Maghreb and French colonialism",
+            "body": "Conquest and settler rule in Algeria disrupted landholding, law and religious endowments. Abd al-Qadir’s resistance, later reformist scholarly associations and nationalist mobilization connected religious education with anti-colonial struggle. Morocco and Tunisia experienced their own protectorate arrangements and reform projects."
+          },
+          {
+            "name": "West Africa and the Sahel",
+            "body": "The Sokoto Caliphate and other reformist states developed through regional debates over authority, education and social justice. European colonial rule reorganized political sovereignty while scholarly networks and Sufi orders, including the Tijaniyya and Muridiyya, expanded community institutions. Modern Salafi and other reform movements later emerged alongside them."
+          },
+          {
+            "name": "Southeast Asia",
+            "body": "Muslim scholarly networks linked the Malay-Indonesian world to the Hijaz; colonial education, print and reform generated organizations such as Muhammadiyah (1912) and Nahdlatul Ulama (1926). Their approaches to modern schooling, textual interpretation, jurisprudence and devotional practice differed. Postcolonial states negotiated Islam within plural national societies."
+          },
+          {
+            "name": "Central Asia and the Caucasus",
+            "body": "Russian expansion and Soviet rule transformed Islamic education and public religious institutions. Jadid reformers advocated new-method schools, print and social reform. Soviet repression and state-managed religious structures gave way to varied post-Soviet projects of religious revival, national identity and regulation."
+          },
+          {
+            "name": "Muslim minorities and diasporas",
+            "body": "Migration across Europe, the Americas, East Asia and other regions created new questions about citizenship, religious education, minority jurisprudence and political participation. Mosques, community organizations and Islamic finance institutions mediate religious life within diverse legal and social systems."
+          }
         ],
-        historiography: 'Hodgson’s Epilogue ("The Islamic Heritage and the Modern Conscience") argues that Muslims today face the same existential dilemma as every modern civilization: how to retain moral conscience and transcendent meaning inside a globalized technical-industrial order.',
-        sources: [
-          'Marshall G. S. Hodgson, The Venture of Islam, Vol. 3 (Book Six: "The Islamic Heritage in the Modern World")',
-          'Tamim Ansary, Destiny Disrupted (Chs. 11–17)'
+        "historiography": "Reform, revival, modernism, secularism and Islamism are analytical categories whose boundaries shift historically. Reformers frequently borrow from approaches they criticize. Religious and political change is best understood by examining the institutions, social constituencies and unequal global relations within which their claims arise.",
+        "sources": [
+          "Marshall G. S. Hodgson, The Venture of Islam, Vol. 3 (Book Six: \"The Islamic Heritage in the Modern World\")",
+          "Tamim Ansary, Destiny Disrupted (Chs. 11–17)",
+          "Albert Hourani, Arabic Thought in the Liberal Age, 1798–1939 (1962).",
+          "Francis Robinson, Islam and Muslim History in South Asia (2000).",
+          "Ira M. Lapidus, A History of Islamic Societies (3rd ed., 2014).",
+          "Talal Asad, Formations of the Secular (2003).",
+          "Wael B. Hallaq, The Impossible State (2013).",
+          "The New Cambridge History of Islam, Vol. 5: The Islamic World in the Age of Western Dominance (2010).",
+          "Asef Bayat, Making Islam Democratic (2007)."
         ],
-        crosslinks: [
-          { id: 'pol-nationalism-ummah', label: 'Nationalism vs. Pan-Islamic Ummah' },
-          { id: 'reg-composite-nationalism', label: 'Composite Nationalism vs. Two-Nation Theory' },
-          { id: 'pol-islamism-postislamism', label: 'Islamism vs. Post-Islamism' },
-          { id: 'mod-islamic-secular', label: 'The Islamic Secular vs. Western Secularism' }
+        "crosslinks": [
+          {
+            "id": "pol-nationalism-ummah",
+            "label": "Nationalism vs. Pan-Islamic Ummah"
+          },
+          {
+            "id": "reg-composite-nationalism",
+            "label": "Composite Nationalism vs. Two-Nation Theory"
+          },
+          {
+            "id": "pol-islamism-postislamism",
+            "label": "Islamism vs. Post-Islamism"
+          },
+          {
+            "id": "mod-islamic-secular",
+            "label": "The Islamic Secular vs. Western Secularism"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Renewal before colonial dominance",
+            "paragraphs": [
+              "Eighteenth-century scholarly movements linked the Hijaz, Yemen, South Asia, North Africa and West Africa through pilgrimage, study and correspondence. Shah Waliullah of Delhi examined law, hadith, Sufi spirituality and social reform in the context of weakening Mughal sovereignty. Muhammad ibn ‘Abd al-Wahhab in Najd condemned practices he associated with polytheism and forged an alliance with the Saudi ruling house. In West Africa, Usman dan Fodio and later reformers mobilized scholarly, devotional and political networks in response to local conflicts over authority and justice.",
+              "These movements shared appeals to authentic teaching and moral renewal but had different theologies, legal practices and political objectives. Many were embedded in Sufi traditions or jurisprudential schools. Describing all revivalism as derivative of European encounters or Wahhabism obscures their varied local and transregional histories."
+            ]
+          },
+          {
+            "title": "Colonialism, capitalism and state transformation",
+            "paragraphs": [
+              "British expansion in South Asia, French conquest of Algeria, Russian expansion into the Caucasus and Central Asia, and Dutch rule in the Indonesian archipelago reorganized political and legal institutions. Egypt’s experience of European intervention, debt and British occupation differed from that of formally sovereign Ottoman and Iranian states, which nonetheless faced economic pressure and intervention. Colonies imposed racial and legal hierarchies while drawing Muslim societies into new systems of labor and extraction.",
+              "Modern states sought to standardize law and administration. Colonial authorities often reclassified complex legal traditions as bounded religious personal law, while modernist rulers codified and reorganized courts and education. Such changes redistributed authority away from some local jurists and toward bureaucracies, judges, legislatures and ministries. They also created new religious institutions, professional associations and publics rather than simply producing secularization."
+            ]
+          },
+          {
+            "title": "Knowledge, education and the public sphere",
+            "paragraphs": [
+              "Printing expanded the circulation of religious debates through newspapers, journals, inexpensive editions and translations. New schools and universities taught modern sciences, history and professional skills; religious institutions developed new curricula and forms of examination and certification. Railways, steamships and telegraphy changed pilgrimage, travel and scholarly communication.",
+              "Sayyid Ahmad Khan sought to reconcile his understanding of the Qur’an with natural science and promoted modern education through Aligarh. Muhammad ‘Abduh advocated educational and legal reform in Egypt; Jamal al-Din al-Afghani appealed to Muslim solidarity and opposition to imperial domination. Rashid Rida’s journal al-Manar linked transregional debates about authority, law and political renewal. These figures differed considerably, and their intellectual legacies evolved through later movements."
+            ]
+          },
+          {
+            "title": "Constitutionalism, nationalism and the remaking of sovereignty",
+            "paragraphs": [
+              "Ottoman constitutional experiments, the Iranian Constitutional Revolution (1905–11), Arab nationalist movements and competing visions of Indian nationhood raised questions of representation, citizenship and religious authority. Some thinkers saw parliamentary institutions as compatible with consultation (shura); others prioritized resistance to colonialism, state-led modernization or restoration of Islamic political unity.",
+              "The dissolution of Ottoman imperial structures and abolition of the caliphate in 1924 intensified debates over the relation of the umma to state sovereignty. Muslim populations became citizens and minorities within national states, often divided by borders created through imperial settlements. Political movements ranged from liberal constitutionalism and socialist nationalism to Pan-Islamism and organized Islamism. Postcolonial governments themselves frequently claimed the right to define and regulate Islam."
+            ]
+          },
+          {
+            "title": "Organized Islamism, reform and transformation after independence",
+            "paragraphs": [
+              "Hasan al-Banna’s Muslim Brotherhood, founded in Egypt in 1928, and Abul A‘la Mawdudi’s Jamaat-e-Islami, founded in British India in 1941, developed new forms of disciplined religious association, education and mass politics. Their theories about the state and public morality differed internally and evolved across national settings. Islamic political mobilization also took distinct Shi‘i forms, especially in Iran and Iraq. The Iranian Revolution of 1979 brought a contested theory of juristic governance into state institutions.",
+              "Twentieth-century reform included movements without a state-centered program: pietistic associations, Sufi renewal, religious educational networks, charitable organizations, feminist interpretation, interreligious activism and modern philosophical reconstruction. Contemporary Muslim life is shaped by migration, labor markets, global media, Islamic finance, digital scholarly platforms and transnational family networks. The meaning of religious authority is negotiated within all these settings."
+            ]
+          }
         ]
       },
-      'salafism-history': {
-        title: 'A Comprehensive History of Salafi Thought (650 CE–Present)',
-        subtitle: 'Yasir Qadhi’s diachronic genealogy tracing Salafism from proto-Hanbali traditionalism and Ibn Taymiyya to Wahhabism, Ahl-e Hadith, and modern Arab reform.',
-        takeaway: 'Salafism is neither a timeless synonym for "original Islam" nor a purely twentieth-century Saudi invention. Yasir Qadhi traces a 1,300-year historical arc—marked by waves of consolidation, decline under Ash‘ari dominance, Taymiyyan revival, and modern institutionalization.',
-        intro: [
-          'In Understanding Salafism, Yasir Qadhi resolves a central historiographical debate: where does Salafism actually begin? Rather than starting in eighteenth-century Najd, Qadhi reconstructs the long genealogy of the traditionalist (Athari/Ahl al-Hadith) impulse from early debates over God’s attributes through the Hanbali consolidation in Baghdad, its marginalization under Seljuk-era Ash‘arism, and its dramatic intellectual reinvention by Ibn Taymiyya.',
-          'Qadhi also unpacks the tangled relationship between Wahhabism and broader Salafism (Chapter 3)—presenting Muhammad b. ‘Abd al-Wahhab through two competing paradigms ("reviver of the prophetic message" vs. "fanatical deviant") and tracing how the three Saudi states and the Islamic University of Medina (IUM) transformed a regional Najdi movement into a global religious idiom.'
+      "salafism-history": {
+        "title": "Salafism: Intellectual Antecedents and Modern Movement",
+        "subtitle": "Distinguishing claims to follow the early Muslim generations from the historical formation of Salafi communities and institutions.",
+        "takeaway": "Appeals to the pious predecessors are much older than modern Salafism. The movement drew selectively on early Sunni traditionalism, medieval theological controversy, later scriptural reform and modern transnational networks. Scholars disagree about how much continuity these genealogies establish and when a distinct Salafi identity took shape.",
+        "intro": [
+          "Al-salaf al-salih, the pious predecessors, generally refers to the formative generations of Muslims, though the precise boundaries and theological implications of the term are contested. Respect for these generations is widespread across Sunni traditions and does not itself establish membership in a Salafi movement. Likewise, Athari theology, the Hanbali legal tradition and Salafi identity overlap historically without being identical.",
+          "Modern Salafism is a diverse movement of theological and methodological reform. Its antecedents include positions developed in early hadith-oriented scholarly circles, medieval debates over reason and revelation, eighteenth-century Arabian revivalism, South Asian hadith reform, and modern networks of publication, education and religious patronage. Distinguishing the history of doctrines from the history of a self-conscious movement prevents modern labels from being imposed anachronistically."
         ],
-        timeline_heading: 'Seven Historical Phases of Salafi Thought (Qadhi Chs. 2–3)',
-        timeline: [
+        "timeline_heading": "Historical trajectories: antecedents, revival and modern consolidation",
+        "timeline": [
           {
-            phase: '1 · 650–850 CE',
-            title: 'Formative Proto-Salafism & Divine Attributes',
-            body: 'Emerged within early Sunni Ahl al-Hadith circles resisting Mu‘tazili rationalism and allegorical reinterpretation (ta’wil) of Qur’anic descriptions of God’s attributes, emphasizing scriptural affirmation without speculative kalam.',
-            source: 'Qadhi, Ch. 2.1 ("The Formative Years").'
+            "phase": "1 · 650–850 CE",
+            "title": "Early Traditionalism and Theological Debate",
+            "body": "Hadith-oriented scholars developed traditions of affirming scriptural descriptions of God while resisting certain forms of speculative interpretation. Early Muslim intellectual life was diverse, and these positions are antecedents of later currents rather than evidence of a coherent early Salafi movement."
           },
           {
-            phase: '2 · 850–1000 CE',
-            title: 'Consolidation & Hanbali Flourishing in Baghdad',
-            body: 'Anchored by Ahmad b. Hanbal’s steadfastness during the Mihna and codified by figures such as al-Darimi, Ibn Khuzayma, al-Barbahari, and Ibn Batta—culminating in Caliph al-Qadir bi-llah’s (d. 1031) official traditionalist creed.',
-            source: 'Qadhi, Ch. 2.2 ("The Consolidation and Flourishing").'
+            "phase": "2 · 850–1000 CE",
+            "title": "Consolidation & Hanbali Flourishing in Baghdad",
+            "body": "Ahmad ibn Hanbal’s resistance to the Mihna became an important memory of scholarly independence. Later authors such as al-Darimi, Ibn Khuzayma and al-Barbahari articulated distinctive traditionalist positions; official creedal interventions under Caliph al-Qadir were part of changing Abbasid politics."
           },
           {
-            phase: '3 · 1000–1275 CE',
-            title: 'Decline Under Seljuk-Sponsored Ash‘ari Dominance',
-            body: 'With the rise of Seljuk vizier Nizam al-Mulk and the Nizamiyya madrasa network, Ash‘ari and Maturidi kalam became the institutional mainstream of Sunni Islam, pushing Hanbali traditionalism to the defensive margins.',
-            source: 'Qadhi, Ch. 2.3 ("The Decline").'
+            "phase": "3 · 1000–1275 CE",
+            "title": "Institutional Competition and Sunni Theology",
+            "body": "Ash‘ari and Maturidi theology acquired wider institutional support in different regions. The expansion of madrasas and changing patterns of patronage altered traditionalist scholars’ positions, but Hanbali and other forms of Athari learning continued in Baghdad, Damascus and elsewhere."
           },
           {
-            phase: '4 · 1275–1400 CE',
-            title: 'The Taymiyyan Revival',
-            body: 'Taqi al-Din Ibn Taymiyya (d. 1328) and his student Ibn Qayyim al-Jawziyya revolutionized traditionalist thought—deploying formidable philosophical and logical mastery to dismantle Ash‘ari kalam, critique shrine devotion, and champion direct scriptural engagement (ijtihad) over rigid madhhab partisanship.',
-            source: 'Qadhi, Ch. 2.4 ("The Taymiyyan Revival").'
+            "phase": "4 · 1275–1400 CE",
+            "title": "The Taymiyyan Revival",
+            "body": "Ibn Taymiyya and Ibn al-Qayyim developed distinctive formulations of reason and revelation, devotional practice, legal authority and theology. Their works were shaped by medieval debates and were selectively reinterpreted by later reformers; the modern movement should not simply be read back into their writings."
           },
           {
-            phase: '5 · 1400–1700 CE',
-            title: 'Early Modern Interlude: Kadizadelis, al-Kurani & Yemen',
-            body: 'Taymiyyan and scripturalist currents resurfaced across diverse regions: the puritan Kadizadeli preachers in the Ottoman heartlands, Ibrahim al-Kurani’s Hadith revival in the Hijaz, and Yemeni Zaydi converts (such as Ibn al-Wazir, al-Maqbali, and later al-Shawkani) who forged a non-madhhab Sunni-scripturalist synthesis.',
-            source: 'Qadhi, Ch. 2.5 ("The Interlude") & Ch. 2.7 ("Yemen and its Zaydi Converts").'
+            "phase": "5 · 1400–1700 CE",
+            "title": "Early Modern Reform in the Ottoman and Indian Ocean Worlds",
+            "body": "The Kadizadeli conflict in Ottoman cities, hadith-based reform in the Hijaz and independent scriptural reasoning in Yemen reflected different currents of criticism and renewal. These movements were not a unified movement and varied in their relationship to Sufism, madhhabs and theology."
           },
           {
-            phase: '6 · 1700–1900 CE',
-            title: 'Wahhabism, the Saudi States & South Asian Ahl-e Hadith',
-            body: 'Muhammad b. ‘Abd al-Wahhab (d. 1792) elevated tawhid al-uluhiyya (worship solely directed to God) and strict takfir against shrine practices into a militant revival backed by the First, Second, and Third Saudi States—later globalized through the Islamic University of Medina (founded 1961). Independently in nineteenth-century India, Sayyid Nazir Husayn and Siddiq Hasan Khan built the Ahl-e Hadith movement combining anti-madhhabism with Hadith scholarship.',
-            source: 'Qadhi, Ch. 2.6, Ch. 2.8, & Ch. 3 ("Wahhabism and Salafism").'
+            "phase": "6 · 1700–1900 CE",
+            "title": "The Najdi Revival and South Asian Ahl-i Hadith",
+            "body": "Ibn ‘Abd al-Wahhab’s emphasis on exclusive worship and his political alliance with the Saudi house led to controversy over religious boundaries and the legitimacy of rival Muslim practices. South Asian Ahl-i Hadith emerged through its own scholarly institutions and revival currents, with contacts across the wider Muslim world."
           },
           {
-            phase: '7 · 1900–1999 CE',
-            title: 'Arab Reformers & Muhammad Nasir al-Din al-Albani',
-            body: 'In Egypt (Rashid Rida, Hamid al-Fiqi), Ottoman Damascus (al-Qasimi, al-Bitar), and Baghdad (the Alusi family), "Salafi" initially overlapped with modernist reform before narrowing into a strict scripturalist identity. In the late twentieth century, Syrian-Albanian autodidact al-Albani (d. 1999) reshaped global Salafism by prioritizing independent Hadith re-grading over traditional madhhab allegiance.',
-            source: 'Qadhi, Ch. 2.9 ("Salafism in the Arab Lands").'
+            "phase": "7 · Late 19th–20th century",
+            "title": "Print, Reform and the Salafi Label",
+            "body": "Rida, al-Qasimi, al-Alusi and al-Hilali participated in changing debates over scripturalism, modernity and Wahhabism; interpretations of the modernist genealogy remain disputed. Al-Albani later promoted hadith re-evaluation and a distinctive critique of madhhab adherence."
+          },
+          {
+            "phase": "8 · 20th–21st century",
+            "title": "Institutional Globalization and Differentiation",
+            "body": "Scholarship, international religious education, publishing, mosque networks and online media enabled multiple Salafi publics to emerge. Political quietism, activism, electoral participation and critical revisions of Salafi identity developed in different contexts."
           }
         ],
-        historiography: 'Qadhi’s Ch. 3.1.5 carefully assesses whether Ibn ‘Abd al-Wahhab was original or grounded in precedent: while his theology drew selectively on Ibn Taymiyya, his political-theological application of takfir and al-wala’ wa-l-bara’ against neighboring Ottoman-era Muslims marked a sharp departure that provoked fierce rebuttals from contemporary Hanbali and Sunni scholars—including his own brother Sulayman.',
-        sources: [
-          'Yasir Qadhi, Understanding Salafism (Chs. 2–3)'
+        "historiography": "The historical relationship between Salafism and its antecedents is disputed. A doctrinal genealogy can illuminate continuities, while a conceptual and institutional history shows how modern actors reclassified inherited ideas, constructed identities and contested the boundaries of the movement. Neither implies that early Muslim traditionalists were members of a modern organization.",
+        "sources": [
+          "Yasir Qadhi, Understanding Salafism (Chs. 2–3)",
+          "Henri Lauzière, The Making of Salafism: Islamic Reform in the Twentieth Century (2016).",
+          "Henri Lauzière, “The Earliest Demarcations between Salafis and Wahhabis, and What We Can Learn from Them” (2026).",
+          "David Commins, The Wahhabi Mission and Saudi Arabia (2006).",
+          "Joas Wagemakers, Salafism in Jordan: Political Islam in a Quietist Community (2016).",
+          "Bernard Haykel, Revival and Reform in Islam: The Legacy of Muhammad al-Shawkani (2003)."
         ],
-        crosslinks: [
-          { id: 'theo-2a-athari-taymiyyan', label: 'Classical Athari vs. Taymiyyan Affirmation' },
-          { id: 'reg-wahhabi-shrines', label: 'Wahhabi Purism vs. Ottoman Shrine Culture' },
-          { id: 'law-salafi-madhhab', label: 'Salafi Anti-Madhhabism vs. Four Madhhabs' },
-          { id: 'reg-kadizadelis', label: 'Ottoman Kadizadelis vs. Sufis' }
+        "crosslinks": [
+          {
+            "id": "theo-2a-athari-taymiyyan",
+            "label": "Classical Athari vs. Taymiyyan Affirmation"
+          },
+          {
+            "id": "reg-wahhabi-shrines",
+            "label": "Wahhabi Purism vs. Ottoman Shrine Culture"
+          },
+          {
+            "id": "law-salafi-madhhab",
+            "label": "Salafi Anti-Madhhabism vs. Four Madhhabs"
+          },
+          {
+            "id": "reg-kadizadelis",
+            "label": "Ottoman Kadizadelis vs. Sufis"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "The history of a term and the history of ideas",
+            "paragraphs": [
+              "Muslim theologians have long claimed fidelity to the early community, often contesting what its positions actually were. Early traditionalists defended transmitted formulations about divine attributes and criticized some forms of speculative theology. The use of salafi as an adjective for a theological orientation predates its widespread deployment as the name of a modern movement.",
+              "One genealogy emphasizes continuity through Ahmad ibn Hanbal, Ibn Taymiyya and later Arabian and South Asian reformers. Another emphasizes the consolidation of Salafism as a modern identity through twentieth-century print, travel and debate, and disputes the familiar portrayal of all nineteenth-century Islamic modernists as self-identified Salafis. These interpretations differ partly because one traces doctrines and the other examines naming, networks and social boundaries."
+            ]
+          },
+          {
+            "title": "Medieval traditionalism and the Taymiyyan project",
+            "paragraphs": [
+              "The Mihna and debates over divine speech helped make Ahmad ibn Hanbal a symbol of resistance to theological coercion. Hanbali and other hadith-oriented scholars developed varied formulations concerning divine attributes, faith and the legitimacy of kalam. Ash‘ari and Maturidi traditions emerged as important Sunni approaches to theology; their expansion did not eradicate traditionalist scholarship.",
+              "Ibn Taymiyya developed an ambitious reinterpretation of inherited theological and legal arguments in the context of Mamluk rule and Mongol political pressure. He critically engaged philosophy, logic, kalam, shrine practices and legal authority. His approach was neither an unquestioning repetition of early positions nor a rejection of reasoning altogether. Later reformers drew selectively on his writings, whose influence extended beyond movements now called Salafi."
+            ]
+          },
+          {
+            "title": "The Najdi movement and Saudi state formation",
+            "paragraphs": [
+              "In eighteenth-century Najd, Muhammad ibn ‘Abd al-Wahhab emphasized exclusive worship of God and condemned many practices associated with seeking intercession, shrine visitation and saintly mediation. The alliance with Muhammad ibn Sa‘ud conventionally dated to 1744 connected religious renewal to an expanding political order. The movement’s adherents often identified themselves through the language of tawhid rather than through the label Wahhabi, widely used by critics.",
+              "Other Muslim scholars, including Hanbalis, rejected aspects of the Najdi movement’s understanding of shirk, takfir and permissible intercession. The rise and fall of successive Saudi states embedded the movement in conflicts over political authority. Twentieth-century institutional growth, religious education and later global patronage profoundly expanded the movement’s reach without making every Salafi part of a single Saudi organization."
+            ]
+          },
+          {
+            "title": "Yemen, South Asia and modern Arab reform",
+            "paragraphs": [
+              "Yemeni thinkers such as Ibn al-Wazir, al-San‘ani and al-Shawkani developed distinct scripturalist critiques of legal and theological authority in a Zaydi intellectual environment. South Asian Ahl-i Hadith scholars, including Nazir Husayn and Siddiq Hasan Khan, promoted hadith-based legal argument and contested exclusive allegiance to a madhhab. These traditions had their own genealogies and interacted with wider reformist networks.",
+              "Egyptian and Levantine reformers circulated texts and arguments across the Arabic-reading world through print. Rashid Rida’s evolving positions, the work of Jamal al-Din al-Qasimi and Mahmud Shukri al-Alusi, and the travels of Taqi al-Din al-Hilali illustrate intellectual crossovers and changes in the scope of Salafi identity. Modernist uses of early Islam could diverge markedly from later purist orientations."
+            ]
+          },
+          {
+            "title": "Institutions, migration and transformation",
+            "paragraphs": [
+              "Saudi Arabia’s formal consolidation in 1932 and the expansion of religious universities, publishing and missionary institutions created new possibilities for international religious education. The Islamic University of Medina, established in 1961, trained students from numerous regions. Oil revenue facilitated networks of patronage, but local scholars, converts and activists adapted their teachings to their own circumstances.",
+              "Al-Albani’s hadith-centered project challenged uncritical adherence to legal schools and differed in important respects from more Hanbali-oriented Saudi scholarship. In the later twentieth and twenty-first centuries Salafi identities developed through study circles, migration, satellite media and digital platforms. Political activism, state loyalty, participation in elections, legal methodologies and degrees of sectarian exclusivity remain matters of internal dispute."
+            ]
+          }
         ]
       },
-      'salafism-typology': {
-        title: 'Salafi Theology, Multivariable Typology & Post-Salafism',
-        subtitle: 'Moving beyond flat political labels to map Salafism’s doctrinal pillars, intersections with Islamism and jihadism, global spread, and contemporary crisis.',
-        takeaway: 'Most media and policy analyses sort Salafis into Quintan Wiktorowicz’s three buckets—Purist, Politico, and Jihadi. Yasir Qadhi shows why using politics alone distorts the movement, proposing a multivariable typology alongside an analysis of the Muslim Brotherhood, Jihadi-Salafism, and Post-Salafism.',
-        intro: [
-          'Chapter 1 of Understanding Salafism defines Salafism not as a formal organization or single legal school, but as a boundary-conscious theological and methodological orientation claiming direct fidelity to the first three generations (al-salaf al-salih). Its distinctive identity rests on a cluster of doctrinal markers—above all tripartite Tawhid, a strict Sunna/Bid‘a binary, and the boundary concept of al-Wala’ wa-l-Bara’ (loyalty and disavowal).',
-          'In Chapters 4–6, Qadhi maps how this theological engine collided with twentieth- and twenty-first-century politics: forging both cooperation and bitter rivalry with the Muslim Brotherhood (al-Banna, Qutb, and the Saudi Sahwa), mutating into transnational Jihadi-Salafism after Afghanistan and 9/11, adapting across Africa, Asia, Europe, and North America, and triggering a growing wave of "Post-Salafism" among former insiders.'
+      "salafism-typology": {
+        "title": "Salafi Theology, Multivariable Typology & Post-Salafism",
+        "subtitle": "Comparing doctrinal positions, legal methods, religious boundaries, political participation and the contested futures of Salafi identity.",
+        "takeaway": "Reducing Salafism to one political stance or a single national tradition misses considerable internal diversity. Salafi actors disagree about religious practice, the authority of established legal schools, the conditions of unbelief, political participation and social relations. Their positions must be studied within concrete institutional and national contexts.",
+        "intro": [
+          "Salafi thinkers broadly claim to interpret Islam in accordance with the Qur’an, Prophetic Sunna and the understanding of the early generations. Common elements include particular approaches to divine attributes, exclusive worship, religious innovation and textual evidence, but their definitions and practical implications differ. Other Muslims also affirm fidelity to revelation and early Islamic authority while disputing Salafi interpretations.",
+          "Analyses of contemporary Salafism often distinguish politically quietist communities, activist or party-based currents, and violent extremist movements. These categories help clarify differences over political engagement, but they do not capture all theological, legal or social disagreements. Movements and individuals can change their positions over time; a person's identification with Salafism does not establish support for violence or any particular political program."
         ],
-        pillars_heading: 'Four Doctrinal Pillars of Salafi Identity (Qadhi Ch. 1.2–1.3)',
-        doctrinal_pillars: [
+        "pillars_heading": "Major doctrinal and methodological questions",
+        "doctrinal_pillars": [
           {
-            term: 'Tripartite Tawhid',
-            arabic: 'Tawhid al-Rububiyya, al-Uluhiyya, al-Asma’ wa-l-Sifat',
-            body: 'Divides monotheism into Lordship, Exclusive Worship, and Divine Names/Attributes—treating supplication at saints’ graves or seeking intercession (tawassul/istighatha) as major shirk even when practiced by professing Muslims.'
+            "term": "Tripartite Tawhid",
+            "arabic": "Tawhid al-Rububiyya, al-Uluhiyya, al-Asma’ wa-l-Sifat",
+            "body": "Distinguishes divine lordship, worship and divine names and attributes. Salafi thinkers commonly regard supplication involving saints as especially problematic, but they differ in the assessment of particular practices and individuals. Other Muslim traditions often distinguish permissible requests for intercession from worship of a created being."
           },
           {
-            term: 'Faith (Iman) & Action',
-            arabic: 'Qawl wa-‘Amal',
-            body: 'Defines faith as belief in the heart, speech on the tongue, and actions of the limbs (increasing and decreasing), rejecting Murji’i definitions and fueling heated internal Salafi disputes over when sin or non-Islamic governance constitutes disbelief (kufr).'
+            "term": "Faith (Iman) & Action",
+            "arabic": "Qawl wa-‘Amal",
+            "body": "Treats faith as involving belief, speech and actions and as capable of increasing and decreasing. Internal disputes concern whether certain deeds constitute disbelief and what conditions and impediments govern judgments about individuals. Classification of a sin is not automatically a judgment of unbelief."
           },
           {
-            term: 'Association & Dissociation',
-            arabic: 'al-Wala’ wa-l-Bara’',
-            body: 'Elevates theological loyalty to believers and disavowal of disbelief into a central creed marker—politicized sharply in Wahhabi and Jihadi-Salafi discourse to draw hard lines against rival Muslim sects and non-Muslim states.'
+            "term": "Association & Dissociation",
+            "arabic": "al-Wala’ wa-l-Bara’",
+            "body": "Concerns loyalty and dissociation in relation to faith and religious identity. Interpretations range from moral and theological boundaries to more explicitly social and political formulations. Its practical meaning is disputed, including among Salafi and other Muslim scholars."
           },
           {
-            term: 'The Saved Sect & Anti-Bid‘a',
-            arabic: 'al-Firqa al-Najiyya & Sunna vs. Bid‘a',
-            body: 'Claims exclusive or privileged continuity with the prophetic "Saved Sect," rejecting classical distinctions between "good" and "bad" religious innovation (bid‘a hasana) and challenging uncritical madhhab adherence (taqlid).'
+            "term": "The Saved Sect & Anti-Bid‘a",
+            "arabic": "al-Firqa al-Najiyya & Sunna vs. Bid‘a",
+            "body": "Claims fidelity to the understanding of the earliest generations and criticizes practices regarded as unauthorized religious innovations. Salafi scholars debate evidentiary standards and the applicability of earlier rulings; other Muslim jurists articulate alternative classifications of innovation and established devotional customs."
           }
         ],
-        typology_heading: 'Beyond Wiktorowicz: Qadhi’s Multivariable Open-Ended Typology',
-        typology_rows: [
-          { axis: 'Traditional Wiktorowicz Triad (2006)', limit: 'Divides all Salafis strictly by political posture: Purists (quietists), Politicos (activists/Sahwa), and Jihadis (militants).', qadhi_upgrade: 'Critiqued by Qadhi (alongside Pall & Wagemakers) as overly one-dimensional: groups sharing quietist politics often clash bitterly over madhhabs, takfir, or social engagement.' },
-          { axis: 'Qadhi’s Multivariable Matrix', limit: 'Evaluates any Salafi strand simultaneously across multiple axes: (1) Theological boundary strictness & takfir threshold, (2) Legal methodology (Hanbali-leaning vs. anti-madhhab Albani style), (3) Political activism & state loyalty (Madkhali quietism vs. parliamentary parties vs. Sahwa), (4) Stance on violence/jihad, and (5) Engagement with modernity & Western citizenship.', qadhi_upgrade: 'Captures real-world hybrids—such as politically quietist yet socially exclusionary Madkhalis, parliamentary Egyptian Nour Party Salafis, or civic-minded Western neo-Salafis.' }
-        ],
-        strands_heading: 'Contemporary Trajectories & Fault Lines (Qadhi Chs. 4–6)',
-        strands: [
+        "typology_heading": "Political typology and additional dimensions of variation",
+        "typology_rows": [
           {
-            id: 'salafism-ikhwani',
-            name: 'Salafism & the Muslim Brotherhood',
-            badge: 'Ch. 4 · Ideological Convergence & Clash',
-            body: 'Traces how Hasan al-Banna’s broad pan-Islamic activism and Sayyid Qutb’s radical political theology intersected with Saudi Salafism when exiled Brotherhood teachers staffed Gulf universities—producing the hybrid Sahwa ("Awakening") movement, followed by sharp post-1991 and post-Arab Spring state crackdowns and polemical ruptures.',
-            controversy_id: 'pol-quietism-arabspring',
-            controversy_label: 'Explore Political Quietism vs. Arab Spring Activism'
+            "axis": "Political orientation",
+            "limit": "Quietist, activist/party-based and violent extremist currents",
+            "qadhi_upgrade": "Political orientation captures important disagreements about rebellion, public participation and state loyalty, but is insufficient as a full taxonomy."
           },
           {
-            id: 'jihadi-salafism',
-            name: 'The Phenomenon of Jihadi-Salafism',
-            badge: 'Ch. 5 · Militant Rupture',
-            body: 'Analyzes how Salafi theological exclusivism (takfir and al-wala’ wa-l-bara’) fused with Qutbist revolutionary politics and the 1980s Afghan jihad—tracing ideologues from ‘Abdullah ‘Azzam and Abu Muhammad al-Maqdisi to Al-Qaeda, ISIS, and English-speaking Western recruiters, while noting how mainstream Salafi scholars fiercely refuted their takfir of Muslim rulers and civilians.',
-            controversy_id: 'pol-jihad-war',
-            controversy_label: 'Explore Jihad & Non-State Militant Rupture'
+            "axis": "Theological boundaries",
+            "limit": "Approaches to divine attributes, innovation, intercession and takfir",
+            "qadhi_upgrade": "Distinguishes the criteria of religious belonging and judgments about disputed practices."
           },
           {
-            id: 'global-post-salafism',
-            name: 'Global Salafism & Post-Salafism',
-            badge: 'Ch. 6 · Contemporary Transition',
-            body: 'Surveys localized Salafism across Africa, MENA, Asia, Europe, and North America, concluding with "Post-Salafism"—a growing cohort of scholars and lay Muslims (including Qadhi himself) who retain respect for early traditionalist scholarship while moving beyond Salafism’s rigid sectarianism, epistemological overconfidence, and exclusion of Ash‘ari, Maturidi, and Sufi traditions.',
-            controversy_id: 'mod-post-salafism',
-            controversy_label: 'Explore Salafism vs. Post-Salafism'
+            "axis": "Legal methodology",
+            "limit": "Madhhab affiliation, independent hadith grading and interpretive reasoning",
+            "qadhi_upgrade": "Explains disagreements even among groups that share a political stance."
+          },
+          {
+            "axis": "Institutions and authority",
+            "limit": "Teachers, scholarly lineages, universities, state patronage, publishers and online networks",
+            "qadhi_upgrade": "Identifies the networks through which a religious orientation becomes a movement and changes over time."
+          },
+          {
+            "axis": "Civic and social engagement",
+            "limit": "Citizenship, minority jurisprudence, religious pluralism and community participation",
+            "qadhi_upgrade": "Places doctrinal positions in locally specific relationships to the state and wider society."
           }
         ],
-        historiography: 'Qadhi’s concluding reflections on Post-Salafism illustrate a wider twenty-first-century realignment: Saudi Vision 2030’s retreat from state-backed global Wahhabism, combined with digital exposure to diverse classical Sunni traditions, has weakened rigid boundary-policing and encouraged broader Sunni "big-tent" synthesis.',
-        sources: [
-          'Yasir Qadhi, Understanding Salafism (Chs. 1, 4–6)'
+        "strands_heading": "Contemporary trajectories and fault lines",
+        "strands": [
+          {
+            "id": "salafism-ikhwani",
+            "name": "Salafism & the Muslim Brotherhood",
+            "badge": "Political and Institutional Interaction",
+            "body": "The Muslim Brotherhood developed religious education, welfare and organized political association. Interactions between Brotherhood intellectuals and Saudi religious education contributed to the Sahwa movement, among other hybrids. Some Salafi scholars rejected the Brotherhood’s political organization; others drew selectively on activist approaches. These relations changed during political crises and differing state responses.",
+            "controversy_id": "pol-quietism-arabspring",
+            "controversy_label": "Explore Political Quietism vs. Arab Spring Activism"
+          },
+          {
+            "id": "jihadi-salafism",
+            "name": "The Phenomenon of Jihadi-Salafism",
+            "badge": "Contested Militant Current",
+            "body": "Violent extremist movements have combined exclusive theological claims with revolutionary claims to political authority. Their doctrines and actions are strongly contested by mainstream Salafi scholars and other Muslim authorities, including over the authority to use force, takfir and protection of civilians. They should be studied in their political and social contexts without reducing Salafism generally to extremism.",
+            "controversy_id": "pol-jihad-war",
+            "controversy_label": "Explore Jihad & Non-State Militant Rupture"
+          },
+          {
+            "id": "global-post-salafism",
+            "name": "Global Salafism & Post-Salafism",
+            "badge": "Contemporary Religious Change",
+            "body": "Salafi communities vary across local and transnational settings. Some scholars and former participants have reassessed anti-madhhab commitments, polemical boundaries or their authority claims, favoring broader engagement with Sunni scholarship. The label Post-Salafism captures one contested set of shifts rather than a single global trend.",
+            "controversy_id": "mod-post-salafism",
+            "controversy_label": "Explore Salafism vs. Post-Salafism"
+          }
         ],
-        crosslinks: [
-          { id: 'mod-post-salafism', label: 'Salafism vs. Post-Salafism' },
-          { id: 'pol-jihad-war', label: 'Jihad & Non-State Rupture' },
-          { id: 'pol-quietism-arabspring', label: 'Quietism vs. Activism After Arab Spring' },
-          { id: 'pol-islamism-postislamism', label: 'Islamism vs. Post-Islamism' }
+        "historiography": "Salafi identity names a contested family of movements. Different analytical dimensions—doctrine, legal methodology, scholarly authority, political organization, state relations and social boundaries—are needed to distinguish them. Labels should be treated as historical claims that scholars and communities use and contest, rather than fixed descriptions of every adherent.",
+        "sources": [
+          "Yasir Qadhi, Understanding Salafism (Chs. 1, 4–6)",
+          "Quintan Wiktorowicz, “Anatomy of the Salafi Movement” (Studies in Conflict & Terrorism, 2006).",
+          "Roel Meijer (ed.), Global Salafism: Islam’s New Religious Movement (2009).",
+          "Joas Wagemakers, Salafism in Jordan: Political Islam in a Quietist Community (2016).",
+          "Henri Lauzière, The Making of Salafism (2016).",
+          "Bernard Haykel, “On the Nature of Salafi Thought and Action,” in Global Salafism (2009).",
+          "Zoltan Pall, Salafism in Lebanon: Local and Transnational Movements (2018)."
+        ],
+        "crosslinks": [
+          {
+            "id": "mod-post-salafism",
+            "label": "Salafism vs. Post-Salafism"
+          },
+          {
+            "id": "pol-jihad-war",
+            "label": "Jihad & Non-State Rupture"
+          },
+          {
+            "id": "pol-quietism-arabspring",
+            "label": "Quietism vs. Activism After Arab Spring"
+          },
+          {
+            "id": "pol-islamism-postislamism",
+            "label": "Islamism vs. Post-Islamism"
+          }
+        ],
+        "narrative": [
+          {
+            "title": "Theology: tawhid, divine attributes and faith",
+            "paragraphs": [
+              "The classification of tawhid into lordship, worship and divine names and attributes is influential in modern Salafi teaching. Many Salafis argue that directing acts of worship to a created being violates exclusive devotion to God. The practical boundaries of intercession, supplication and grave visitation are contested; proponents and opponents disagree about whether particular acts constitute worship, prohibited innovation or permissible devotional practice.",
+              "Many Salafi theologians affirm scriptural formulations of divine attributes without figurative reinterpretation, while distinguishing their approach from anthropomorphism. They understand faith as involving belief, speech and action; debate concerns how particular sins, acts or beliefs affect faith and when takfir is warranted. Distinguishing the general classification of an act from judgment about a particular person is important to many scholars."
+            ]
+          },
+          {
+            "title": "Law, devotional practice and scholarly deference",
+            "paragraphs": [
+              "Some Salafi scholars emphasize direct engagement with Qur’an and hadith and criticize exclusive allegiance to one madhhab. Others maintain a strong relationship with Hanbali jurisprudence or accept the practical need for lay reliance on scholars and established juristic methods. Differences include how to evaluate hadith, reconcile contradictory evidence and determine when a historical precedent applies.",
+              "Varied Salafi understandings of bid‘a shape debates about devotional gatherings, shrine practices, celebrations and customary forms of religious life. Sufi and other Sunni scholars defend some of these practices through their own jurisprudential distinctions and historical precedents; Shi‘i scholars ground devotional commitments in distinct approaches to the authority of the Ahl al-Bayt. These are disagreements over theological and legal classification, not simply differences in degree of religious commitment."
+            ]
+          },
+          {
+            "title": "Political quietism, activism and state power",
+            "paragraphs": [
+              "Quietist currents emphasize education, social rectification and avoiding rebellion, often grounding obedience to Muslim rulers in inherited religious arguments. Some currents align closely with state religious institutions; others avoid formal politics without endorsing every state policy. A quietist stance does not establish uniform views on education, social boundaries or jurisprudence.",
+              "Political Salafi actors may organize parties, charities, campaigns or public advocacy. The Saudi Sahwa emerged through interaction between doctrinal Salafi learning and forms of Islamist political mobilization, while Salafi parties in Egypt pursued electoral politics after 2011. Such examples show that doctrinal claims do not mechanically determine one political strategy. State repression, legal opportunities and movement competition shape choices."
+            ]
+          },
+          {
+            "title": "Violent extremist rupture and contestation",
+            "paragraphs": [
+              "Jihadi-Salafism is a modern militant current whose adherents draw on selected Salafi concepts while adopting revolutionary claims about political sovereignty and violence. Its emergence is connected to twentieth-century conflict, state repression and transnational mobilization. Organizations such as al-Qaeda and ISIS have asserted exclusionary interpretations of religious and political authority and caused immense suffering, especially to Muslim communities.",
+              "Mainstream Salafi scholars and many other Muslim authorities reject the extremist extension of takfir, the targeting of civilians and the claim that non-state groups possess unrestricted authority to wage violence. Studying ideological overlap alongside disagreement avoids assuming that all Salafi belief leads to militancy or treating violent groups as representative of Muslim religious life."
+            ]
+          },
+          {
+            "title": "Localized Salafisms and critical revision",
+            "paragraphs": [
+              "Moroccan, Jordanian, Saudi, Indonesian, South Asian, West African, European and North American Salafi communities have developed around different questions of education, citizenship, religious minorities and state regulation. Transnational teachers, scholarships, publishers and digital media interact with local languages and community institutions. Organizational independence, scholarly affiliations and patronage can vary even among groups sharing similar creeds.",
+              "Some former Salafi participants have questioned narrow definitions of orthodoxy, polemical exclusion of other Sunni traditions and claims to definitive legal certainty. Post-Salafism describes some of these intellectual and institutional revisions; it is a disputed term rather than a unified movement or inevitable next stage. Meanwhile other Salafi communities sustain, reconstruct or intensify their commitments under contemporary conditions."
+            ]
+          }
         ]
       }
     }
