@@ -74,7 +74,10 @@
     activePillar: 'network',
     activeLecture: 'constellations',
     activeCivSub: 'middle-world',
-    activeHadithSub: 'methods',
+    activeHadithSub: 'origins',
+    activeLawSub: 'formation',
+    activeTradition: '',
+    activeAuthorityTopic: '',
     activeModSub: 'transmutation',
     // Interactive selections inside Lecture
     selectedTriad: 'pretext',
@@ -110,7 +113,7 @@
   function getSubtabsForPillar(pillar) {
     if (pillar === 'lecture') return LECTURE_MODULES;
     if (pillar === 'civilizations') return (BOOKS.civilizations && BOOKS.civilizations.subtabs) || [];
-    if (pillar === 'hadith') return (BOOKS.hadith && BOOKS.hadith.subtabs) || [];
+    if (pillar === 'hadith' || pillar === 'law') return window.AtlasAuthority.subnav[pillar];
     if (pillar === 'modernity') return (BOOKS.modernity && BOOKS.modernity.subtabs) || [];
     return [];
   }
@@ -119,6 +122,8 @@
     if (pillar === 'lecture') return state.activeLecture;
     if (pillar === 'civilizations') return state.activeCivSub;
     if (pillar === 'hadith') return state.activeHadithSub;
+    if (pillar === 'law') return state.activeLawSub;
+    if (pillar === 'traditions') return state.activeTradition;
     if (pillar === 'modernity') return state.activeModSub;
     return null;
   }
@@ -184,7 +189,7 @@
       pillar = 'lecture';
     }
 
-    const validPillars = ['network', 'lecture', 'controversies', 'civilizations', 'hadith', 'modernity', 'glossary'];
+    const validPillars = ['network', 'traditions', 'lecture', 'law', 'controversies', 'civilizations', 'hadith', 'modernity', 'glossary'];
     if (!validPillars.includes(pillar)) pillar = 'network';
     state.activePillar = pillar;
 
@@ -197,9 +202,16 @@
     } else if (pillar === 'civilizations') {
       const valid = (BOOKS.civilizations.subtabs || []).map(s => s.id);
       if (subId && valid.includes(subId)) state.activeCivSub = subId;
-    } else if (pillar === 'hadith') {
-      const valid = (BOOKS.hadith.subtabs || []).map(s => s.id);
-      if (subId && valid.includes(subId)) state.activeHadithSub = subId;
+    } else if (pillar === 'traditions') {
+      state.activeTradition = window.ATLAS_AUTHORITY_DATA.nodes.some(n=>n.id===subId) ? subId : '';
+    } else if (pillar === 'law' || pillar === 'hadith') {
+      if(pillar==='hadith' && subId==='traditions-modernity')subId='modern-reappraisals';
+      const valid = window.AtlasAuthority.subnav[pillar].map(s=>s.id);
+      const field=pillar==='law'?'activeLawSub':'activeHadithSub';
+      if(subId && valid.includes(subId))state[field]=subId;
+      const selected=window.ATLAS_AUTHORITY_DATA.modules[pillar].find(m=>m.id===state[field]);
+      state.activeAuthorityTopic=selected?.topics.some(t=>t.id===options.topic)?options.topic:'';
+
     } else if (pillar === 'modernity') {
       const valid = (BOOKS.modernity.subtabs || []).map(s => s.id);
       if (subId && valid.includes(subId)) state.activeModSub = subId;
@@ -225,6 +237,10 @@
       renderLecturePager();
     } else if (pillar === 'civilizations') {
       renderCivilizations();
+    } else if (pillar === 'traditions') {
+      window.AtlasAuthority.renderTraditions(document.getElementById('pillar-traditions'),state.activeTradition);
+    } else if (pillar === 'law') {
+      window.AtlasAuthority.renderModule(document.getElementById('pillar-law'),'law',state.activeLawSub,state.activeAuthorityTopic);
     } else if (pillar === 'hadith') {
       renderHadith();
     } else if (pillar === 'modernity') {
@@ -251,13 +267,14 @@
       } else {
         const sub = getActiveSubForPillar(pillar);
         hash = sub ? `#${pillar}/${sub}` : `#${pillar}`;
+        if((pillar==='law'||pillar==='hadith') && state.activeAuthorityTopic)hash += '/'+state.activeAuthorityTopic;
       }
       if (hash === '') {
         if (window.location.hash) {
           history.replaceState(null, '', window.location.pathname + window.location.search);
         }
       } else if (window.location.hash !== hash) {
-        history.replaceState(null, '', hash);
+        if(options.pushHistory)history.pushState(null, '', hash);else history.replaceState(null, '', hash);
       }
     }
 
@@ -278,7 +295,7 @@
     if (LECTURE_IDS.includes(first)) {
       navigate('lecture', first, { skipScroll: true });
     } else {
-      navigate(first, second, { skipScroll: true });
+      navigate(first, second, { skipScroll: true, topic: parts[2] || '' });
     }
   }
 
@@ -290,6 +307,7 @@
   function getRelatedReferenceModule(c) {
     const id = c.id || '';
     const dom = normalizeDomain(c.domain);
+    if(dom === 'Law, Madhhab & Applied Ethics' && !id.includes('salafi'))return {pillar:'law',sub:'reasoning',label:'Deep Dive: Law & Jurisprudence'};
     if (dom === "Qur'anic Sciences & Hadith" || id === 'law-ray-hadith' || id === 'mod-modernist-traditionalist') {
       return { pillar: 'hadith', sub: id === 'qur-isnad-matn' ? 'canonization' : 'methods', label: 'Deep Dive: Hadith & Canon' };
     }
@@ -1116,7 +1134,13 @@
     renderReferenceModule(document.getElementById('pillar-civilizations'),state.activeCivSub,BOOKS.civilizations.modules[state.activeCivSub],'teal');
   }
   function renderHadith() {
-    renderReferenceModule(document.getElementById('pillar-hadith'),state.activeHadithSub,BOOKS.hadith.modules[state.activeHadithSub],'gold');
+    const panel=document.getElementById('pillar-hadith');
+    if(state.activeHadithSub==='methods'){
+      panel.onclick=null;panel.onchange=null;panel.oninput=null;
+      renderReferenceModule(panel,'methods',BOOKS.hadith.modules.methods,'gold');
+    }else{
+      window.AtlasAuthority.renderModule(panel,'hadith',state.activeHadithSub,state.activeAuthorityTopic);
+    }
   }
   function renderModernity() {
     renderReferenceModule(document.getElementById('pillar-modernity'),state.activeModSub,BOOKS.modernity.modules[state.activeModSub],'crimson');
@@ -1216,7 +1240,8 @@
         reference_pillars: {
           civilizations: BOOKS.civilizations,
           hadith: BOOKS.hadith,
-          modernity_salafism: BOOKS.modernity
+          modernity_salafism: BOOKS.modernity,
+          authority_explorers: window.ATLAS_AUTHORITY_DATA
         },
         glossary: BOOKS.glossary,
         bibliography: BOOKS.bibliography
