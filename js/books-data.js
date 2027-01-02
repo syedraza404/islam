@@ -450,7 +450,7 @@ window.BOOKS_DATA = {
           "Harald Motzki, The Origins of Islamic Jurisprudence (2002).",
           "Harald Motzki, Nicolet Boekhoff-van der Voort and Sean W. Anthony, Analysing Muslim Traditions (2010).",
           "Gregor Schoeler, The Oral and the Written in Early Islam (2006).",
-          "Christopher Melchert (ed.), Modern Hadith Studies: Continuing Debates and New Approaches (2020).",
+          "Belal Abu-Alabbas, Christopher Melchert and Michael Dann (eds.), Modern Hadith Studies: Continuing Debates and New Approaches (2020).",
           "Joseph Schacht, The Origins of Muhammadan Jurisprudence (1950).",
           "Ignaz Goldziher, Muslim Studies, Vol. 2 (English translation, 1971)."
         ],
