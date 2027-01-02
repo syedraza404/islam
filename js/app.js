@@ -4,6 +4,7 @@
 
   const CHAPTERS = window.CHAPTERS_DATA || {};
   const BOOKS = window.BOOKS_DATA || {};
+  if(window.ATLAS_GLOSSARY) BOOKS.glossary=window.ATLAS_GLOSSARY;
 
   function compareChrono(a, b) {
     const ya = Number.isFinite(Number(a.chrono_year)) ? Number(a.chrono_year) : 9999;
@@ -183,7 +184,7 @@
       pillar = 'lecture';
     }
 
-    const validPillars = ['network', 'lecture', 'controversies', 'civilizations', 'hadith', 'modernity'];
+    const validPillars = ['network', 'lecture', 'controversies', 'civilizations', 'hadith', 'modernity', 'glossary'];
     if (!validPillars.includes(pillar)) pillar = 'network';
     state.activePillar = pillar;
 
@@ -228,6 +229,8 @@
       renderHadith();
     } else if (pillar === 'modernity') {
       renderModernity();
+    } else if (pillar === 'glossary') {
+      window.AtlasGlossary.mount(document.getElementById('pillar-glossary'));
     } else if (pillar === 'controversies' && subId) {
       openControversyById(subId);
     }
@@ -978,6 +981,7 @@
       (item.lead ? '<p class="ref-detail-lead">'+esc(item.lead)+'</p>' : '') +
       (item.paragraphs || []).map(p=>'<p class="ref-copy">'+esc(p)+'</p>').join('') +
       (item.fields || []).filter(f=>f.value).map(f=>'<div class="sub-callout ref-field"><strong>'+esc(f.label)+':</strong> '+esc(f.value)+'</div>').join('') +
+      (window.AtlasPeople ? window.AtlasPeople.chips([item.title,item.lead,...(item.paragraphs||[]),...(item.fields||[]).map(f=>f.value),...(item.badges||[]).map(b=>b.text)].filter(Boolean).join(' ')) : '') +
       (item.links || []).map(l=>'<button class="jump-link-btn" data-open-controversy="'+esc(l.id)+'">↗ '+esc(l.label)+'</button>').join('') +
       '</article>';
   }
@@ -1136,27 +1140,8 @@
   }
 
   /* ==================== GLOSSARY & BIBLIOGRAPHY MODAL ==================== */
-  function renderGlossary(query) {
-    const list = document.getElementById('glossary-list');
-    if (!list) return;
-    const q = (query || '').trim().toLowerCase();
-    const items = (BOOKS.glossary || []).filter(g => {
-      if (!q) return true;
-      return (g.term + ' ' + g.source + ' ' + g.definition).toLowerCase().includes(q);
-    });
-
-    if (!items.length) {
-      list.innerHTML = '<div class="empty-state">No glossary terms match your search.</div>';
-      return;
-    }
-
-    list.innerHTML = items.map(g => `
-      <div class="glossary-card">
-        <span class="badge-gold">${esc(g.source)}</span>
-        <h4 style="margin-top:0.35rem;">${esc(g.term)}</h4>
-        <p>${esc(g.definition)}</p>
-      </div>
-    `).join('');
+  function renderGlossary() {
+    window.AtlasGlossary.mount(document.getElementById('modal-glossary-view'),true);
   }
 
   function renderBibliography() {
@@ -1180,14 +1165,13 @@
     const tabBib = document.getElementById('modal-tab-bib');
     const viewGloss = document.getElementById('modal-glossary-view');
     const viewBib = document.getElementById('modal-bib-view');
-    const searchInput = document.getElementById('glossary-search');
 
     if (!modal || !openBtn) return;
 
     const closeModal = () => { modal.hidden = true; };
     openBtn.addEventListener('click', () => {
       modal.hidden = false;
-      renderGlossary(searchInput ? searchInput.value : '');
+      renderGlossary();
       renderBibliography();
     });
     closeBtn.addEventListener('click', closeModal);
@@ -1207,9 +1191,6 @@
       viewGloss.hidden = true;
     });
 
-    if (searchInput) {
-      searchInput.addEventListener('input', e => renderGlossary(e.target.value));
-    }
   }
 
   /* ==================== EXPORTS (JSON & CSV) ==================== */
@@ -1278,6 +1259,7 @@
     renderCivilizations();
     renderHadith();
     renderModernity();
+    document.getElementById('glossary-tab-count').textContent=window.AtlasGlossary.count+' Terms';
     bindGlossaryModal();
     bindExports();
     parseHash();

@@ -489,26 +489,7 @@
     </div>`;
   }
 
-  function openDrawer(id) {
-    const n = nodeMap.get(id);
-    if (!n) return;
-    selectedId = id;
-    activeChain = null;
-    chainStepIdx = -1;
-
-    // Populate ID Profile Card header
-    if (els.dAvatar) {
-      els.dAvatar.textContent = initialsFor(n.name);
-      els.dAvatar.style.background = n.color;
-    }
-    if (els.dName) els.dName.textContent = n.name;
-    if (els.dMeta) {
-      els.dMeta.innerHTML =
-        `<span class="net-id-trad" style="border-left:4px solid ${esc(n.color)}">${esc(n.traditionLabel)}</span>` +
-        `<span class="net-id-sep">·</span><span>${esc(n.date_label ? n.date_label : formatDates(n) + " CE")}</span>` +
-        (n.location ? `<span class="net-id-sep">·</span><span>${esc(n.location)}</span>` : '');
-    }
-
+  function profileBody(n, popup = false) {
     const tags = (n.creed_tags || '').split(';').map(s => s.trim()).filter(Boolean);
     const works = (n.works || '').split(';').map(s => s.trim()).filter(Boolean);
     const srcIds = (n.sources || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -533,12 +514,16 @@
       html += `<div class="net-disputed"><strong>Disputed / Scholarly Debate</strong>${esc(n.disputed)}</div>`;
     }
 
+    if (popup) {
+      html += `<div class="net-drawer-actions"><button type="button" class="net-btn net-btn-primary" data-profile-network="${esc(n.id)}">Explore this person's connections in the network →</button></div>`;
+    } else {
     html += `<div class="net-drawer-actions">
       <button type="button" class="net-btn net-btn-primary" id="netBtnEgo">Show this thinker's connections</button>
       <button type="button" class="net-btn net-btn-teal" id="netBtnChain">Trace earlier intellectual transmission</button>
       <div id="netChainContainer" style="display:none;margin-top:8px;"></div>
     </div>`;
 
+    }
     if (works.length) {
       html += `<div><div class="net-sec-label">Major Works</div><div class="net-tag-row">${works.map(w => `<span class="net-tag net-tag-work">${esc(w)}</span>`).join('')}</div></div>`;
     }
@@ -591,6 +576,70 @@
       ).join('')}</div>`;
     }
 
+    return html;
+  }
+
+  function showProfile(id) {
+    if (!initialized) init();
+    const n = nodeMap.get(id);
+    const dialog = document.getElementById('atlas-profile-dialog');
+    if (!n || !dialog) return;
+    const avatar=dialog.querySelector('.net-id-avatar');
+    avatar.textContent=initialsFor(n.name); avatar.style.background=n.color;
+    dialog.querySelector('.net-drawer-title').textContent=n.name;
+    dialog.querySelector('.net-drawer-meta').innerHTML =
+        `<span class="net-id-trad" style="border-left:4px solid ${esc(n.color)}">${esc(n.traditionLabel)}</span>` +
+        `<span class="net-id-sep">·</span><span>${esc(n.date_label ? n.date_label : formatDates(n) + " CE")}</span>` +
+        (n.location ? `<span class="net-id-sep">·</span><span>${esc(n.location)}</span>` : '');
+    const body=dialog.querySelector('.net-drawer-body');
+    body.innerHTML=profileBody(n,true); body.scrollTop=0;
+    if (!dialog.dataset.bound) {
+      dialog.dataset.bound='true';
+      dialog.addEventListener('click',e=>{
+        const action=e.target.closest('[data-jump],[data-controversy],[data-profile-network],[data-profile-close]');
+        if (action) {
+          if (action.hasAttribute('data-profile-close')) dialog.close();
+          else if (action.dataset.jump) showProfile(action.dataset.jump);
+          else {
+            dialog.close();
+            const modal=document.getElementById('glossary-modal');
+            if(modal)modal.hidden=true;
+            if(action.dataset.profileNetwork) window.AtlasNavigate('network',action.dataset.profileNetwork);
+            else if(action.dataset.controversy) window.AtlasNavigate('controversies',action.dataset.controversy);
+          }
+        } else if(e.target===dialog) {
+          const rect=dialog.getBoundingClientRect();
+          if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();
+        }
+      });
+      // The native dialog handles Escape; stop the existing drawer/modal listeners from also closing.
+      dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+    }
+    if(!dialog.open)dialog.showModal();
+    dialog.querySelector('[data-profile-close]').focus({preventScroll:true});
+  }
+
+  function openDrawer(id) {
+    const n = nodeMap.get(id);
+    if (!n) return;
+    selectedId = id;
+    activeChain = null;
+    chainStepIdx = -1;
+
+    // Populate ID Profile Card header
+    if (els.dAvatar) {
+      els.dAvatar.textContent = initialsFor(n.name);
+      els.dAvatar.style.background = n.color;
+    }
+    if (els.dName) els.dName.textContent = n.name;
+    if (els.dMeta) {
+      els.dMeta.innerHTML =
+        `<span class="net-id-trad" style="border-left:4px solid ${esc(n.color)}">${esc(n.traditionLabel)}</span>` +
+        `<span class="net-id-sep">·</span><span>${esc(n.date_label ? n.date_label : formatDates(n) + " CE")}</span>` +
+        (n.location ? `<span class="net-id-sep">·</span><span>${esc(n.location)}</span>` : '');
+    }
+
+    const html = profileBody(n);
     els.drawerBody.innerHTML = html;
     els.drawer.classList.add('open');
     els.drawerBody.scrollTop = 0;
@@ -961,6 +1010,7 @@
 
   window.IslamNetwork = {
     init,
+    showProfile,
     onActivate(subId) {
       if (!initialized) init();
       if (subId && nodeMap.has(subId)) {

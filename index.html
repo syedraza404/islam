@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=reference-explorers-1" />
+  <link rel="stylesheet" href="css/styles.css?v=glossary-profiles-1" />
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     </div>
   </header>
 
-  <!-- Primary 5-Pillar Navigation -->
+  <!-- Primary Atlas Navigation -->
   <nav class="site-nav-wrap" aria-label="Atlas Pillars">
     <div class="site-nav" role="tablist">
       <button class="nav-tab active" role="tab" data-pillar="network" aria-selected="true">
@@ -55,6 +55,10 @@
       <button class="nav-tab" role="tab" data-pillar="modernity" aria-selected="false">
         <span class="nav-tab-label">Modernity, Reform &amp; Salafism</span>
         <span class="nav-tab-count">1700&ndash;Present</span>
+      </button>
+      <button class="nav-tab" role="tab" data-pillar="glossary" aria-selected="false">
+        <span class="nav-tab-label">Glossary</span>
+        <span class="nav-tab-count" id="glossary-tab-count">293 Terms</span>
       </button>
     </div>
 
@@ -228,7 +232,23 @@
 
     <!-- PILLAR 5: MODERNITY, REFORM & SALAFISM (Qadhi + Hodgson Vol. 3 + Ansary) -->
     <section class="pillar-panel" id="pillar-modernity" role="tabpanel"></section>
+    <section class="pillar-panel" id="pillar-glossary" role="tabpanel"></section>
   </main>
+
+  <dialog id="atlas-profile-dialog" class="atlas-profile-dialog" aria-labelledby="atlas-profile-name">
+    <div class="net-drawer-header">
+      <div class="net-id-head-left">
+        <div class="net-id-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="net-id-kicker">Scholarly ID Profile Card</div>
+          <h2 class="net-drawer-title" id="atlas-profile-name"></h2>
+          <div class="net-drawer-meta"></div>
+        </div>
+      </div>
+      <button type="button" class="net-icon-btn" data-profile-close aria-label="Close profile">&times;</button>
+    </div>
+    <div class="net-drawer-body"></div>
+  </dialog>
 
   <!-- Scholarly Glossary & Source Bibliography Drawer Modal -->
   <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title" hidden>
@@ -244,10 +264,7 @@
         <button class="pill-btn active" id="modal-tab-glossary" type="button">Key Terms Glossary</button>
         <button class="pill-btn" id="modal-tab-bib" type="button">Core Monograph Sources (7)</button>
       </div>
-      <div id="modal-glossary-view">
-        <input type="search" id="glossary-search" class="search-input" placeholder="Filter terms (e.g., Islamicate, isnad-cum-matn, Principle of Charity, al-wala wa-l-bara)..." style="margin-bottom:1rem;" />
-        <div id="glossary-list" class="glossary-grid"></div>
-      </div>
+      <div id="modal-glossary-view"></div>
       <div id="modal-bib-view" hidden>
         <div id="bibliography-list" class="bib-list"></div>
       </div>
@@ -292,7 +309,10 @@
   <script src="js/controversies-data.js?v=20270103"></script>
   <script src="js/books-data.js?v=narrative-3"></script>
   <script src="js/network-data.js?v=20270103"></script>
-  <script src="js/network.js?v=20270103"></script>
-  <script src="js/app.js?v=reference-explorers-1"></script>
+  <script src="js/network.js?v=glossary-profiles-1"></script>
+  <script src="js/people-links.js?v=glossary-profiles-1"></script>
+  <script src="js/glossary-data.js?v=glossary-profiles-1"></script>
+  <script src="js/glossary.js?v=glossary-profiles-1"></script>
+  <script src="js/app.js?v=glossary-profiles-1"></script>
 </body>
 </html>
