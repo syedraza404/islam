@@ -2,7 +2,15 @@
 (function () {
   'use strict';
 
-  const PERIOD_RANGES = ['7-8', '9-10', '11-12', '13-15', '16-18', '19-20', '21'];
+  const PERIOD_RANGES = ['theological', '7-8', '9-10', '11-12', '13-15', '16-18', '19-20', '21'];
+  const THEOLOGICAL_ERAS = {
+    '-6': 'Theological · Revelatory Mediation',
+    '-5': 'Theological · Primordial & Antediluvian Era',
+    '-4': 'Theological · Abrahamic & Levantine Era',
+    '-3': 'Theological · Mosaic, Israelite & Davidic Era',
+    '-2': 'Theological · Gospel & Late Antique Prophetic Era',
+    '-1': 'Theological · Pre-Islamic Arabian Lineage & Hanifs'
+  };
   const TEACHER_TYPES = new Set(['teacher', 'mentorship', 'traditional']);
   const TEXT_TYPES = new Set(['influence', 'textual', 'commentary']);
   const TRANSMISSION_TYPES = new Set(['teacher', 'mentorship', 'traditional', 'influence', 'textual', 'commentary']);
@@ -16,7 +24,7 @@
   let sourceMap = new Map();
   let visibleNodes = [];
 
-  let scope = '7-8';
+  let scope = 'theological';
   let activeTradition = '';
   let currentLayout = 'tree';
   let selectedId = null;
@@ -60,15 +68,21 @@
   }
 
   function formatDates(n) {
+    if (n.date_label) return n.date_label;
     const b = n.born < 0 ? Math.abs(n.born) + ' BCE' : String(n.born);
     const d = n.died == null ? (n.born < 1920 ? 'unknown' : 'present') : String(n.died);
     return b + '–' + d;
   }
 
   function centuryLabel(c) {
+    if (c < 0) return THEOLOGICAL_ERAS[String(c)] || 'Theological Era';
     const mod100 = c % 100;
     const suffix = mod100 >= 11 && mod100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[c % 10] || 'th');
     return c + suffix + ' Century CE';
+  }
+
+  function centuryShort(c) {
+    return c < 0 ? 'Theological' : (c + 'c');
   }
 
   function initialsFor(name) {
@@ -80,6 +94,7 @@
   }
 
   function scopeFor(n) {
+    if (n.century < 0) return 'theological';
     if (n.century >= 21) return '21';
     for (const r of PERIOD_RANGES) {
       if (!r.includes('-')) continue;
@@ -100,6 +115,7 @@
       }
       return ids.has(n.id);
     }
+    if (scope === 'theological') return n.century < 0 || n.id === 'muhammad';
     if (scope === 'all') return true;
     if (!scope.includes('-')) return n.century === Number(scope);
     const [a, b] = scope.split('-').map(Number);
@@ -407,6 +423,8 @@
 
   function computeShortestChain(targetId) {
     if (!nodeMap.has(targetId)) return [];
+    const startNode = nodeMap.get(targetId);
+    const traceTheological = startNode.century < 0 || startNode.id === 'muhammad';
     const queue = [[targetId]];
     const visited = new Set([targetId]);
     let earliest = [targetId];
@@ -415,7 +433,7 @@
     while (queue.length) {
       const path = queue.shift();
       const curr = nodeMap.get(path[0]);
-      if (curr.century === 7) return path;
+      if (traceTheological ? (curr.id === 'adam' || curr.id === 'jibril') : (curr.century === 7)) return path;
       if (curr.born < nodeMap.get(earliest[0]).born) earliest = path;
       const parents = curr.parents.filter(p => TRANSMISSION_TYPES.has(p.type) && !isLead(p) && edgeVisible(p));
       if (!parents.length && (!terminal || curr.born < nodeMap.get(terminal[0]).born)) {
@@ -487,7 +505,7 @@
     if (els.dMeta) {
       els.dMeta.innerHTML =
         `<span class="net-id-trad" style="border-left:4px solid ${esc(n.color)}">${esc(n.traditionLabel)}</span>` +
-        `<span class="net-id-sep">·</span><span>${esc(formatDates(n))} CE</span>` +
+        `<span class="net-id-sep">·</span><span>${esc(n.date_label ? n.date_label : formatDates(n) + " CE")}</span>` +
         (n.location ? `<span class="net-id-sep">·</span><span>${esc(n.location)}</span>` : '');
     }
 
@@ -497,7 +515,7 @@
 
     let html = `
       <div class="net-id-stats">
-        <div class="net-id-stat"><span>Century</span><strong>${esc(centuryLabel(n.century).replace(' CE', ''))}</strong></div>
+        <div class="net-id-stat"><span>${n.century < 0 ? 'Period' : 'Century'}</span><strong>${esc(n.century < 0 ? 'Theological' : centuryLabel(n.century).replace(' CE', ''))}</strong></div>
         <div class="net-id-stat"><span>Earlier</span><strong>${n.parents.length}</strong></div>
         <div class="net-id-stat"><span>Later</span><strong>${n.children.length}</strong></div>
         <div class="net-id-stat"><span>Debates</span><strong>${n.debates.length}</strong></div>
@@ -564,10 +582,12 @@
     }
 
     const refYear = n.died || (n.born + 40);
-    const relatedCtx = (DATA.context || []).filter(e => Math.abs(e.year - refYear) <= 45).slice(0, 4);
+    const relatedCtx = n.century < 0
+      ? (DATA.context || []).filter(e => e.kind === 'Theological Era' && (e.era === n.century || n.century === -6)).slice(0, 4)
+      : (DATA.context || []).filter(e => e.kind !== 'Theological Era' && Math.abs(e.year - refYear) <= 45).slice(0, 4);
     if (relatedCtx.length) {
-      html += `<div><div class="net-sec-label">Historical Context (Temporal Proximity)</div>${relatedCtx.map(e =>
-        `<div class="net-ctx-card"><strong>${e.year} CE · ${esc(e.title)}</strong><p>${esc(e.description)}</p></div>`
+      html += `<div><div class="net-sec-label">${n.century < 0 ? 'Sacred &amp; Historical Context' : 'Historical Context (Temporal Proximity)'}</div>${relatedCtx.map(e =>
+        `<div class="net-ctx-card"><strong>${esc(e.year_label || (e.year + ' CE'))} · ${esc(e.title)}</strong><p>${esc(e.description)}</p></div>`
       ).join('')}</div>`;
     }
 
@@ -632,6 +652,7 @@
     if (!activeChain || !box) return;
     box.style.display = 'block';
     const rootNode = nodeMap.get(activeChain[0]);
+    const reachedTheol = rootNode && rootNode.century < 0;
     const reached7th = rootNode && rootNode.century === 7;
     box.innerHTML = `<div class="net-chain-box">
       <div class="net-chain-head">
@@ -641,16 +662,18 @@
           <button type="button" class="net-btn net-btn-xs" id="netChainNext">Later →</button>
         </div>
       </div>
-      <p class="net-evidence-sm">${reached7th
-        ? 'Path traces back to a 7th-century formative figure via recorded mentorship and textual transmission links.'
-        : 'Showing the earliest reachable profile through currently enabled transmission links.'}</p>
+      <p class="net-evidence-sm">${reachedTheol
+        ? 'Path traces back through the Theological period (Adam to Prophet Muhammad) via recorded prophetic and genealogical transmission links.'
+        : reached7th
+          ? 'Path traces back to a 7th-century formative figure via recorded mentorship and textual transmission links.'
+          : 'Showing the earliest reachable profile through currently enabled transmission links.'}</p>
       ${activeChain.map((cid, idx) => {
         const cn = nodeMap.get(cid);
         const rel = idx > 0 ? cn.parents.find(p => p.id === activeChain[idx - 1] && TRANSMISSION_TYPES.has(p.type)) : null;
         return `<button type="button" class="net-chain-step ${idx === chainStepIdx ? 'current' : ''}" data-cidx="${idx}">
           <span class="net-dot" style="background:${esc(cn.color)}"></span>
           <span>${idx + 1}. ${esc(cn.name)}${rel ? `<small>${esc(rel.type)}</small>` : ''}</span>
-          <span class="net-chain-c">${cn.century}c</span>
+          <span class="net-chain-c">${esc(centuryShort(cn.century))}</span>
         </button>`;
       }).join('')}
     </div>`;
@@ -780,7 +803,7 @@
               <div class="net-search-name"><span class="net-dot" style="background:${esc(n.color)}"></span>${esc(n.name)}</div>
               <div class="net-search-meta">${esc(formatDates(n))} · ${esc(n.traditionLabel)} · ${esc(n.location || '')}</div>
             </div>
-            <span class="net-search-c">${n.century}c</span>
+            <span class="net-search-c">${esc(centuryShort(n.century))}</span>
           </button>`
         ).join('');
         els.searchResults.querySelectorAll('[data-pick]').forEach(btn => {
